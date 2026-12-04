@@ -85,7 +85,7 @@
             overflow-y: auto !important;
         }
 
-        /* Mode Fullscreen Fallback Khusus Safari iOS (iPhone / iPad) */
+        /* Mode Fullscreen Fallback Khusus Safari iOS */
         .ios-fullscreen-fallback {
             position: fixed !important;
             top: 0 !important;
@@ -175,7 +175,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
                         <span class="text-slate-700 font-semibold"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Membaca Materi</span>
-                        <span id="sum-status-materi" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Membaca (0m / 20m)</span>
+                        <span id="sum-status-materi" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Membaca (0m / 15m)</span>
                     </div>
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
                         <span class="text-slate-700 font-semibold"><i class="fa-solid fa-circle-play text-red-500 mr-2"></i> Video Pembelajaran</span>
@@ -252,7 +252,7 @@
         </div>
     </div>
 
-    <!-- MODAL POP-UP GLOBAL KEMENANGAN/SELESAI GAME (TERLETAK GLOBAL) -->
+    <!-- MODAL POP-UP GLOBAL KEMENANGAN/SELESAI GAME (UNTUK MODE MATCH & QUIZ) -->
     <div id="game-win-modal" class="hidden fixed inset-0 bg-slate-900/85 backdrop-blur-md z-[100000] flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border-4 border-amber-400">
             <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md">
@@ -408,7 +408,7 @@
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-semibold rounded-full text-xs uppercase tracking-wider">Akidah Akhlak</span>
                         <span id="reading-timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/80 text-amber-300 font-mono text-xs rounded-full border border-amber-400/40">
-                            <i class="fa-regular fa-clock animate-pulse"></i> <span id="reading-timer-text">Waktu Membaca: 0m 0s / 20m</span>
+                            <i class="fa-regular fa-clock animate-pulse"></i> <span id="reading-timer-text">Waktu Membaca: 0m 0s / 15m</span>
                         </span>
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-bold mb-3">Mengenal Allah dengan Mengetahui Sifat-SifatNya</h2>
@@ -789,7 +789,7 @@
                         <div class="space-y-2 z-10">
                             <span class="px-3 py-1 bg-amber-400 text-slate-900 font-extrabold rounded-full text-[10px] uppercase tracking-wider">Platformer HD</span>
                             <h3 class="text-2xl font-extrabold group-hover:text-amber-300 transition">Mario Petualang</h3>
-                            <p class="text-xs text-sky-100 leading-relaxed">Jelajahi level, kumpulkan koin, lewati musuh, dan jawab 15 tantangan kotak sifat Allah!</p>
+                            <p class="text-xs text-sky-100 leading-relaxed">Jelajahi level, kumpulkan koin, hindari musuh (5 nyawa), dan jawab 10 tantangan kotak sifat Allah!</p>
                         </div>
                         <div class="flex justify-between items-center z-10 pt-4 border-t border-white/20">
                             <span class="text-xs font-semibold flex items-center gap-1 text-amber-300">
@@ -851,13 +851,13 @@
                 </div>
 
                 <!-- GAME MODE 0: MARIO BROS PLATFORMER -->
-                <div id="game-mode-mario-container" class="hidden space-y-4">
+                <div id="game-mode-mario-container" class="hidden space-y-4 relative">
                     <div class="flex flex-wrap justify-between items-center bg-sky-100 p-3 rounded-xl border border-sky-300 text-xs gap-2 font-mono">
                         <div class="flex flex-wrap items-center gap-4">
                             <span><strong class="text-sky-900">SKOR:</strong> <span id="mario-score" class="font-bold text-emerald-700 text-sm">0</span></span>
                             <span><strong class="text-sky-900">KOIN:</strong> <span id="mario-coins" class="font-bold text-amber-600 text-sm">0</span></span>
-                            <span><strong class="text-sky-900">NYAWA:</strong> <span id="mario-lives" class="font-bold text-red-600 text-sm">3</span></span>
-                            <span><strong class="text-sky-900">SOAL:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/15</span></span>
+                            <span><strong class="text-sky-900">NYAWA:</strong> <span id="mario-lives" class="font-bold text-red-600 text-sm">5</span></span>
+                            <span><strong class="text-sky-900">SOAL:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/10</span></span>
                         </div>
                         <div class="flex items-center gap-2">
                             <button onclick="initMarioGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
@@ -892,7 +892,7 @@
                             </button>
                         </div>
 
-                        <!-- Mario Question Pop-up Modal -->
+                        <!-- Mario Question Pop-up Modal Internal -->
                         <div id="mario-question-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
                             <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl border-4 border-amber-400">
                                 <div class="flex items-center gap-2 text-amber-600 font-bold text-xs sm:text-sm">
@@ -902,11 +902,34 @@
                                 <div id="mario-q-options" class="space-y-2"></div>
                             </div>
                         </div>
+
+                        <!-- Internal Pop-up Selesai / Game Over Mario -->
+                        <div id="mario-internal-win-modal" class="hidden absolute inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+                            <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl border-4 border-amber-400">
+                                <div id="mario-win-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <h3 id="mario-win-title" class="text-xl font-bold text-slate-800">Petualangan Selesai!</h3>
+                                <p id="mario-win-desc" class="text-xs text-slate-600 leading-relaxed">Selamat, kamu berhasil menaklukkan rintangan!</p>
+                                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
+                                    <p class="text-emerald-800">Skor Akhir: <span id="mario-final-score" class="font-bold text-emerald-900">0</span></p>
+                                    <p class="text-emerald-800">Hasil: <span id="mario-final-detail" class="font-bold text-emerald-900">0/10 Soal</span></p>
+                                </div>
+                                <div class="flex gap-2 pt-2">
+                                    <button onclick="closeMarioInternalWinModal(); initMarioGame();" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                        Main Lagi
+                                    </button>
+                                    <button onclick="closeMarioInternalWinModal(); exitGameToMenu();" class="flex-1 py-2.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                        Pilih Game Lain
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- GAME MODE MEMORY: FLASHCARD SEQUENCING -->
-                <div id="game-mode-memory-container" class="hidden space-y-5">
+                <div id="game-mode-memory-container" class="hidden space-y-5 relative">
                     <div class="flex flex-wrap justify-between items-center bg-amber-50 p-4 rounded-xl border border-amber-200 gap-3">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
@@ -935,6 +958,29 @@
                         <button onclick="submitMemoryOrder()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition">
                             <i class="fa-solid fa-check-double mr-2"></i> Periksa Hasil Urutan Kartu
                         </button>
+                    </div>
+
+                    <!-- Internal Pop-up Selesai Memori Flash -->
+                    <div id="memory-internal-win-modal" class="hidden absolute inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+                        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl border-4 border-amber-400">
+                            <div id="memory-win-icon" class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h3 id="memory-win-title" class="text-xl font-bold text-slate-800">Daya Ingat Luar Biasa!</h3>
+                            <p id="memory-win-desc" class="text-xs text-slate-600 leading-relaxed">Kamu berhasil mengurutkan kartu secara tepat!</p>
+                            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
+                                <p class="text-emerald-800">Skor Akhir: <span id="memory-final-score" class="font-bold text-emerald-900">0</span></p>
+                                <p class="text-emerald-800">Waktu Digunakan: <span id="memory-final-detail" class="font-bold text-emerald-900">0s</span></p>
+                            </div>
+                            <div class="flex gap-2 pt-2">
+                                <button onclick="closeMemoryInternalWinModal(); initMemoryGame();" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                    Main Lagi
+                                </button>
+                                <button onclick="closeMemoryInternalWinModal(); exitGameToMenu();" class="flex-1 py-2.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                    Pilih Game Lain
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1035,7 +1081,6 @@
         let currentTab = "materi";
         let activeVideoId = "UmE0CGUsI_c";
         
-        // Log Aktivitas Pembelajaran siswa
         let userActivityLog = {
             studentName: "",
             readingTimeSeconds: 0, 
@@ -1043,13 +1088,11 @@
             watchedVideoIds: [],   
             videoCompleted: false,
             
-            // Dipisah untuk 2 modul kuis
             quizSingleCompleted: false,
             quizSingleScore: 0,
             quizComplexCompleted: false,
             quizComplexScore: 0,
 
-            // Dipisah untuk 4 Game Interaktif
             games: {
                 mario: { played: false, score: 0 },
                 memory: { played: false, score: 0 },
@@ -1059,11 +1102,10 @@
             hasShownAllCompleteModal: false
         };
 
-        const TOTAL_REQUIRED_READING_TIME = 1200; // 20 Menit = 1200 Detik
+        const TOTAL_REQUIRED_READING_TIME = 900; // 15 Menit = 900 Detik
         const ALL_VIDEO_IDS = ["UmE0CGUsI_c", "U14iv5jm5yQ", "g_IqSGYb0TI"];
         let readingTimerInterval = null;
 
-        // Auto Save to localStorage
         function saveProgressToStorage() {
             try {
                 userActivityLog.studentName = currentStudentName;
@@ -1072,7 +1114,6 @@
             checkAndTriggerAllCompleteModal();
         }
 
-        // Auto Load from localStorage or URL Hash Parameter
         function loadProgressFromStorage() {
             try {
                 const urlParams = new URLSearchParams(window.location.search);
@@ -1163,7 +1204,6 @@
             document.getElementById('summary-modal').classList.add('hidden');
         }
 
-        /* Check & Trigger All Complete Modal Popup */
         function checkAndTriggerAllCompleteModal() {
             const isMateriDone = userActivityLog.materiCompleted || userActivityLog.readingTimeSeconds >= TOTAL_REQUIRED_READING_TIME;
             const isVideoDone = userActivityLog.videoCompleted || (userActivityLog.watchedVideoIds && userActivityLog.watchedVideoIds.length >= ALL_VIDEO_IDS.length);
@@ -1204,7 +1244,7 @@
             showSummaryModal();
         }
 
-        /* Reading Time Tracker (Accumulative 20 minutes) */
+        /* Reading Time Tracker (Accumulative 15 minutes = 900s) */
         function startReadingTracker() {
             if (readingTimerInterval) clearInterval(readingTimerInterval);
             readingTimerInterval = setInterval(() => {
@@ -1233,10 +1273,10 @@
             const badgeEl = document.getElementById('reading-timer-badge');
 
             if (userActivityLog.materiCompleted) {
-                textEl.textContent = `Waktu Membaca: 20m 0s (Selesai ✓)`;
+                textEl.textContent = `Waktu Membaca: 15m 0s (Selesai ✓)`;
                 badgeEl.className = "inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600 text-white font-bold text-xs rounded-full border border-emerald-400";
             } else {
-                textEl.textContent = `Waktu Membaca: ${mins}m ${secs}s / 20m`;
+                textEl.textContent = `Waktu Membaca: ${mins}m ${secs}s / 15m`;
                 badgeEl.className = "inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/80 text-amber-300 font-mono text-xs rounded-full border border-amber-400/40";
             }
         }
@@ -1245,7 +1285,6 @@
             document.getElementById('summary-student-name').textContent = currentStudentName || "Siswa";
             document.getElementById('summary-hikmah-name').textContent = currentStudentName || "Siswa";
 
-            // 1. Update Status Materi
             const stMateri = document.getElementById('sum-status-materi');
             const totalSecs = userActivityLog.readingTimeSeconds;
             const mins = Math.floor(totalSecs / 60);
@@ -1253,13 +1292,12 @@
 
             if (userActivityLog.materiCompleted || totalSecs >= TOTAL_REQUIRED_READING_TIME) {
                 stMateri.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
-                stMateri.textContent = "Sudah Dipelajari (20m)";
+                stMateri.textContent = "Sudah Dipelajari (15m)";
             } else {
                 stMateri.className = "font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200";
-                stMateri.textContent = `Membaca (${mins}m ${secs}s / 20m)`;
+                stMateri.textContent = `Membaca (${mins}m ${secs}s / 15m)`;
             }
 
-            // 2. Update Status Video
             const stVideo = document.getElementById('sum-status-video');
             const watchedCount = userActivityLog.watchedVideoIds ? userActivityLog.watchedVideoIds.length : 0;
             if (userActivityLog.videoCompleted || watchedCount >= ALL_VIDEO_IDS.length) {
@@ -1270,7 +1308,6 @@
                 stVideo.textContent = `Progres: ${watchedCount}/3 Video Ditonton`;
             }
 
-            // 3. Update Status Kuis (2 Modul Terpisah)
             const stKuisSingle = document.getElementById('sum-status-kuis-single');
             if (userActivityLog.quizSingleCompleted) {
                 stKuisSingle.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
@@ -1289,7 +1326,6 @@
                 stKuisComplex.textContent = "Belum Dikerjakan";
             }
 
-            // 4. Update Status 4 Game Interaktif Detil
             if (!userActivityLog.games) {
                 userActivityLog.games = {
                     mario: { played: false, score: 0 },
@@ -1937,7 +1973,6 @@
             loadQuestion();
         }
 
-        /* PERBAIKAN: Fungsi loadQuestion mereset penuh status tombol Kirim Jawaban */
         function loadQuestion() {
             selectedOption = null;
             selectedComplexAnswers = [];
@@ -1961,7 +1996,6 @@
             } else {
                 complexHint.classList.remove('hidden');
                 submitComplexBtn.classList.remove('hidden');
-                // Reset visual & aktifkan tombol Kirim Jawaban secara konsisten
                 submitComplexBtn.disabled = false;
                 submitComplexBtn.className = "w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition cursor-pointer";
             }
@@ -2301,7 +2335,7 @@
         /* ==================== GAME 1: MARIO BROS PLATFORMER ==================== */
         let marioCanvas, marioCtx;
         let marioGameLoop = null;
-        let marioScore = 0, marioCoins = 0, marioLives = 3, marioQuestionsAnswered = 0;
+        let marioScore = 0, marioCoins = 0, marioLives = 5, marioQuestionsAnswered = 0; // 5 NYAWA
         let marioInput = { left: false, right: false, jump: false };
 
         let player = {
@@ -2312,48 +2346,50 @@
             invulnerableTimer: 0
         };
 
-        const marioQuestions = [
-            { q: "1. Sifat Wajib 'Qudrat' memilik lawan Sifat Mustahil yaitu...", opts: ["'Ajzun", "Jahlun", "Mautun"], ans: 0 },
-            { q: "2. Sifat Mustahil 'Adam' merupakan kebalikan dari Sifat Wajib...", opts: ["Qidam", "Wujūd", "Baqā’"], ans: 1 },
-            { q: "3. Allah Swt tidak memerlukan bantuan siapapun. Hal ini sesuai dengan Sifat Wajib...", opts: ["Qiyāmuhu Binafsihi", "Waḥdānīyah", "Kalām"], ans: 0 },
-            { q: "4. Kebalikan Sifat Wajib dari Sifat Mustahil 'Hudūts' adalah...", opts: ["Qidam", "Baqā’", "‘Ilmu"], ans: 0 },
-            { q: "5. Allah Maha Melihat segala perbuatan sekecil apapun. Sifat Wajib tersebut adalah...", opts: ["Baṣar", "Samā’", "Ḥayāt"], ans: 0 },
-            { q: "6. Kebalikan Sifat Wajib dari Sifat Mustahil 'Ta'addud' adalah...", opts: ["Waḥdānīyah", "Irādat", "Qudrat"], ans: 0 },
-            { q: "7. Sifat Wajib 'Irādat' memiliki lawan Sifat Mustahil yaitu...", opts: ["Karāhah", "Jahlun", "Ṣamamun"], ans: 0 },
-            { q: "8. Kebalikan Sifat Wajib dari Sifat Mustahil 'Fanā’' adalah...", opts: ["Baqā’", "Qidam", "Wujūd"], ans: 0 },
-            { q: "9. Sifat Allah 'Mukhālafatuhu li al-ḥawāditsi' menunjukkan bahwa Allah berbeda dari...", opts: ["Makhluk-Nya", "Malaikat saja", "Para Nabi"], ans: 0 },
-            { q: "10. Kebalikan Sifat Wajib dari Sifat Mustahil 'Jahlun' adalah...", opts: ["‘Ilmu", "Kalām", "Samā’"], ans: 0 },
-            { q: "11. Sifat Wajib 'Kalām' memiliki lawan Sifat Mustahil yaitu...", opts: ["Bakamun", "‘Amā", "Mautun"], ans: 0 },
-            { q: "12. Kebalikan Sifat Wajib dari Sifat Mustahil 'Mautun' adalah...", opts: ["Ḥayāt", "Baṣar", "Qudrat"], ans: 0 },
-            { q: "13. Kebalikan Sifat Wajib dari Sifat Mustahil 'Ṣamamun' adalah...", opts: ["Samā’", "Kalām", "‘Ilmu"], ans: 0 },
-            { q: "14. Lawan Sifat Wajib dari Sifat Mustahil 'Iḥtiyāju lighairihi' adalah...", opts: ["Qiyāmuhu Binafsihi", "Wujūd", "Waḥdānīyah"], ans: 0 },
-            { q: "15. Pengertian Sifat Jaiz bagi Allah Swt adalah...", opts: ["Fi'lu kulli mumkinin au tarkuhu", "Wajib menciptakan manusia", "Mustahil memberi rezeki"], ans: 0 }
+        // Master 10 Soal Mario
+        const rawMarioQuestions = [
+            { q: "1. Sifat Wajib 'Qudrat' memiliki lawan Sifat Mustahil yaitu...", opts: ["'Ajzun", "Jahlun", "Mautun"], ansText: "'Ajzun" },
+            { q: "2. Sifat Mustahil 'Adam' merupakan kebalikan dari Sifat Wajib...", opts: ["Qidam", "Wujūd", "Baqā’"], ansText: "Wujūd" },
+            { q: "3. Allah Swt tidak memerlukan bantuan siapapun. Hal ini sesuai Sifat Wajib...", opts: ["Qiyāmuhu Binafsihi", "Waḥdānīyah", "Kalām"], ansText: "Qiyāmuhu Binafsihi" },
+            { q: "4. Kebalikan Sifat Wajib dari Sifat Mustahil 'Hudūts' adalah...", opts: ["Qidam", "Baqā’", "‘Ilmu"], ansText: "Qidam" },
+            { q: "5. Allah Maha Melihat segala perbuatan sekecil apapun. Sifat Wajib tersebut adalah...", opts: ["Baṣar", "Samā’", "Ḥayāt"], ansText: "Baṣar" },
+            { q: "6. Kebalikan Sifat Wajib dari Sifat Mustahil 'Ta'addud' adalah...", opts: ["Waḥdānīyah", "Irādat", "Qudrat"], ansText: "Waḥdānīyah" },
+            { q: "7. Sifat Wajib 'Irādat' memiliki lawan Sifat Mustahil yaitu...", opts: ["Karāhah", "Jahlun", "Ṣamamun"], ansText: "Karāhah" },
+            { q: "8. Kebalikan Sifat Wajib dari Sifat Mustahil 'Fanā’' adalah...", opts: ["Baqā’", "Qidam", "Wujūd"], ansText: "Baqā’" },
+            { q: "9. Kebalikan Sifat Wajib dari Sifat Mustahil 'Jahlun' adalah...", opts: ["‘Ilmu", "Kalām", "Samā’"], ansText: "‘Ilmu" },
+            { q: "10. Sifat Wajib 'Kalām' memiliki lawan Sifat Mustahil yaitu...", opts: ["Bakamun", "‘Amā", "Mautun"], ansText: "Bakamun" }
         ];
 
+        let activeMarioQuestions = [];
         let platforms = [];
         let coinsList = [];
         let enemiesList = [];
-        let flagPole = { x: 3800, y: 150, w: 12, h: 200, reached: false };
+        let flagPole = { x: 2800, y: 150, w: 12, h: 200, reached: false };
 
         function initMarioGame() {
+            closeMarioInternalWinModal();
             marioCanvas = document.getElementById('mario-canvas');
             marioCtx = marioCanvas.getContext('2d');
 
-            marioScore = 0; marioCoins = 0; marioLives = 3; marioQuestionsAnswered = 0;
+            marioScore = 0; marioCoins = 0; marioLives = 5; marioQuestionsAnswered = 0; // 5 NYAWA
             document.getElementById('mario-score').textContent = '0';
             document.getElementById('mario-coins').textContent = '0';
-            document.getElementById('mario-lives').textContent = '3';
-            document.getElementById('mario-q-count').textContent = '0/15';
+            document.getElementById('mario-lives').textContent = '5';
+            document.getElementById('mario-q-count').textContent = '0/10';
 
             player.x = 50; player.y = 280; player.vx = 0; player.vy = 0; player.invulnerableTimer = 0;
             flagPole.reached = false;
 
-            platforms = [{ x: 0, y: 350, w: 4000, h: 50, type: 'ground' }];
+            // Acak urutan 10 Soal Mario setiap kali game dimulai / di-restart
+            activeMarioQuestions = shuffleArray([...rawMarioQuestions]);
+
+            platforms = [{ x: 0, y: 350, w: 3000, h: 50, type: 'ground' }];
             coinsList = [];
             enemiesList = [];
 
-            for (let i = 0; i < 15; i++) {
-                let baseX = 220 + (i * 230);
+            // Generate 10 Blok Soal & Rintangan
+            for (let i = 0; i < 10; i++) {
+                let baseX = 220 + (i * 240);
                 
                 platforms.push({ x: baseX + 80, y: 210 - (i % 3 * 20), w: 32, h: 32, type: 'question', hit: false, questionId: i });
                 platforms.push({ x: baseX, y: 260 - (i % 2 * 30), w: 90, h: 18, type: 'block' });
@@ -2361,8 +2397,8 @@
                 coinsList.push({ x: baseX + 20, y: 220 - (i % 2 * 30), collected: false });
                 coinsList.push({ x: baseX + 50, y: 220 - (i % 2 * 30), collected: false });
 
-                if (i % 2 === 1) {
-                    enemiesList.push({ x: baseX + 120, y: 326, w: 24, h: 24, vx: -1.5, startX: baseX + 50, endX: baseX + 200 });
+                if (i % 2 === 1 || i > 4) {
+                    enemiesList.push({ x: baseX + 120, y: 326, w: 24, h: 24, vx: -1.5, startX: baseX + 30, endX: baseX + 180 });
                 }
             }
 
@@ -2441,20 +2477,14 @@
                         playSound('correct');
                         document.getElementById('mario-score').textContent = marioScore;
                     } else if (player.invulnerableTimer <= 0) {
-                        marioLives--;
+                        marioLives--; // Mengurangi nyawa dari 5
                         player.invulnerableTimer = 60;
                         playSound('hit');
                         document.getElementById('mario-lives').textContent = marioLives;
 
-                        if (marioLives <= 0) {
+                        if (marioLives <= 0) { // 5x Terkena Musuh -> GAME OVER
                             finishGameAndSaveScore('mario', marioScore);
-                            document.getElementById('modal-game-icon').className = "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
-                            document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-skull"></i>';
-                            document.getElementById('modal-game-title').textContent = "Game Over!";
-                            document.getElementById('modal-game-desc').textContent = "Kamu kehabisan nyawa saat berpetualang!";
-                            document.getElementById('win-score').textContent = marioScore;
-                            document.getElementById('win-time').textContent = `${marioQuestionsAnswered}/15 Soal Terjawab`;
-                            showWinModal();
+                            showMarioInternalWinModal(false);
                             return;
                         }
                     }
@@ -2477,13 +2507,7 @@
                 flagPole.reached = true;
                 marioScore += 500;
                 finishGameAndSaveScore('mario', marioScore);
-                document.getElementById('modal-game-icon').className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
-                document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
-                document.getElementById('modal-game-title').textContent = "Petualangan Selesai!";
-                document.getElementById('modal-game-desc').textContent = "Hebat! Kamu berhasil menaklukkan rintangan!";
-                document.getElementById('win-score').textContent = marioScore;
-                document.getElementById('win-time').textContent = `${marioCoins} Koin | ${marioQuestionsAnswered}/15 Soal`;
-                showWinModal();
+                showMarioInternalWinModal(true);
                 return;
             }
 
@@ -2553,12 +2577,15 @@
 
         function triggerMarioQuestion(qId) {
             const modal = document.getElementById('mario-question-modal');
-            const qObj = marioQuestions[qId] || marioQuestions[0];
+            const qObj = activeMarioQuestions[qId] || activeMarioQuestions[0];
             document.getElementById('mario-q-text').textContent = qObj.q;
 
+            // Opsi Jawaban Diacak Tiap Soal
+            const shuffledOpts = shuffleArray([...qObj.opts]);
+
             const optsBox = document.getElementById('mario-q-options');
-            optsBox.innerHTML = qObj.opts.map((opt, idx) => `
-                <button onclick="answerMarioQuestion(${idx}, ${qObj.ans})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-500 font-semibold text-xs sm:text-sm transition">
+            optsBox.innerHTML = shuffledOpts.map((opt) => `
+                <button onclick="answerMarioQuestion('${opt.replace(/'/g, "\\'")}', '${qObj.ansText.replace(/'/g, "\\'")}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-500 font-semibold text-xs sm:text-sm transition">
                     ${opt}
                 </button>
             `).join('');
@@ -2566,17 +2593,48 @@
             modal.classList.remove('hidden');
         }
 
-        function answerMarioQuestion(selected, correct) {
+        function answerMarioQuestion(selectedText, correctText) {
             document.getElementById('mario-question-modal').classList.add('hidden');
-            if (selected === correct) {
+            if (selectedText === correctText) {
                 playSound('correct');
                 marioScore += 100;
                 marioQuestionsAnswered++;
                 document.getElementById('mario-score').textContent = marioScore;
-                document.getElementById('mario-q-count').textContent = `${marioQuestionsAnswered}/15`;
+                document.getElementById('mario-q-count').textContent = `${marioQuestionsAnswered}/10`;
             } else {
                 playSound('wrong');
             }
+        }
+
+        // Pop-up Internal Mario
+        function showMarioInternalWinModal(isVictory) {
+            playSound(isVictory ? 'win' : 'wrong');
+            const modal = document.getElementById('mario-internal-win-modal');
+            const icon = document.getElementById('mario-win-icon');
+            const title = document.getElementById('mario-win-title');
+            const desc = document.getElementById('mario-win-desc');
+            const scoreEl = document.getElementById('mario-final-score');
+            const detailEl = document.getElementById('mario-final-detail');
+
+            if (isVictory) {
+                icon.className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
+                icon.innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
+                title.textContent = "Petualangan Selesai!";
+                desc.textContent = "Luar biasa! Kamu berhasil menaklukkan seluruh rintangan!";
+            } else {
+                icon.className = "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
+                icon.innerHTML = '<i class="fa-solid fa-skull"></i>';
+                title.textContent = "Game Over!";
+                desc.textContent = "Kamu kehabisan 5 nyawa saat berpetualang!";
+            }
+
+            scoreEl.textContent = marioScore;
+            detailEl.textContent = `${marioCoins} Koin | ${marioQuestionsAnswered}/10 Soal Terjawab`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeMarioInternalWinModal() {
+            document.getElementById('mario-internal-win-modal').classList.add('hidden');
         }
 
         /* Helper Simpan Skor Terbaik Spesifik per Game */
@@ -2611,6 +2669,7 @@
         let memoryPoolType = 'wajib';
 
         function initMemoryGame() {
+            closeMemoryInternalWinModal();
             clearInterval(memoryTimer);
             memoryPhase = 'preview';
             memoryTimeLeft = 15;
@@ -2746,16 +2805,37 @@
             const finalScore = correctCount * 10;
             finishGameAndSaveScore('memory', finalScore);
 
-            document.getElementById('modal-game-icon').className = finalScore >= 70 ?
-                "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md" :
-                "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
+            showMemoryInternalWinModal(finalScore, correctCount, 60 - memoryTimeLeft);
+        }
 
-            document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-brain"></i>';
-            document.getElementById('modal-game-title').textContent = finalScore >= 70 ? "Daya Ingat Luar Biasa!" : "Latihan Memori Selesai";
-            document.getElementById('modal-game-desc').textContent = `Kamu berhasil mengurutkan ${correctCount} dari 10 sifat secara tepat!`;
-            document.getElementById('win-score').textContent = `${finalScore} / 100`;
-            document.getElementById('win-time').textContent = `${60 - memoryTimeLeft}s Waktu Digunakan`;
-            showWinModal();
+        // Pop-up Internal Memori Flash
+        function showMemoryInternalWinModal(finalScore, correctCount, timeUsed) {
+            playSound(finalScore >= 70 ? 'win' : 'wrong');
+            const modal = document.getElementById('memory-internal-win-modal');
+            const icon = document.getElementById('memory-win-icon');
+            const title = document.getElementById('memory-win-title');
+            const desc = document.getElementById('memory-win-desc');
+            const scoreEl = document.getElementById('memory-final-score');
+            const detailEl = document.getElementById('memory-final-detail');
+
+            if (finalScore >= 70) {
+                icon.className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
+                icon.innerHTML = '<i class="fa-solid fa-brain"></i>';
+                title.textContent = "Daya Ingat Luar Biasa!";
+            } else {
+                icon.className = "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
+                icon.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
+                title.textContent = "Latihan Memori Selesai";
+            }
+
+            desc.textContent = `Kamu berhasil mengurutkan ${correctCount} dari 10 sifat secara tepat!`;
+            scoreEl.textContent = `${finalScore} / 100`;
+            detailEl.textContent = `${timeUsed}s Waktu Digunakan`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeMemoryInternalWinModal() {
+            document.getElementById('memory-internal-win-modal').classList.add('hidden');
         }
 
         /* ==================== GAME MODE MATCH PAIRS ==================== */
@@ -3001,7 +3081,6 @@
         window.onload = function () {
             renderMateri();
 
-            // Load saved data if exists
             const hasSavedData = loadProgressFromStorage();
             if (hasSavedData && currentStudentName) {
                 document.getElementById('welcome-modal').classList.add('hidden');
