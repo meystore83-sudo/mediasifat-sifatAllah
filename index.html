@@ -106,6 +106,102 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
 
+    <!-- MODAL SAMBUTAN (WELCOME OVERLAY) -->
+    <div id="welcome-modal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[100000] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center space-y-6 shadow-2xl border-4 border-emerald-600 relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-emerald-100 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="w-20 h-20 bg-gradient-to-tr from-emerald-600 to-teal-800 text-amber-300 rounded-full flex items-center justify-center text-4xl mx-auto shadow-lg border-2 border-amber-400">
+                <i class="fa-solid fa-mosque"></i>
+            </div>
+            
+            <div>
+                <h3 class="arabic-text text-3xl font-bold text-emerald-900 mb-1">اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</h3>
+                <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-bold text-xs uppercase rounded-full tracking-wider mt-1">Ahlan Wa Sahlan!</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-3">Media Pembelajaran Akidah Akhlak</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Selamat datang di modul digital interaktif Kelas X! Di sini kamu akan belajar mengenal <strong>Sifat Wajib, Sifat Mustahil, dan Sifat Jaiz bagi Allah Swt.</strong> melalui materi interaktif, video hafalan, latihan soal HOTS, dan 4 pilihan game seru.
+                </p>
+            </div>
+
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 space-y-3 text-left">
+                <label for="student-name-input" class="block text-xs font-bold text-emerald-900 uppercase tracking-wider">
+                    <i class="fa-solid fa-user-pen mr-1"></i> Siapa yang sedang belajar?
+                </label>
+                <input type="text" id="student-name-input" placeholder="Masukkan Nama Lengkap Kamu..." class="w-full px-4 py-3 bg-white border border-emerald-300 rounded-xl text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm shadow-sm">
+                <p id="name-error-msg" class="hidden text-xs font-bold text-red-600 flex items-center gap-1">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Harap isi nama terlebih dahulu sebelum melanjutkan!
+                </p>
+            </div>
+
+            <button onclick="submitStudentName()" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center text-sm sm:text-base gap-2">
+                <span>Lanjutkan ke Materi</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL RANGKUMAN & LAPORAN AKTIVITAS BELAJAR -->
+    <div id="summary-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[99999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border-2 border-emerald-500 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800">Laporan Ringkasan Belajar</h3>
+                <p class="text-xs text-slate-500">Jejak Aktivitas Pembelajaran Akidah Akhlak Digital</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white p-4 sm:p-5 rounded-2xl space-y-2 shadow">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-amber-300">Siswa / Peserta Didik</span>
+                <h4 id="summary-student-name" class="text-xl sm:text-2xl font-extrabold text-white">Nama Siswa</h4>
+                <p class="text-xs text-emerald-100">Telah mengakses dan menyelesaikan rangkaian aktivitas media pembelajaran.</p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1">Status Aktivitas:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Materi Pembelajaran</span>
+                        <span id="sum-status-materi" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dibuka</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-circle-play text-red-500 mr-2"></i> Video Pembelajaran</span>
+                        <span id="sum-status-video" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Ditonton</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-pen-to-square text-blue-600 mr-2"></i> Latihan Soal</span>
+                        <span id="sum-status-kuis" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dikerjakan</span>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-gamepad text-purple-600 mr-2"></i> Game Interaktif</span>
+                        <span id="sum-status-game" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dimainkan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesan Hikmah / Renungan Penutup -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-3 text-left">
+                <h4 class="font-bold text-amber-900 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-amber-600"></i> Renungan & Doa Penutup
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    Semoga melalui media pembelajaran ini, Ananda <strong id="summary-hikmah-name" class="text-emerald-800">...</strong> semakin paham dan dapat mengenal Allah Swt. lebih dekat melalui sifat-sifat keagungan-Nya. Memahami Sifat Wajib, Mustahil, dan Jaiz Allah hendaknya menumbuhkan rasa cinta, keikhlasan, serta ketundukan dalam beribadah dan berakhlak mulia sehari-hari.
+                </p>
+                <div class="text-right border-t border-amber-200 pt-3">
+                    <p class="arabic-text text-xl text-emerald-900 font-bold">رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا</p>
+                    <p class="text-[11px] text-slate-500 italic mt-0.5">"Ya Rabb-ku, tambahkanlah kepadaku ilmu pengetahuan dan berilah aku pemahaman."</p>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeSummaryModal()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition">
+                    Kembali Belajar
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- HEADER / NAVBAR -->
     <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,6 +222,11 @@
                     <button id="bgm-toggle-btn" onclick="toggleBGM()" class="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-950 text-amber-400 font-bold text-xs rounded-lg border border-amber-400/40 flex items-center gap-2 transition">
                         <i class="fa-solid fa-volume-xmark" id="bgm-icon"></i>
                         <span id="bgm-text" class="hidden sm:inline">Musik: OFF</span>
+                    </button>
+
+                    <button onclick="showSummaryModal()" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold text-xs rounded-lg flex items-center gap-1.5 shadow transition">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span class="hidden sm:inline">Ringkasan Belajar</span>
                     </button>
 
                     <nav class="hidden md:flex space-x-1 lg:space-x-2">
@@ -173,6 +274,10 @@
             <button onclick="switchTab('game'); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-emerald-100 hover:bg-emerald-800">
                 <i class="fa-solid fa-gamepad text-amber-400 w-5"></i>
                 <span>Game Interaktif</span>
+            </button>
+            <button onclick="showSummaryModal(); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-amber-300 hover:bg-emerald-800 border-t border-emerald-700/60 pt-3">
+                <i class="fa-solid fa-graduation-cap text-amber-400 w-5"></i>
+                <span>Ringkasan Belajar</span>
             </button>
         </div>
     </header>
@@ -510,6 +615,9 @@
                         <button onclick="startQuiz()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-sm">
                             <i class="fa-solid fa-rotate-right mr-2"></i> Coba Lagi
                         </button>
+                        <button onclick="showSummaryModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition text-sm">
+                            <i class="fa-solid fa-graduation-cap mr-2"></i> Lihat Ringkasan Belajar
+                        </button>
                     </div>
                 </div>
 
@@ -798,6 +906,83 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        /* ==================== TRACKER PELACAKAN SISWA ==================== */
+        let currentStudentName = "";
+        let userActivityLog = {
+            materiRead: false,
+            videoWatched: false,
+            quizCompleted: false,
+            quizScore: null,
+            gamePlayed: false,
+            gameName: ""
+        };
+
+        function submitStudentName() {
+            const input = document.getElementById('student-name-input');
+            const name = input.value.trim();
+            const errorMsg = document.getElementById('name-error-msg');
+
+            if (!name) {
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            currentStudentName = name;
+            playSound('correct');
+
+            document.getElementById('welcome-modal').classList.add('hidden');
+            userActivityLog.materiRead = true; // Ditandai membaca saat masuk materi utama
+            updateActivitySummaryDisplay();
+        }
+
+        function showSummaryModal() {
+            playSound('click');
+            if (!currentStudentName) {
+                currentStudentName = "Siswa";
+            }
+            updateActivitySummaryDisplay();
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            playSound('click');
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        function updateActivitySummaryDisplay() {
+            document.getElementById('summary-student-name').textContent = currentStudentName || "Siswa";
+            document.getElementById('summary-hikmah-name').textContent = currentStudentName || "Siswa";
+
+            // Update status Materi
+            const stMateri = document.getElementById('sum-status-materi');
+            if (userActivityLog.materiRead) {
+                stMateri.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
+                stMateri.textContent = "Sudah Dipelajari";
+            }
+
+            // Update status Video
+            const stVideo = document.getElementById('sum-status-video');
+            if (userActivityLog.videoWatched) {
+                stVideo.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
+                stVideo.textContent = "Sudah Ditonton";
+            }
+
+            // Update status Kuis
+            const stKuis = document.getElementById('sum-status-kuis');
+            if (userActivityLog.quizCompleted) {
+                stKuis.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
+                stKuis.textContent = `Selesai (Skor: ${userActivityLog.quizScore})`;
+            }
+
+            // Update status Game
+            const stGame = document.getElementById('sum-status-game');
+            if (userActivityLog.gamePlayed) {
+                stGame.className = "font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-300";
+                stGame.textContent = `Telah Main (${userActivityLog.gameName})`;
+            }
+        }
+
         /* ==================== DATA MATERI ==================== */
         const sifatWajibData = [
             { id: 1, name: "Wujūd", meaning: "Ada", desc: "Allah pasti ada, keberadaan-Nya tidak diciptakan oleh siapapun." },
@@ -1225,6 +1410,12 @@
                 activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-600');
             }
 
+            if (tabId === 'materi') {
+                userActivityLog.materiRead = true;
+            } else if (tabId === 'video') {
+                userActivityLog.videoWatched = true;
+            }
+
             if (tabId === 'game') {
                 exitGameToMenu();
             }
@@ -1237,6 +1428,7 @@
 
         function showSubMateri(subId) {
             playSound('click');
+            userActivityLog.materiRead = true;
             document.querySelectorAll('.sub-materi-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`sub-${subId}`).classList.remove('hidden');
 
@@ -1284,6 +1476,7 @@
         /* ==================== VIDEO PLAYER LOGIC ==================== */
         function changeVideo(youtubeId, title, desc) {
             playSound('click');
+            userActivityLog.videoWatched = true;
             const iframe = document.getElementById('youtube-player');
             iframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1`;
             document.getElementById('current-video-title').textContent = title;
@@ -1545,6 +1738,9 @@
         }
 
         function showQuizResult() {
+            userActivityLog.quizCompleted = true;
+            userActivityLog.quizScore = score;
+            
             document.getElementById('quiz-body').classList.add('hidden');
             const resultEl = document.getElementById('quiz-result');
             resultEl.classList.remove('hidden');
@@ -1590,6 +1786,15 @@
         function selectAndStartGame(mode) {
             playSound('click');
             currentGameMode = mode;
+
+            userActivityLog.gamePlayed = true;
+            const gameNames = {
+                'mario': 'Mario Petualang',
+                'memory': 'Memori Flash',
+                'match': 'Jodohkan Sifat',
+                'quiz': 'Tantangan Kelompok'
+            };
+            userActivityLog.gameName = gameNames[mode] || mode;
 
             document.getElementById('game-menu-grid').classList.add('hidden');
 
