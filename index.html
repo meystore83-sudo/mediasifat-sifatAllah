@@ -395,27 +395,45 @@
 
         <!-- SECTION 3: LATIHAN SOAL (KUIS) -->
         <section id="tab-kuis" class="tab-content hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-4xl mx-auto">
                 
+                <!-- Kuis Header & Selector Mode -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-question text-emerald-600"></i> Latihan Soal Akidah Akhlak
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Uji pemahaman mendalam tentang Sifat Wajib, Sifat Mustahil, dan Sifat Jaiz Allah Swt.</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl">
+                        <button onclick="switchQuizCategory('single')" id="btn-quiz-cat-single" class="px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow">
+                            Pilihan Ganda
+                        </button>
+                        <button onclick="switchQuizCategory('complex')" id="btn-quiz-cat-complex" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
+                            Pilihan Ganda Kompleks
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Start View -->
                 <div id="quiz-start" class="text-center space-y-5 py-4">
                     <div class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto">
-                        <i class="fa-solid fa-clipboard-question"></i>
+                        <i class="fa-solid fa-pen-nib"></i>
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-800">Latihan Soal Akidah Akhlak</h2>
-                        <p class="text-slate-600 text-sm mt-1">Uji pemahamanmu tentang Sifat Wajib, Sifat Mustahil, dan Pengelompokannya.</p>
+                        <h3 id="quiz-mode-title" class="text-2xl font-bold text-slate-800">Modul Pilihan Ganda (A-E)</h3>
+                        <p id="quiz-mode-subtitle" class="text-slate-600 text-sm mt-1">10 Soal Evaluasi Berbasis HOTS dengan 5 Opsi Jawaban.</p>
                     </div>
-                    <div class="bg-slate-50 p-4 rounded-xl border text-left text-xs sm:text-sm text-slate-600 space-y-2">
-                        <p class="font-semibold text-slate-800">Ketentuan Kuis:</p>
-                        <ul class="list-disc list-inside space-y-1">
-                            <li>Terdiri dari 10 soal pilihan ganda.</li>
-                            <li>Setiap soal memiliki 4 opsi jawaban.</li>
-                            <li>Skor akhir dan umpan balik pembahasan akan langsung ditampilkan di akhir kuis.</li>
+                    <div class="bg-slate-50 p-4 rounded-xl border text-left text-xs sm:text-sm text-slate-600 space-y-2 max-w-lg mx-auto">
+                        <p class="font-semibold text-slate-800">Ketentuan Latihan:</p>
+                        <ul id="quiz-rules-list" class="list-disc list-inside space-y-1">
+                            <li>Terdiri dari 10 soal Pilihan Ganda (A s.d. E).</li>
+                            <li>Pilih 1 jawaban yang paling tepat.</li>
+                            <li>Skor dan pembahasan langsung ditampilkan setelah menjawab.</li>
                         </ul>
                     </div>
                     <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95">
-                        <i class="fa-solid fa-play mr-2"></i> Mulai Kuis Sekarang
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Latihan Sekarang
                     </button>
                 </div>
 
@@ -431,6 +449,60 @@
                             <div id="quiz-progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
                         </div>
                     </div>
+
+                    <!-- Question Container -->
+                    <div class="bg-slate-50 p-4 sm:p-6 rounded-xl border border-slate-200 space-y-4">
+                        <h3 id="quiz-question" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">
+                            <!-- Question text injected here -->
+                        </h3>
+                        <p id="quiz-complex-hint" class="hidden text-xs font-bold text-amber-700 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Jawaban dapat lebih dari satu. Centang semua opsi yang benar lalu klik tombol "Kirim Jawaban".
+                        </p>
+                    </div>
+
+                    <!-- Options Container -->
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <!-- Submit / Next Controls -->
+                    <div class="space-y-4 pt-2">
+                        <button id="quiz-submit-complex-btn" onclick="submitComplexAnswer()" class="hidden w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Jawaban
+                        </button>
+
+                        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-xs sm:text-sm">
+                            <!-- Feedback content injected here -->
+                        </div>
+
+                        <button id="quiz-next-btn" onclick="nextQuestion()" disabled class="w-full py-3 bg-slate-300 text-slate-500 font-bold rounded-xl cursor-not-allowed transition">
+                            Soal Berikutnya <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result View -->
+                <div id="quiz-result" class="hidden text-center space-y-6 py-4">
+                    <div id="result-icon-container" class="w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-emerald-100 text-emerald-600">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-slate-800">Latihan Selesai!</h3>
+                        <p id="result-message" class="text-slate-600 text-sm max-w-md mx-auto">Selamat! Kamu telah menyelesaikan modul latihan ini.</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl max-w-xs mx-auto">
+                        <span class="block text-xs text-emerald-700 font-bold uppercase tracking-wider">Nilai Akhir</span>
+                        <span id="result-score-number" class="text-4xl font-extrabold text-emerald-800">100</span>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="startQuiz()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-sm">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Coba Lagi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
 
         <!-- SECTION 4: GAME INTERAKTIF -->
         <section id="tab-game" class="tab-content hidden space-y-6">
@@ -606,67 +678,250 @@
             { id: 20, name: "Abkama", meaning: "Zat yang bisu", lawan: "Mutakalliman", dalil: "QS. An-Nisa': 164" }
         ];
 
-        /* ==================== DATA KUIS ==================== */
-        const quizQuestions = [
+        /* ==================== DATA KUIS PEMBAHARUAN (PG SINGLE & PG KOMPLEKS) ==================== */
+        const quizSingleQuestions = [
             {
-                question: "Sifat-sifat yang khusus dimiliki oleh Allah Swt dan pasti ada pada Dzat-Nya disebut...",
-                options: ["Sifat Jaiz", "Sifat Wajib", "Sifat Mustahil", "Sifat Sunnah"],
-                answer: 1,
-                explanation: "Sifat Wajib adalah sifat-sifat yang khusus dimiliki oleh Allah dan pasti ada pada-Nya."
-            },
-            {
-                question: "Sifat Wajib Allah 'Mukhālafatuhu li al-ḥawāditsi' memiliki arti...",
-                options: ["Berdiri sendiri tanpa bantuan", "Ada dengan sendirinya", "Berbeda dengan makhluk ciptaan-Nya", "Maha Mengetahui segala hal"],
-                answer: 2,
-                explanation: "Mukhālafatuhu li al-ḥawāditsi artinya Berbeda dengan makhluk ciptaan-Nya."
-            },
-            {
-                question: "Lawan atau sifat mustahil dari sifat 'Qudrat' (Berkuasa) adalah...",
-                options: ["'Ajzun (Lemah)", "Jahlun (Bodoh)", "Mautun (Mati)", "Karahah (Terpaksa)"],
+                question: "Sifat wajib Allah adalah sifat kesempurnaan yang pasti dimiliki Allah Swt. dan tidak mungkin terpisah dari-Nya. Sementara itu, sifat mustahil merupakan kebalikan dari sifat wajib Allah. Berdasarkan pengertian tersebut, hubungan yang tepat antara sifat wajib dan sifat mustahil Allah adalah ....",
+                options: [
+                    "Wujud berarti ada, sedangkan adam berarti tidak ada.",
+                    "Qidam berarti kekal, sedangkan fana berarti terdahulu.",
+                    "Baqa berarti Allah bergantung kepada makhluk, sedangkan huduts berarti Allah berdiri sendiri.",
+                    "Wahdaniyah berarti Allah berbilang, sedangkan ta'addud berarti Allah Maha Esa.",
+                    "Qudrat berarti Allah lemah, sedangkan ajzun berarti Allah Maha Kuasa."
+                ],
                 answer: 0,
-                explanation: "Lawan dari Qudrat (Berkuasa) adalah 'Ajzun yang artinya Lemah."
+                explanation: "Hubungan yang tepat adalah Wujud (Ada) yang berlawanan dengan sifat mustahilnya yaitu Adam (Tidak Ada)."
             },
             {
-                question: "Sifat Wajib yang hanya berhubungan dengan Dzat Allah semata (seperti Wujud) dikelompokkan dalam sifat...",
-                options: ["Salbiyah", "Ma'ani", "Nafsiyah", "Ma'nawiyah"],
-                answer: 2,
-                explanation: "Sifat Nafsiyah adalah sifat yang hanya berhubungan dengan Dzat Allah semata, yaitu Wujud."
-            },
-            {
-                question: "Berapa jumlah Sifat Jaiz bagi Allah Swt?",
-                options: ["20 Sifat", "5 Sifat", "7 Sifat", "1 Sifat"],
+                question: "Ketika menghadapi ujian, seorang murid berdoa dengan sungguh-sungguh. Ia meyakini bahwa Allah mengetahui segala sesuatu, baik yang terlihat maupun yang tersembunyi, serta mendengar setiap doa hamba-Nya. Perilaku tersebut merupakan penerapan pemahaman terhadap sifat wajib Allah, yaitu ....",
+                options: [
+                    "Qidam dan Baqa.",
+                    "Qudrat dan Iradat.",
+                    "Sama' dan Basar.",
+                    "Ilmu dan Sama’.",
+                    "Sami'un dan Bashiran."
+                ],
                 answer: 3,
-                explanation: "Sifat Jaiz bagi Allah Swt hanya ada 1, yaitu kebebasan berbuat sesuatu yang mungkin atau meninggalkannya."
+                explanation: "Meyakini Allah mengetahui segala hal merujuk pada sifat Ilmu, dan meyakini Allah mendengar doa merujuk pada sifat Sama'."
             },
             {
-                question: "Sifat 'Qidam', 'Baqa\'', dan 'Wahdaniyah' tergolong ke dalam kelompok sifat...",
-                options: ["Salbiyah", "Nafsiyah", "Ma'ani", "Ma'nawiyah"],
-                answer: 0,
-                explanation: "Sifat Salbiyah menafikan sifat yang tidak layak bagi Allah, terdiri dari Qidam, Baqa', Mukhalafatu lil hawaditsi, Qiyamuhu binafsihi, dan Wahdaniyah."
-            },
-            {
-                question: "Apa arti dari sifat mustahil 'Ta'addud'?",
-                options: ["Musnah / Binasa", "Berbilang / Lebih dari satu", "Memerlukan bantuan lain", "Ada yang mendahului"],
+                question: "Perhatikan pernyataan berikut!\nAllah Swt. menciptakan alam semesta beserta seluruh isinya tanpa membutuhkan bantuan siapa pun. Allah juga tidak memiliki ketergantungan terhadap makhluk-Nya.\nBerdasarkan pernyataan tersebut, sifat wajib Allah yang paling tepat adalah ....",
+                options: [
+                    "Qidam dan Baqa.",
+                    "Qiyamuhu Binafsihi dan Mukhalafatuhu lil Hawaditsi.",
+                    "Wahdaniyah dan Qudrat.",
+                    "Hayat dan Ilmu.",
+                    "Iradat dan Kalam."
+                ],
                 answer: 1,
-                explanation: "Ta'addud artinya Berbilang (lebih dari satu), yang merupakan lawan dari sifat Wahdaniyah (Esa)."
+                explanation: "Tidak membutuhkan bantuan siapapun mencerminkan Qiyamuhu Binafsihi (Berdiri Sendiri) dan ketidakgantungan penuh mencerminkan kesempurnaan-Nya dari ciptaan (Mukhalafatuhu lil Hawaditsi)."
             },
             {
-                question: "Sifat 'Kaunuhu Qadiran' merupakan konsekuensi/kelaziman dari sifat Ma'ani 'Qudrat'. Sifat ini termasuk kelompok...",
-                options: ["Nafsiyah", "Salbiyah", "Ma'ani", "Ma'nawiyah"],
+                question: "Seorang murid berpendapat bahwa Allah Swt. memiliki sifat yang sama dengan manusia karena manusia juga dapat mendengar, melihat, mengetahui, dan berbicara. Analisis yang paling tepat untuk mengoreksi pendapat tersebut adalah ....",
+                options: [
+                    "Sifat Allah dan sifat manusia sepenuhnya sama karena menggunakan istilah yang serupa.",
+                    "Allah memiliki sifat yang terbatas sebagaimana kemampuan manusia.",
+                    "Sifat Allah hanya dapat diketahui melalui pengalaman indrawi manusia.",
+                    "Sifat Allah merupakan sifat kesempurnaan yang tidak sama dengan sifat makhluk, meskipun menggunakan istilah yang serupa.",
+                    "Allah memperoleh kemampuan mendengar dan melihat sebagaimana manusia setelah menciptakan alam semesta."
+                ],
                 answer: 3,
-                explanation: "Sifat Ma'nawiyah adalah kelaziman dari sifat Ma'ani yang selalu menyertainya."
+                explanation: "Sifat-sifat Allah adalah mutlak dan sempurna, jauh dari kekurangan, serta tidak sama dengan sifat makhluk meskipun secara bahasa memiliki kesamaan nama istilah."
             },
             {
-                question: "QS. Al-Ikhlas ayat 1-4 merupakan dalil naqli yang menegaskan bahwa Allah mustahil bersifat...",
-                options: ["'Ajzun", "Ta'addud", "Fana", "Jahlun"],
+                question: "Seorang murid merasa bahwa tidak ada seorang pun yang mengetahui perbuatan buruk yang dilakukannya karena ia melakukannya secara sembunyi-sembunyi. Ia beranggapan bahwa selama tidak diketahui manusia, perbuatannya tidak akan dipertanggungjawabkan.\nPenilaian yang paling tepat berdasarkan sifat-sifat Allah adalah ....",
+                options: [
+                    "Pendapat tersebut benar karena Allah hanya mengetahui perbuatan yang dilakukan secara terang-terangan.",
+                    "Pendapat tersebut keliru karena Allah memiliki sifat Ilmu dan Basar yang meliputi segala sesuatu.",
+                    "Pendapat tersebut benar karena Allah hanya mendengar doa manusia.",
+                    "Pendapat tersebut keliru karena Allah hanya mengetahui perbuatan manusia setelah diberitahukan malaikat.",
+                    "Pendapat tersebut benar karena manusia memiliki kebebasan mutlak tanpa pengawasan Allah."
+                ],
                 answer: 1,
-                explanation: "QS. Al-Ikhlas menegaskan keesaan Allah dan menolak sifat Ta'addud (berbilang)."
+                explanation: "Pendapat tersebut salah/keliru karena Allah memiliki sifat Ilmu (Maha Mengetahui) dan Basar (Maha Melihat) yang menjangkau seluruh ruang dan perbuatan tersembunyi."
             },
             {
-                question: "Allah tidak memerlukan bantuan dari makhluk-Nya karena Allah memiliki sifat Wajib...",
-                options: ["Qiyāmuhu Binafsihi", "Mukhālafatuhu li al-ḥawāditsi", "Qidam", "Wujud"],
-                answer: 0,
-                explanation: "Qiyāmuhu Binafsihi artinya Allah Berdiri Sendiri tanpa memerlukan bantuan siapapun."
+                question: "Dalam diskusi kelas, seorang murid menyatakan bahwa Allah dapat memiliki sifat lemah, bodoh, atau mati karena sifat-sifat tersebut juga dapat ditemukan pada makhluk hidup. Bagaimana penilaian yang paling tepat terhadap pernyataan tersebut?",
+                options: [
+                    "Benar, karena Allah dan makhluk sama-sama memiliki sifat yang beragam.",
+                    "Benar, karena sifat Allah dapat berubah sesuai dengan kehendak makhluk.",
+                    "Salah, karena sifat ajzun, jahlun, dan mautun merupakan sifat mustahil yang bertentangan dengan kesempurnaan Allah.",
+                    "Salah, karena Allah hanya memiliki sifat wajib yang berhubungan dengan kekuasaan.",
+                    "Benar, karena Allah dapat mengalami perubahan sebagaimana makhluk-Nya."
+                ],
+                answer: 2,
+                explanation: "Pernyataan salah karena Ajzun (lemah), Jahlun (bodoh), dan Mautun (mati) adalah sifat mustahil yang secara akal bertentangan dengan Maha Kesempurnaan Dzat Allah Swt."
+            },
+            {
+                question: "Perhatikan dua pendapat berikut!\n- Pendapat I: Mengenal sifat-sifat Allah cukup dilakukan dengan menghafalkan 20 sifat wajib tanpa memahami maknanya.\n- Pendapat II: Mengenal sifat-sifat Allah harus disertai pemahaman dan penghayatan sehingga memengaruhi perilaku sehari-hari.\nBerdasarkan keutamaan mengenal sifat-sifat Allah, pendapat yang paling tepat adalah ....",
+                options: [
+                    "Pendapat I, karena menghafal merupakan satu-satunya cara meningkatkan keimanan.",
+                    "Pendapat I, karena pemahaman terhadap sifat Allah tidak berpengaruh terhadap perilaku.",
+                    "Kedua pendapat sama-sama keliru karena sifat Allah tidak perlu dipelajari.",
+                    "Pendapat II, karena mengenal Allah dapat meningkatkan keimanan, kecintaan, ketakwaan, dan kesadaran untuk beribadah kepada-Nya.",
+                    "Kedua pendapat benar karena mengenal Allah tidak memiliki hubungan dengan kehidupan manusia."
+                ],
+                answer: 3,
+                explanation: "Pendapat II adalah yang paling tepat karena mengenal sifat Allah secara utuh harus diresapi dan diwujudkan dalam akhlakul karimah sehari-hari."
+            },
+            {
+                question: "OSIM akan membuat poster edukasi bertema \"Allah Maha Melihat dan Maha Mendengar\". Poster tersebut ditujukan untuk meningkatkan kesadaran murid agar selalu berperilaku baik, baik ketika berada di hadapan orang lain maupun ketika sendirian. Kalimat kampanye yang paling tepat adalah ....",
+                options: [
+                    "Berbuat baiklah hanya ketika ada guru yang mengawasi.",
+                    "Hindari perbuatan buruk hanya agar tidak mendapatkan hukuman manusia.",
+                    "Allah Maha Melihat dan Maha Mendengar, maka jagalah perilaku dan ucapan di mana pun berada.",
+                    "Perbuatan tersembunyi tidak perlu dipertanggungjawabkan kepada siapa pun.",
+                    "Kebaikan cukup dilakukan ketika mendapatkan penghargaan dari orang lain."
+                ],
+                answer: 2,
+                explanation: "Kalimat C merupakan kalimat pengingat terbaik yang mencerminkan kesadaran atas pengawasan Allah yang Maha Melihat (Basar) dan Maha Mendengar (Sama')."
+            },
+            {
+                question: "Sekelompok murid mendapatkan tugas membuat proyek pembelajaran tentang sifat wajib dan sifat mustahil Allah. Proyek tersebut harus membantu teman-temannya memahami hubungan antara kedua sifat tersebut secara sistematis. Rancangan proyek yang paling tepat adalah ....",
+                options: [
+                    "Membuat daftar nama sifat Allah tanpa penjelasan maknanya.",
+                    "Membuat peta konsep yang menghubungkan 20 sifat wajib Allah dengan sifat mustahil yang menjadi kebalikannya, disertai arti dan contoh dalil.",
+                    "Membuat poster berisi gambar alam semesta tanpa menghubungkannya dengan sifat Allah.",
+                    "Menyusun cerita tentang sifat-sifat manusia tanpa menjelaskan perbedaannya dengan sifat Allah.",
+                    "Membuat permainan yang hanya menguji kemampuan menghafalkan istilah bahasa Arab tanpa memahami maknanya."
+                ],
+                answer: 1,
+                explanation: "Membuat peta konsep terstruktur yang mengaitkan sifat wajib dan lawannya (sifat mustahil) beserta dalil merupakan metode pembelajaran paling sistematis."
+            },
+            {
+                question: "Madrasah akan menyelenggarakan program pembiasaan karakter berdasarkan pemahaman sifat-sifat Allah. Program tersebut diharapkan mampu membentuk murid yang jujur, disiplin, bertanggung jawab, dan memiliki kesadaran bahwa Allah selalu mengetahui segala perbuatannya. Program yang paling tepat untuk mencapai tujuan tersebut adalah ....",
+                options: [
+                    "Mengadakan perlombaan menghafal sifat wajib Allah tanpa kegiatan penerapan.",
+                    "Memberikan penghargaan kepada murid yang berperilaku baik hanya ketika diawasi guru.",
+                    "Membuat kegiatan pembelajaran yang hanya berfokus pada penulisan nama-nama sifat Allah.",
+                    "Menyelenggarakan ceramah satu kali tanpa tindak lanjut pembiasaan.",
+                    "Membuat gerakan pembiasaan kejujuran, refleksi diri, doa, dan evaluasi perilaku dengan mengaitkan sifat Ilmu, Sama', dan Basar Allah."
+                ],
+                answer: 4,
+                explanation: "Program gerakan pembiasaan nyata (refleksi & evaluasi) yang dikaitkan dengan sifat Ilmu, Sama', dan Basar terbukti efektif membentuk karakter jujur dan disiplin."
+            }
+        ];
+
+        const quizComplexQuestions = [
+            {
+                question: "Perhatikan pasangan sifat wajib dan sifat mustahil Allah berikut!\n1. Wujud – Adam\n2. Qidam – Huduts\n3. Baqa – Fana\n4. Qudrat – Iradat\n5. Wahdaniyah – Ta'addud\nPasangan sifat yang menunjukkan hubungan sifat wajib dengan sifat mustahil sebagai lawannya adalah ....",
+                options: [
+                    "Pernyataan 1 (Wujud - Adam)",
+                    "Pernyataan 2 (Qidam - Huduts)",
+                    "Pernyataan 3 (Baqa - Fana)",
+                    "Pernyataan 4 (Qudrat - Iradat)",
+                    "Pernyataan 5 (Wahdaniyah - Ta'addud)"
+                ],
+                answers: [0, 1, 2, 4], // A, B, C, E
+                explanation: "Pernyataan 1, 2, 3, dan 5 merupakan pasangan sifat wajib dan lawannya (sifat mustahil). Sedangkan Pernyataan 4 (Qudrat - Iradat) keduanya merupakan Sifat Wajib Allah."
+            },
+            {
+                question: "Ketika terjadi bencana alam, sebagian murid bertanya mengapa Allah mengetahui segala sesuatu, tetapi manusia tetap diberikan kesempatan untuk berusaha dan berdoa. Guru kemudian menjelaskan bahwa Allah memiliki kehendak mutlak dan kekuasaan atas segala sesuatu, sedangkan manusia wajib berikhtiar dan berdoa.\nPernyataan yang tepat untuk menganalisis penjelasan tersebut adalah ....",
+                options: [
+                    "Sifat Iradat menunjukkan bahwa Allah Maha Berkehendak.",
+                    "Sifat Qudrat menunjukkan bahwa Allah Maha Kuasa atas segala sesuatu.",
+                    "Sifat Karahah menunjukkan bahwa Allah dipaksa oleh keadaan.",
+                    "Sifat Ajzun menunjukkan bahwa Allah memiliki keterbatasan kekuasaan.",
+                    "Sifat Jaiz menunjukkan bahwa Allah boleh melakukan atau tidak melakukan sesuatu yang mungkin sesuai kehendak-Nya."
+                ],
+                answers: [0, 1, 4], // A, B, E
+                explanation: "Pernyataan A, B, dan E tepat menjelaskan kekuasaan mutlak (Qudrat), kehendak (Iradat), dan sifat bebas berbuat (Jaiz). Karahah dan Ajzun adalah sifat mustahil Allah."
+            },
+            {
+                question: "Sifat wajib Allah dikelompokkan menjadi empat bagian, yaitu nafsiyah, salbiyah, ma'ani, dan ma'nawiyah. Berdasarkan pengelompokan tersebut, pernyataan yang tepat adalah ....",
+                options: [
+                    "Wujud merupakan satu-satunya sifat nafsiyah.",
+                    "Qidam, Baqa, dan Wahdaniyah termasuk sifat salbiyah.",
+                    "Qudrat, Iradat, Ilmu, Hayat, Sama', Basar, dan Kalam termasuk sifat ma'ani.",
+                    "Kaunuhu Qadiran, Kaunuhu Muridan, dan Kaunuhu 'Aliman termasuk sifat ma'nawiyah.",
+                    "Sifat ma'nawiyah merupakan sifat yang berdiri sendiri tanpa berkaitan dengan sifat ma'ani."
+                ],
+                answers: [0, 1, 2, 3], // A, B, C, D
+                explanation: "Pernyataan A, B, C, dan D semuanya benar sesuai klasifikasi Sifat Wajib Allah. Pernyataan E salah karena sifat ma'nawiyah selalu merupakan kelaziman dari sifat ma'ani."
+            },
+            {
+                question: "Seorang murid mengatakan bahwa Allah tidak mengetahui kesalahan yang dilakukannya selama tidak ada orang lain yang melihat. Ia menganggap bahwa perbuatan yang tersembunyi tidak akan diketahui oleh Allah.\nBerdasarkan pemahaman terhadap sifat wajib Allah, pernyataan yang tepat untuk membantah pendapat tersebut adalah ....",
+                options: [
+                    "Allah memiliki sifat Ilmu, yaitu mengetahui segala sesuatu, baik yang tampak maupun tersembunyi.",
+                    "Allah memiliki sifat Basar, yaitu Maha Melihat segala sesuatu tanpa batas.",
+                    "Allah hanya mengetahui perbuatan manusia yang dilaporkan oleh malaikat.",
+                    "Allah memiliki sifat Sama', yaitu Maha Mendengar segala sesuatu.",
+                    "Allah hanya melihat perbuatan manusia ketika manusia sedang melaksanakan ibadah."
+                ],
+                answers: [0, 1, 3], // A, B, D
+                explanation: "Pernyataan A, B, dan D tepat membantah kebodohan tersebut berdasarkan sifat Ilmu, Basar, dan Sama' Allah yang tidak dibatasi penglihatan fisik atau laporan malaikat."
+            },
+            {
+                question: "Dalam suatu pembelajaran, guru meminta murid menjelaskan mengapa Allah tidak mungkin memiliki sifat yang sama dengan makhluk-Nya. Beberapa murid memberikan pendapat sebagai berikut:\nA. Allah memiliki sifat Mukhalafatuhu lil Hawaditsi, yang berarti berbeda dengan seluruh makhluk ciptaan-Nya.\nB. Allah memiliki sifat Qiyamuhu Binafsihi, yang menunjukkan bahwa Allah berdiri sendiri dan tidak membutuhkan siapa pun.\nC. Allah memiliki sifat Mumatsalatuhu lil Hawaditsi, yang berarti menyerupai makhluk-Nya.\nD. Allah memiliki sifat Ihtiyaju lighairihi, yang berarti membutuhkan bantuan makhluk lain.\nE. Sifat-sifat Allah merupakan sifat kesempurnaan yang tidak dapat disamakan dengan keterbatasan makhluk.\nPendapat yang benar adalah ....",
+                options: [
+                    "Pendapat A",
+                    "Pendapat B",
+                    "Pendapat C",
+                    "Pendapat D",
+                    "Pendapat E"
+                ],
+                answers: [0, 1, 4], // A, B, E
+                explanation: "Pendapat A, B, dan E benar. C (Mumatsalatuhu lil hawaditsi) dan D (Ihtiyaju lighairihi) adalah Sifat Mustahil bagi Allah Swt."
+            },
+            {
+                question: "Seorang murid berpendapat bahwa sifat jaiz Allah berarti Allah bebas melakukan segala sesuatu tanpa batas, termasuk melakukan hal-hal yang bertentangan dengan kesempurnaan-Nya.\nEvaluasi yang paling tepat terhadap pendapat tersebut adalah ....",
+                options: [
+                    "Pendapat tersebut benar karena Allah memiliki kebebasan mutlak.",
+                    "Pendapat tersebut keliru karena sifat jaiz Allah berkaitan dengan kemungkinan Allah melakukan atau tidak melakukan sesuatu yang mungkin (mumkin).",
+                    "Sifat jaiz Allah disebut fi'lu kulli mumkinin au tarkuhu.",
+                    "Sifat jaiz berarti Allah wajib melakukan seluruh perkara yang mungkin.",
+                    "Sifat jaiz Allah menunjukkan bahwa tidak ada kewajiban bagi Allah untuk melakukan atau meninggalkan perkara yang mungkin, sesuai kehendak-Nya."
+                ],
+                answers: [1, 2, 4], // B, C, E
+                explanation: "Pernyataan B, C, dan E merupakan evaluasi dan kaidah yang paling tepat tentang batasan definisi Sifat Jaiz Allah Swt."
+            },
+            {
+                question: "Mengenal sifat-sifat Allah bukan hanya bertujuan untuk memperoleh pengetahuan, tetapi juga untuk meningkatkan kualitas keimanan dan perilaku manusia. Perhatikan beberapa pernyataan berikut! Pernyataan yang menunjukkan keutamaan mengenal sifat-sifat Allah adalah ....",
+                options: [
+                    "Mengenal Allah dapat meningkatkan kecintaan dan ketakwaan kepada-Nya.",
+                    "Mengenal sifat Allah mendorong manusia untuk semakin ikhlas dalam beribadah.",
+                    "Mengenal Allah membuat manusia merasa tidak membutuhkan pertolongan dan petunjuk-Nya.",
+                    "Mengenal sifat Allah dapat menumbuhkan kesadaran bahwa setiap perbuatan manusia berada dalam pengetahuan Allah.",
+                    "Mengenal Allah menjadikan manusia bebas dari kewajiban menjalankan perintah agama."
+                ],
+                answers: [0, 1, 3], // A, B, D
+                explanation: "Pernyataan A, B, dan D dengan jelas menggambarkan keutamaan dan hikmah positif dari mengenal Sifat Allah dalam kehidupan sehari-hari."
+            },
+            {
+                question: "Kelompok belajar Akidah Akhlak akan membuat media pembelajaran berupa kartu pasangan (matching cards) tentang 20 sifat wajib dan 20 sifat mustahil Allah. Media tersebut harus membantu murid mengidentifikasi pasangan sifat yang saling berlawanan. Pasangan yang tepat untuk dimasukkan ke dalam media tersebut adalah ....",
+                options: [
+                    "Wujud – Adam.",
+                    "Qidam – Huduts.",
+                    "Baqa – Fana.",
+                    "Qudrat – Ajzun.",
+                    "Iradat – Ilmu."
+                ],
+                answers: [0, 1, 2, 3], // A, B, C, D
+                explanation: "Pasangan A, B, C, dan D benar pasangan berlawanan (Wajib - Mustahil). Pasangan E (Iradat - Ilmu) tidak tepat karena keduanya Sifat Wajib."
+            },
+            {
+                question: "Murid diminta menyusun rancangan kegiatan pembiasaan yang mengintegrasikan pemahaman sifat-sifat Allah dalam kehidupan sehari-hari. Kegiatan tersebut harus menumbuhkan sikap disiplin, jujur, dan bertanggung jawab. Rancangan kegiatan yang tepat untuk diterapkan adalah ....",
+                options: [
+                    "Membuat jurnal refleksi harian untuk mengevaluasi perilaku dengan mengingat bahwa Allah Maha Mengetahui (Al-'Alim).",
+                    "Membiasakan berkata jujur karena Allah Maha Mendengar (As-Sami') setiap ucapan manusia.",
+                    "Membiasakan menjaga perilaku karena Allah Maha Melihat (Al-Bashir).",
+                    "Membiasakan berbuat baik hanya ketika mendapatkan pengawasan langsung dari guru.",
+                    "Membuat kesepakatan kelas untuk membangun kejujuran dan tanggung jawab meskipun tidak ada orang yang mengawasi."
+                ],
+                answers: [0, 1, 2, 4], // A, B, C, E
+                explanation: "Rancangan A, B, C, dan E menanamkan kesadaran murni keimanan. Pilihan D salah karena berbuat baik hanya bila diawasi guru bertentangan dengan keikhlasan."
+            },
+            {
+                question: "Madrasah akan menyelenggarakan proyek pembelajaran bertema \"Mengenal Allah, Menguatkan Iman\". Proyek tersebut harus menghasilkan karya yang mengintegrasikan pengetahuan tentang sifat wajib, sifat mustahil, dan sifat jaiz Allah serta penerapannya dalam kehidupan. Rancangan proyek yang tepat untuk dilaksanakan adalah ....",
+                options: [
+                    "Membuat infografis tentang pengertian, pengelompokan, dan contoh sifat wajib serta sifat mustahil Allah.",
+                    "Membuat video edukasi yang menjelaskan makna sifat jaiz Allah beserta contoh pemahamannya.",
+                    "Membuat peta konsep hubungan sifat wajib dan sifat mustahil Allah serta mempresentasikan maknanya.",
+                    "Membuat daftar hafalan sifat Allah tanpa penjelasan dan refleksi penerapannya.",
+                    "Menyusun kampanye karakter yang menghubungkan pemahaman sifat-sifat Allah dengan perilaku jujur, disiplin, dan bertanggung jawab."
+                ],
+                answers: [0, 1, 2, 4], // A, B, C, E
+                explanation: "Rancangan A, B, C, dan E adalah media dan aksi proyek inovatif bernilai tinggi. Sedangkan rancangan D tidak reflektif dan terkesan pasif."
             }
         ];
 
@@ -825,11 +1080,293 @@
             }
         }
 
+        /* ==================== KUIS LOGIC (PG SINGLE & PG KOMPLEKS) ==================== */
+        let activeQuizCategory = 'single'; // 'single' or 'complex'
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let selectedComplexAnswers = [];
+
+        function switchQuizCategory(category) {
+            playSound('click');
+            activeQuizCategory = category;
+
+            const singleBtn = document.getElementById('btn-quiz-cat-single');
+            const complexBtn = document.getElementById('btn-quiz-cat-complex');
+            const modeTitle = document.getElementById('quiz-mode-title');
+            const modeSubtitle = document.getElementById('quiz-mode-subtitle');
+            const rulesList = document.getElementById('quiz-rules-list');
+
+            if (category === 'single') {
+                singleBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
+                complexBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
+                modeTitle.textContent = "Modul Pilihan Ganda (A-E)";
+                modeSubtitle.textContent = "10 Soal Evaluasi Berbasis HOTS dengan 5 Opsi Jawaban.";
+                rulesList.innerHTML = `
+                    <li>Terdiri dari 10 soal Pilihan Ganda (A s.d. E).</li>
+                    <li>Pilih 1 jawaban yang paling tepat.</li>
+                    <li>Skor dan pembahasan langsung ditampilkan setelah menjawab.</li>
+                `;
+            } else {
+                complexBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
+                singleBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
+                modeTitle.textContent = "Modul Pilihan Ganda Kompleks";
+                modeSubtitle.textContent = "10 Soal Analisis Analitis dengan Multi-Jawaban Benar.";
+                rulesList.innerHTML = `
+                    <li>Terdiri dari 10 soal Pilihan Ganda Kompleks.</li>
+                    <li>Pilihan jawaban yang benar dapat lebih dari satu (Multi-select).</li>
+                    <li>Pilih semua jawaban yang menurutmu benar lalu tekan 'Kirim Jawaban'.</li>
+                `;
+            }
+
+            document.getElementById('quiz-start').classList.remove('hidden');
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        }
+
+        function startQuiz() {
+            playSound('click');
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedOption = null;
+            selectedComplexAnswers = [];
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            selectedComplexAnswers = [];
+
+            const isSingle = activeQuizCategory === 'single';
+            const questions = isSingle ? quizSingleQuestions : quizComplexQuestions;
+            const q = questions[currentQuestionIndex];
+
+            // Update Progress
+            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+            document.getElementById('quiz-score-live').textContent = `Skor: ${score}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+
+            // Set Question Text
+            document.getElementById('quiz-question').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
+
+            // Handle Hint & Submit Button for Complex
+            const complexHint = document.getElementById('quiz-complex-hint');
+            const submitComplexBtn = document.getElementById('quiz-submit-complex-btn');
+
+            if (isSingle) {
+                complexHint.classList.add('hidden');
+                submitComplexBtn.classList.add('hidden');
+            } else {
+                complexHint.classList.remove('hidden');
+                submitComplexBtn.classList.remove('hidden');
+                submitComplexBtn.disabled = false;
+            }
+
+            // Reset Feedback & Next Button
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            nextBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+
+            // Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            if (isSingle) {
+                optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                    <button onclick="selectSingleOption(${idx})" id="opt-btn-${idx}" 
+                            class="w-full text-left p-3 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition text-xs sm:text-sm text-slate-700 font-medium flex items-center justify-between">
+                        <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                        <i class="fa-regular fa-circle text-slate-300 text-base" id="opt-icon-${idx}"></i>
+                    </button>
+                `).join('');
+            } else {
+                optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                    <button onclick="toggleComplexOption(${idx})" id="opt-btn-${idx}" 
+                            class="w-full text-left p-3 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-amber-50/50 hover:border-amber-300 transition text-xs sm:text-sm text-slate-700 font-medium flex items-center justify-between">
+                        <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                        <i class="fa-regular fa-square text-slate-300 text-base" id="opt-icon-${idx}"></i>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function selectSingleOption(index) {
+            if (selectedOption !== null) return;
+            selectedOption = index;
+
+            const q = quizSingleQuestions[currentQuestionIndex];
+            const isCorrect = index === q.answer;
+
+            if (isCorrect) {
+                score += 10;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Highlight Options
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                const icon = document.getElementById(`opt-icon-${idx}`);
+                btn.disabled = true;
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                    icon.className = 'fa-solid fa-circle-check text-emerald-600 text-base';
+                } else if (idx === index && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                    icon.className = 'fa-solid fa-circle-xmark text-red-600 text-base';
+                }
+            });
+
+            // Show Feedback
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-check-circle mr-1 text-emerald-600"></i> <strong>Jawaban Tepat!</strong> ${q.explanation}`;
+            } else {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-red-100 text-red-800 border border-red-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Jawaban Kurang Tepat! (Kunci: ${String.fromCharCode(65 + q.answer)})</strong><br>${q.explanation}`;
+            }
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+        }
+
+        function toggleComplexOption(index) {
+            playSound('click');
+            const pos = selectedComplexAnswers.indexOf(index);
+            const btn = document.getElementById(`opt-btn-${index}`);
+            const icon = document.getElementById(`opt-icon-${index}`);
+
+            if (pos === -1) {
+                selectedComplexAnswers.push(index);
+                btn.classList.add('border-amber-500', 'bg-amber-50/70', 'text-amber-900');
+                icon.className = 'fa-solid fa-square-check text-amber-600 text-base';
+            } else {
+                selectedComplexAnswers.splice(pos, 1);
+                btn.classList.remove('border-amber-500', 'bg-amber-50/70', 'text-amber-900');
+                icon.className = 'fa-regular fa-square text-slate-300 text-base';
+            }
+        }
+
+        function submitComplexAnswer() {
+            if (selectedComplexAnswers.length === 0) {
+                alert("Silakan pilih setidaknya satu jawaban sebelum mengirim!");
+                return;
+            }
+
+            const q = quizComplexQuestions[currentQuestionIndex];
+            const submitBtn = document.getElementById('quiz-submit-complex-btn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // Sort arrays for matching
+            const userAnsSorted = [...selectedComplexAnswers].sort((a, b) => a - b);
+            const correctAnsSorted = [...q.answers].sort((a, b) => a - b);
+
+            const isExactMatch = userAnsSorted.length === correctAnsSorted.length && 
+                                 userAnsSorted.every((val, index) => val === correctAnsSorted[index]);
+
+            if (isExactMatch) {
+                score += 10;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Render option highlights
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                const icon = document.getElementById(`opt-icon-${idx}`);
+                btn.disabled = true;
+
+                const isTargetCorrect = q.answers.includes(idx);
+                const isUserSelected = selectedComplexAnswers.includes(idx);
+
+                if (isTargetCorrect) {
+                    btn.className = 'w-full text-left p-3 sm:p-4 rounded-xl border border-emerald-500 bg-emerald-100 text-emerald-900 font-medium flex items-center justify-between text-xs sm:text-sm';
+                    icon.className = 'fa-solid fa-square-check text-emerald-600 text-base';
+                } else if (isUserSelected && !isTargetCorrect) {
+                    btn.className = 'w-full text-left p-3 sm:p-4 rounded-xl border border-red-500 bg-red-100 text-red-900 font-medium flex items-center justify-between text-xs sm:text-sm';
+                    icon.className = 'fa-solid fa-square-xmark text-red-600 text-base';
+                }
+            });
+
+            // Feedback
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            const correctLetters = q.answers.map(a => String.fromCharCode(65 + a)).join(', ');
+
+            if (isExactMatch) {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-check-circle mr-1 text-emerald-600"></i> <strong>Sempurna! Semua pilihanmu tepat (Kunci: ${correctLetters})</strong><br>${q.explanation}`;
+            } else {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-red-100 text-red-800 border border-red-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Jawaban Belum Sempurna. (Kunci Benar: ${correctLetters})</strong><br>${q.explanation}`;
+            }
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            const questions = activeQuizCategory === 'single' ? quizSingleQuestions : quizComplexQuestions;
+            
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.classList.remove('hidden');
+
+            const scoreDisplay = document.getElementById('result-score-number');
+            const messageDisplay = document.getElementById('result-message');
+            const iconContainer = document.getElementById('result-icon-container');
+
+            scoreDisplay.textContent = `${score} / 100`;
+
+            if (score >= 80) {
+                playSound('win');
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-emerald-100 text-emerald-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-award"></i>';
+                messageDisplay.textContent = "Sangat Luar Biasa! Pemahamanmu tentang Sifat-Sifat Allah Swt sangat tajam dan sempurna.";
+            } else if (score >= 60) {
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-amber-100 text-amber-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
+                messageDisplay.textContent = "Cukup Bagus! Kamu sudah memahami sebagian besar sifat Allah, tingkatkan lagi latihannya!";
+            } else {
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-red-100 text-red-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                messageDisplay.textContent = "Jangan patah semangat! Pelajari kembali tab Materi Pembelajaran dan tonton videonya.";
+            }
+        }
+
         /* ==================== GAME EXTENDED LOGIC ==================== */
-        let currentGameMode = 'match'; // 'match' or 'quiz'
+        let currentGameMode = 'match';
         let comboStreak = 1;
 
-        // Challenge Quiz Game State
         const quizGameItems = [
             { name: "Wujūd", category: "Nafsiyah" },
             { name: "Qidam", category: "Salbiyah" },
@@ -890,260 +1427,7 @@
             }
         }
 
-        /* --- GAME MODE 1: MATCH PAIRS (MODIFIED WITH COMBO) --- */
-        function checkGameMatch() {
-            if (selectedWajib.pairId === selectedMustahil.pairId) {
-                // Correct Match
-                playSound('correct');
-                [selectedWajib.el, selectedMustahil.el].forEach(card => {
-                    card.classList.add('matched', 'opacity-50', 'pointer-events-none');
-                    card.classList.remove('ring-2', 'bg-emerald-200', 'bg-red-200');
-                    card.classList.add('bg-slate-200', 'border-slate-300');
-                    card.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600';
-                });
-
-                matchedCount++;
-                const addedScore = 20 * comboStreak;
-                gameScore += addedScore;
-                comboStreak++;
-
-                document.getElementById('game-score').textContent = gameScore;
-                document.getElementById('game-combo').textContent = `x${comboStreak}`;
-
-                selectedWajib = null;
-                selectedMustahil = null;
-
-                if (matchedCount === gamePairs.length) {
-                    clearInterval(gameTimer);
-                    setTimeout(() => {
-                        document.getElementById('modal-game-icon').className = "w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto";
-                        document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-trophy"></i>';
-                        document.getElementById('modal-game-title').textContent = "Selamat! Pasangan Cocok!";
-                        document.getElementById('modal-game-desc').textContent = "Kamu berhasil mencocokkan seluruh Sifat Wajib dan Sifat Mustahil!";
-                        document.getElementById('win-score').textContent = gameScore;
-                        document.getElementById('win-time').textContent = document.getElementById('game-timer').textContent;
-                        showWinModal();
-                    }, 500);
-                }
-            } else {
-                // Wrong Match
-                playSound('wrong');
-                comboStreak = 1;
-                document.getElementById('game-combo').textContent = 'x1';
-
-                const wEl = selectedWajib.el;
-                const mEl = selectedMustahil.el;
-
-                [wEl, mEl].forEach(card => {
-                    card.classList.add('animate-pulse', 'bg-red-300');
-                });
-
-                setTimeout(() => {
-                    [wEl, mEl].forEach(card => {
-                        card.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-600', 'bg-emerald-200', 'bg-red-200', 'animate-pulse', 'bg-red-300');
-                    });
-                    selectedWajib = null;
-                    selectedMustahil = null;
-                }, 400);
-            }
-        }
-
-        /* --- GAME MODE 2: TANTANGAN KATEGORI (NEW) --- */
-        function initQuizGame() {
-            quizGameLives = 3;
-            quizGameScore = 0;
-            quizGameIndex = 0;
-            shuffledQuizItems = shuffleArray([...quizGameItems]);
-
-            updateQuizGameLivesDisplay();
-            document.getElementById('quiz-game-score').textContent = '0';
-            loadQuizGameQuestion();
-        }
-
-        function updateQuizGameLivesDisplay() {
-            const livesContainer = document.getElementById('quiz-game-lives');
-            livesContainer.innerHTML = '';
-            for (let i = 0; i < 3; i++) {
-                if (i < quizGameLives) {
-                    livesContainer.innerHTML += '<i class="fa-solid fa-heart text-red-500 text-lg"></i>';
-                } else {
-                    livesContainer.innerHTML += '<i class="fa-regular fa-heart text-slate-300 text-lg"></i>';
-                }
-            }
-        }
-
-        function loadQuizGameQuestion() {
-            if (quizGameIndex >= shuffledQuizItems.length || quizGameLives <= 0) {
-                // End Game
-                document.getElementById('modal-game-icon').className = quizGameLives > 0 ? 
-                    "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" : 
-                    "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto";
-                
-                document.getElementById('modal-game-icon').innerHTML = quizGameLives > 0 ? '<i class="fa-solid fa-award"></i>' : '<i class="fa-solid fa-heart-crack"></i>';
-                document.getElementById('modal-game-title').textContent = quizGameLives > 0 ? "Tantangan Selesai!" : "Nyawa Habis!";
-                document.getElementById('modal-game-desc').textContent = quizGameLives > 0 ? "Hebat! Kamu berhasil menjawab tantangan kelompok sifat Allah!" : "Jangan menyerah, coba lagi untuk mengasah hafalanmu!";
-                document.getElementById('win-score').textContent = quizGameScore;
-                document.getElementById('win-time').textContent = `${quizGameIndex} Sifat Terjawab`;
-                showWinModal();
-                return;
-            }
-
-            const current = shuffledQuizItems[quizGameIndex];
-            document.getElementById('quiz-game-prompt').textContent = current.name;
-        }
-
-        function submitQuizGameAnswer(selectedCategory) {
-            const current = shuffledQuizItems[quizGameIndex];
-
-            if (selectedCategory === current.category) {
-                playSound('correct');
-                quizGameScore += 15;
-                document.getElementById('quiz-game-score').textContent = quizGameScore;
-            } else {
-                playSound('wrong');
-                quizGameLives--;
-                updateQuizGameLivesDisplay();
-            }
-
-            quizGameIndex++;
-            loadQuizGameQuestion();
-        }
-
-        /* ==================== KUIS INTERAKTIF LOGIC ==================== */
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let selectedOption = null;
-
-        function startQuiz() {
-            playSound('click');
-            currentQuestionIndex = 0;
-            score = 0;
-            selectedOption = null;
-
-            document.getElementById('quiz-start').classList.add('hidden');
-            document.getElementById('quiz-result').classList.add('hidden');
-            document.getElementById('quiz-body').classList.remove('hidden');
-
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            selectedOption = null;
-            const q = quizQuestions[currentQuestionIndex];
-
-            // Update Progress
-            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
-            document.getElementById('quiz-score-live').textContent = `Skor: ${score}`;
-            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
-
-            // Set Question Text
-            document.getElementById('quiz-question').textContent = `${currentQuestionIndex + 1}. ${q.question}`;
-
-            // Reset Feedback & Next Button
-            const feedbackEl = document.getElementById('quiz-feedback');
-            feedbackEl.classList.add('hidden');
-            
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.disabled = true;
-            nextBtn.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            nextBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
-
-            // Render Options
-            const optionsContainer = document.getElementById('quiz-options');
-            optionsContainer.innerHTML = q.options.map((opt, idx) => `
-                <button onclick="selectOption(${idx})" id="opt-btn-${idx}" 
-                        class="w-full text-left p-3 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition text-xs sm:text-sm text-slate-700 font-medium flex items-center justify-between">
-                    <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
-                    <i class="fa-regular fa-circle text-slate-300 text-base" id="opt-icon-${idx}"></i>
-                </button>
-            `).join('');
-        }
-
-        function selectOption(index) {
-            if (selectedOption !== null) return; // Prevent double click
-            selectedOption = index;
-
-            const q = quizQuestions[currentQuestionIndex];
-            const isCorrect = index === q.answer;
-
-            if (isCorrect) {
-                score += 10;
-                playSound('correct');
-            } else {
-                playSound('wrong');
-            }
-
-            // Highlight Options
-            q.options.forEach((_, idx) => {
-                const btn = document.getElementById(`opt-btn-${idx}`);
-                const icon = document.getElementById(`opt-icon-${idx}`);
-                btn.disabled = true;
-
-                if (idx === q.answer) {
-                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
-                    icon.className = 'fa-solid fa-circle-check text-emerald-600 text-base';
-                } else if (idx === index && !isCorrect) {
-                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
-                    icon.className = 'fa-solid fa-circle-xmark text-red-600 text-base';
-                }
-            });
-
-            // Show Feedback
-            const feedbackEl = document.getElementById('quiz-feedback');
-            feedbackEl.classList.remove('hidden');
-            if (isCorrect) {
-                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
-                feedbackEl.innerHTML = `<i class="fa-solid fa-check-circle mr-1 text-emerald-600"></i> <strong>Benar!</strong> ${q.explanation}`;
-            } else {
-                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-red-100 text-red-800 border border-red-300';
-                feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Salah!</strong> ${q.explanation}`;
-            }
-
-            // Enable Next Button
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.disabled = false;
-            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
-        }
-
-        function nextQuestion() {
-            playSound('click');
-            currentQuestionIndex++;
-            if (currentQuestionIndex < quizQuestions.length) {
-                loadQuestion();
-            } else {
-                showQuizResult();
-            }
-        }
-
-        function showQuizResult() {
-            document.getElementById('quiz-body').classList.add('hidden');
-            const resultEl = document.getElementById('quiz-result');
-            resultEl.classList.remove('hidden');
-
-            const scoreDisplay = document.getElementById('result-score-number');
-            const messageDisplay = document.getElementById('result-message');
-            const iconContainer = document.getElementById('result-icon-container');
-
-            scoreDisplay.textContent = `${score} / 100`;
-
-            if (score >= 80) {
-                playSound('win');
-                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-emerald-100 text-emerald-600";
-                iconContainer.innerHTML = '<i class="fa-solid fa-award"></i>';
-                messageDisplay.textContent = "Sangat Luar Biasa! Pemahamanmu tentang Sifat-Sifat Allah Swt sangat tajam dan sempurna.";
-            } else if (score >= 60) {
-                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-amber-100 text-amber-600";
-                iconContainer.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
-                messageDisplay.textContent = "Cukup Bagus! Kamu sudah memahami sebagian besar sifat Allah, tingkatkan lagi latihannya!";
-            } else {
-                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-red-100 text-red-600";
-                iconContainer.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
-                messageDisplay.textContent = "Jangan patah semangat! Pelajari kembali tab Materi Pembelajaran dan tonton videonya.";
-            }
-        }
-
-        /* ==================== GAME INTERAKTIF LOGIC ==================== */
+        /* --- GAME MODE 1: MATCH PAIRS --- */
         let gamePairs = [];
         let selectedWajib = null;
         let selectedMustahil = null;
@@ -1175,13 +1459,14 @@
             secondsElapsed = 0;
             matchedCount = 0;
             gameScore = 0;
+            comboStreak = 1;
             selectedWajib = null;
             selectedMustahil = null;
 
             document.getElementById('game-score').textContent = '0';
+            document.getElementById('game-combo').textContent = 'x1';
             document.getElementById('game-timer').textContent = '00:00';
 
-            // Pick 5 random pairs for this round
             gamePairs = shuffleArray([...allPairs]).slice(0, 5);
 
             const wajibList = shuffleArray(gamePairs.map((p, idx) => ({ text: p.wajib, pairId: idx })));
@@ -1251,7 +1536,6 @@
 
         function checkGameMatch() {
             if (selectedWajib.pairId === selectedMustahil.pairId) {
-                // Correct Match
                 playSound('correct');
                 [selectedWajib.el, selectedMustahil.el].forEach(card => {
                     card.classList.add('matched', 'opacity-50', 'pointer-events-none');
@@ -1261,19 +1545,33 @@
                 });
 
                 matchedCount++;
-                gameScore += 20;
+                const addedScore = 20 * comboStreak;
+                gameScore += addedScore;
+                comboStreak++;
+
                 document.getElementById('game-score').textContent = gameScore;
+                document.getElementById('game-combo').textContent = `x${comboStreak}`;
 
                 selectedWajib = null;
                 selectedMustahil = null;
 
                 if (matchedCount === gamePairs.length) {
                     clearInterval(gameTimer);
-                    setTimeout(showWinModal, 500);
+                    setTimeout(() => {
+                        document.getElementById('modal-game-icon').className = "w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto";
+                        document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                        document.getElementById('modal-game-title').textContent = "Selamat! Pasangan Cocok!";
+                        document.getElementById('modal-game-desc').textContent = "Kamu berhasil mencocokkan seluruh Sifat Wajib dan Sifat Mustahil!";
+                        document.getElementById('win-score').textContent = gameScore;
+                        document.getElementById('win-time').textContent = document.getElementById('game-timer').textContent;
+                        showWinModal();
+                    }, 500);
                 }
             } else {
-                // Wrong Match
                 playSound('wrong');
+                comboStreak = 1;
+                document.getElementById('game-combo').textContent = 'x1';
+
                 const wEl = selectedWajib.el;
                 const mEl = selectedMustahil.el;
 
@@ -1291,10 +1589,68 @@
             }
         }
 
+        /* --- GAME MODE 2: TANTANGAN KATEGORI --- */
+        function initQuizGame() {
+            quizGameLives = 3;
+            quizGameScore = 0;
+            quizGameIndex = 0;
+            shuffledQuizItems = shuffleArray([...quizGameItems]);
+
+            updateQuizGameLivesDisplay();
+            document.getElementById('quiz-game-score').textContent = '0';
+            loadQuizGameQuestion();
+        }
+
+        function updateQuizGameLivesDisplay() {
+            const livesContainer = document.getElementById('quiz-game-lives');
+            livesContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < quizGameLives) {
+                    livesContainer.innerHTML += '<i class="fa-solid fa-heart text-red-500 text-lg"></i>';
+                } else {
+                    livesContainer.innerHTML += '<i class="fa-regular fa-heart text-slate-300 text-lg"></i>';
+                }
+            }
+        }
+
+        function loadQuizGameQuestion() {
+            if (quizGameIndex >= shuffledQuizItems.length || quizGameLives <= 0) {
+                document.getElementById('modal-game-icon').className = quizGameLives > 0 ? 
+                    "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" : 
+                    "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                
+                document.getElementById('modal-game-icon').innerHTML = quizGameLives > 0 ? '<i class="fa-solid fa-award"></i>' : '<i class="fa-solid fa-heart-crack"></i>';
+                document.getElementById('modal-game-title').textContent = quizGameLives > 0 ? "Tantangan Selesai!" : "Nyawa Habis!";
+                document.getElementById('modal-game-desc').textContent = quizGameLives > 0 ? "Hebat! Kamu berhasil menjawab tantangan kelompok sifat Allah!" : "Jangan menyerah, coba lagi untuk mengasah hafalanmu!";
+                document.getElementById('win-score').textContent = quizGameScore;
+                document.getElementById('win-time').textContent = `${quizGameIndex} Sifat Terjawab`;
+                showWinModal();
+                return;
+            }
+
+            const current = shuffledQuizItems[quizGameIndex];
+            document.getElementById('quiz-game-prompt').textContent = current.name;
+        }
+
+        function submitQuizGameAnswer(selectedCategory) {
+            const current = shuffledQuizItems[quizGameIndex];
+
+            if (selectedCategory === current.category) {
+                playSound('correct');
+                quizGameScore += 15;
+                document.getElementById('quiz-game-score').textContent = quizGameScore;
+            } else {
+                playSound('wrong');
+                quizGameLives--;
+                updateQuizGameLivesDisplay();
+            }
+
+            quizGameIndex++;
+            loadQuizGameQuestion();
+        }
+
         function showWinModal() {
             playSound('win');
-            document.getElementById('win-score').textContent = gameScore;
-            document.getElementById('win-time').textContent = document.getElementById('game-timer').textContent;
             document.getElementById('game-win-modal').classList.remove('hidden');
         }
 
