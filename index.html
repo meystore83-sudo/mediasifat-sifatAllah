@@ -169,24 +169,51 @@
                 <h4 id="summary-student-name" class="text-xl sm:text-2xl font-extrabold text-white">Nama Siswa</h4>
             </div>
 
-            <div class="space-y-3">
-                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1">Status Aktivitas:</h4>
+            <!-- STATUS AKTIVITAS BELAJAR TERPERINCI -->
+            <div class="space-y-4">
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1">Status Materi & Video:</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
-                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Materi Pembelajaran</span>
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-book-open text-emerald-600 mr-2"></i> Membaca Materi</span>
                         <span id="sum-status-materi" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Membaca (0m / 20m)</span>
                     </div>
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
                         <span class="text-slate-700 font-semibold"><i class="fa-solid fa-circle-play text-red-500 mr-2"></i> Video Pembelajaran</span>
                         <span id="sum-status-video" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Progres: 0/3 Video</span>
                     </div>
+                </div>
+
+                <!-- LATIHAN SOAL DIPISAH JADI 2 MODUL -->
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1 pt-2">Status Latihan Soal Evaluasi:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
-                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-pen-to-square text-blue-600 mr-2"></i> Latihan Soal</span>
-                        <span id="sum-status-kuis" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dikerjakan</span>
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Pilihan Ganda (PG)</span>
+                        <span id="sum-status-kuis-single" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dikerjakan</span>
                     </div>
                     <div class="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
-                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-gamepad text-purple-600 mr-2"></i> Game Interaktif</span>
-                        <span id="sum-status-game" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dimainkan</span>
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-square-check text-indigo-600 mr-2"></i> PG Kompleks</span>
+                        <span id="sum-status-kuis-complex" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Belum Dikerjakan</span>
+                    </div>
+                </div>
+
+                <!-- STATUS 4 GAME INTERAKTIF DETIL -->
+                <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider border-b pb-1 pt-2">Status 4 Game Interaktif:</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-person-running text-sky-600 mr-1.5"></i> Mario Petualang</span>
+                        <span id="sum-game-mario" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Belum Dimainkan</span>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-brain text-orange-600 mr-1.5"></i> Memori Flash</span>
+                        <span id="sum-game-memory" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Belum Dimainkan</span>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-puzzle-piece text-emerald-600 mr-1.5"></i> Jodohkan Sifat</span>
+                        <span id="sum-game-match" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Belum Dimainkan</span>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between items-center">
+                        <span class="text-slate-700 font-semibold"><i class="fa-solid fa-bolt text-purple-600 mr-1.5"></i> Tantangan Kelompok</span>
+                        <span id="sum-game-quiz" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]">Belum Dimainkan</span>
                     </div>
                 </div>
             </div>
@@ -225,6 +252,29 @@
         </div>
     </div>
 
+    <!-- MODAL POP-UP GLOBAL KEMENANGAN/SELESAI GAME (TERLETAK GLOBAL) -->
+    <div id="game-win-modal" class="hidden fixed inset-0 bg-slate-900/85 backdrop-blur-md z-[100000] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border-4 border-amber-400">
+            <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 id="modal-game-title" class="text-xl font-bold text-slate-800">Luar Biasa! Selamat!</h3>
+            <p id="modal-game-desc" class="text-xs text-slate-600 leading-relaxed">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
+            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
+                <p class="text-emerald-800">Skor Game Ini: <span id="win-score" class="font-bold text-emerald-900">100</span></p>
+                <p class="text-emerald-800">Hasil / Detail: <span id="win-time" class="font-bold text-emerald-900">00:45</span></p>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeWinModal(); restartCurrentGameMode();" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs">
+                    Main Lagi
+                </button>
+                <button onclick="closeWinModal(); exitGameToMenu();" class="flex-1 py-2.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow transition text-xs">
+                    Pilih Game Lain
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL POP-UP SELAMAT KELULUSAN RANGKAIAN AKTIVITAS -->
     <div id="all-complete-modal" class="hidden fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[100001] flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center space-y-6 shadow-2xl border-4 border-amber-400 relative overflow-hidden">
@@ -247,12 +297,12 @@
                 </h4>
                 <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
                     <div class="p-2 bg-white rounded-lg border flex justify-between">
-                        <span class="text-slate-600">Skor Latihan Soal:</span>
-                        <span id="complete-score-kuis" class="text-emerald-700 font-bold">0 / 100</span>
+                        <span class="text-slate-600">Skor PG Biasa:</span>
+                        <span id="complete-score-kuis-single" class="text-emerald-700 font-bold">0 / 100</span>
                     </div>
                     <div class="p-2 bg-white rounded-lg border flex justify-between">
-                        <span class="text-slate-600">Skor Game Terbaik:</span>
-                        <span id="complete-score-game" class="text-purple-700 font-bold">0</span>
+                        <span class="text-slate-600">Skor PG Kompleks:</span>
+                        <span id="complete-score-kuis-complex" class="text-indigo-700 font-bold">0 / 100</span>
                     </div>
                 </div>
 
@@ -357,7 +407,6 @@
                 <div class="relative z-10 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-semibold rounded-full text-xs uppercase tracking-wider">Akidah Akhlak</span>
-                        <!-- Indicator timer membaca materi (target 20 menit) -->
                         <span id="reading-timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/80 text-amber-300 font-mono text-xs rounded-full border border-amber-400/40">
                             <i class="fa-regular fa-clock animate-pulse"></i> <span id="reading-timer-text">Waktu Membaca: 0m 0s / 20m</span>
                         </span>
@@ -853,29 +902,6 @@
                                 <div id="mario-q-options" class="space-y-2"></div>
                             </div>
                         </div>
-
-                        <!-- Game Win / Over Modal -->
-                        <div id="game-win-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                            <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
-                                <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
-                                    <i class="fa-solid fa-trophy"></i>
-                                </div>
-                                <h3 id="modal-game-title" class="text-xl font-bold text-slate-800">Luar Biasa! Selamat!</h3>
-                                <p id="modal-game-desc" class="text-xs text-slate-600">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
-                                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
-                                    <p class="text-emerald-800">Skor Akhir Game: <span id="win-score" class="font-bold">100</span></p>
-                                    <p class="text-emerald-800">Hasil / Waktu: <span id="win-time" class="font-bold">00:45</span></p>
-                                </div>
-                                <div class="flex gap-2 pt-2">
-                                    <button onclick="closeWinModal(); restartCurrentGameMode();" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs">
-                                        Main Lagi
-                                    </button>
-                                    <button onclick="closeWinModal(); exitGameToMenu();" class="flex-1 py-2.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow transition text-xs">
-                                        Pilih Game Lain
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -1012,15 +1038,24 @@
         // Log Aktivitas Pembelajaran siswa
         let userActivityLog = {
             studentName: "",
-            readingTimeSeconds: 0, // Target: 1200 detik (20 menit)
+            readingTimeSeconds: 0, 
             materiCompleted: false,
-            watchedVideoIds: [],   // Membutuhkan 3 video: UmE0CGUsI_c, U14iv5jm5yQ, g_IqSGYb0TI
+            watchedVideoIds: [],   
             videoCompleted: false,
-            quizCompleted: false,
-            quizScore: 0,
-            gamePlayed: false,
-            gameName: "",
-            bestGameScore: 0,
+            
+            // Dipisah untuk 2 modul kuis
+            quizSingleCompleted: false,
+            quizSingleScore: 0,
+            quizComplexCompleted: false,
+            quizComplexScore: 0,
+
+            // Dipisah untuk 4 Game Interaktif
+            games: {
+                mario: { played: false, score: 0 },
+                memory: { played: false, score: 0 },
+                match: { played: false, score: 0 },
+                quiz: { played: false, score: 0 }
+            },
             hasShownAllCompleteModal: false
         };
 
@@ -1032,7 +1067,7 @@
         function saveProgressToStorage() {
             try {
                 userActivityLog.studentName = currentStudentName;
-                localStorage.setItem('akidah_app_progress_v3', JSON.stringify(userActivityLog));
+                localStorage.setItem('akidah_app_progress_v4', JSON.stringify(userActivityLog));
             } catch (e) {}
             checkAndTriggerAllCompleteModal();
         }
@@ -1052,7 +1087,7 @@
                     }
                 }
 
-                const saved = localStorage.getItem('akidah_app_progress_v3');
+                const saved = localStorage.getItem('akidah_app_progress_v4');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (parsed && parsed.studentName) {
@@ -1088,7 +1123,7 @@
 
         function resetUserProgress() {
             if (confirm("Apakah Anda yakin ingin mereset seluruh hasil dan progres pembelajaran?")) {
-                localStorage.removeItem('akidah_app_progress_v3');
+                localStorage.removeItem('akidah_app_progress_v4');
                 location.href = window.location.pathname;
             }
         }
@@ -1132,8 +1167,10 @@
         function checkAndTriggerAllCompleteModal() {
             const isMateriDone = userActivityLog.materiCompleted || userActivityLog.readingTimeSeconds >= TOTAL_REQUIRED_READING_TIME;
             const isVideoDone = userActivityLog.videoCompleted || (userActivityLog.watchedVideoIds && userActivityLog.watchedVideoIds.length >= ALL_VIDEO_IDS.length);
-            const isQuizDone = userActivityLog.quizCompleted;
-            const isGameDone = userActivityLog.gamePlayed;
+            const isQuizDone = userActivityLog.quizSingleCompleted && userActivityLog.quizComplexCompleted;
+            
+            const g = userActivityLog.games || {};
+            const isGameDone = g.mario?.played && g.memory?.played && g.match?.played && g.quiz?.played;
 
             if (isMateriDone && isVideoDone && isQuizDone && isGameDone && !userActivityLog.hasShownAllCompleteModal) {
                 userActivityLog.hasShownAllCompleteModal = true;
@@ -1144,15 +1181,15 @@
         function showAllCompleteModal() {
             playSound('win');
             document.getElementById('complete-modal-student-name').textContent = currentStudentName || "Siswa";
-            document.getElementById('complete-score-kuis').textContent = `${userActivityLog.quizScore || 0} / 100`;
-            document.getElementById('complete-score-game').textContent = `${userActivityLog.bestGameScore || 0} Pts`;
+            document.getElementById('complete-score-kuis-single').textContent = `${userActivityLog.quizSingleScore || 0} / 100`;
+            document.getElementById('complete-score-kuis-complex').textContent = `${userActivityLog.quizComplexScore || 0} / 100`;
 
             const evalBox = document.getElementById('complete-eval-review');
-            const qScore = userActivityLog.quizScore || 0;
+            const avgScore = ((userActivityLog.quizSingleScore || 0) + (userActivityLog.quizComplexScore || 0)) / 2;
 
-            if (qScore >= 80) {
+            if (avgScore >= 80) {
                 evalBox.innerHTML = `Pemahaman materi dan latihan soal sangat sempurna! Selamat, kamu telah menguasai konsep <strong>Sifat Wajib, Mustahil, dan Jaiz Allah Swt.</strong> Pertahankan ketelitian dan pengamalannya dalam kehidupan sehari-hari.`;
-            } else if (qScore >= 60) {
+            } else if (avgScore >= 60) {
                 evalBox.innerHTML = `Penguasaan materi sudah cukup baik. Disarankan untuk memantapkan kembali hafalan lawan kata Sifat Mustahil dan 4 Pengelompokan Sifat Wajib di sub-materi agar nilaimu mencapai 100!`;
             } else {
                 evalBox.innerHTML = `Terus tingkatkan belajarmu! Disarankan membaca kembali ringkasan 20 Sifat Wajib & Mustahil serta menonton ulang video lagu hafalan agar lebih mudah memahami latihan soal.`;
@@ -1233,19 +1270,53 @@
                 stVideo.textContent = `Progres: ${watchedCount}/3 Video Ditonton`;
             }
 
-            // 3. Update Status Kuis
-            const stKuis = document.getElementById('sum-status-kuis');
-            if (userActivityLog.quizCompleted) {
-                stKuis.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
-                stKuis.textContent = `Selesai (Skor: ${userActivityLog.quizScore})`;
+            // 3. Update Status Kuis (2 Modul Terpisah)
+            const stKuisSingle = document.getElementById('sum-status-kuis-single');
+            if (userActivityLog.quizSingleCompleted) {
+                stKuisSingle.className = "font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300";
+                stKuisSingle.textContent = `Selesai (${userActivityLog.quizSingleScore}/100)`;
+            } else {
+                stKuisSingle.className = "font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200";
+                stKuisSingle.textContent = "Belum Dikerjakan";
             }
 
-            // 4. Update Status Game
-            const stGame = document.getElementById('sum-status-game');
-            if (userActivityLog.gamePlayed) {
-                stGame.className = "font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-300";
-                stGame.textContent = `Main (${userActivityLog.gameName} - ${userActivityLog.bestGameScore} Pts)`;
+            const stKuisComplex = document.getElementById('sum-status-kuis-complex');
+            if (userActivityLog.quizComplexCompleted) {
+                stKuisComplex.className = "font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-300";
+                stKuisComplex.textContent = `Selesai (${userActivityLog.quizComplexScore}/100)`;
+            } else {
+                stKuisComplex.className = "font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200";
+                stKuisComplex.textContent = "Belum Dikerjakan";
             }
+
+            // 4. Update Status 4 Game Interaktif Detil
+            if (!userActivityLog.games) {
+                userActivityLog.games = {
+                    mario: { played: false, score: 0 },
+                    memory: { played: false, score: 0 },
+                    match: { played: false, score: 0 },
+                    quiz: { played: false, score: 0 }
+                };
+            }
+
+            const gameKeys = [
+                { id: 'mario', elId: 'sum-game-mario' },
+                { id: 'memory', elId: 'sum-game-memory' },
+                { id: 'match', elId: 'sum-game-match' },
+                { id: 'quiz', elId: 'sum-game-quiz' }
+            ];
+
+            gameKeys.forEach(g => {
+                const badge = document.getElementById(g.elId);
+                const gData = userActivityLog.games[g.id];
+                if (gData && gData.played) {
+                    badge.className = "font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-300 text-[11px]";
+                    badge.textContent = `Selesai (${gData.score} Pts)`;
+                } else {
+                    badge.className = "font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-[11px]";
+                    badge.textContent = "Belum Dimainkan";
+                }
+            });
         }
 
         /* ==================== DATA MATERI ==================== */
@@ -1866,6 +1937,7 @@
             loadQuestion();
         }
 
+        /* PERBAIKAN: Fungsi loadQuestion mereset penuh status tombol Kirim Jawaban */
         function loadQuestion() {
             selectedOption = null;
             selectedComplexAnswers = [];
@@ -1889,7 +1961,9 @@
             } else {
                 complexHint.classList.remove('hidden');
                 submitComplexBtn.classList.remove('hidden');
+                // Reset visual & aktifkan tombol Kirim Jawaban secara konsisten
                 submitComplexBtn.disabled = false;
+                submitComplexBtn.className = "w-full py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow transition cursor-pointer";
             }
 
             const feedbackEl = document.getElementById('quiz-feedback');
@@ -1897,8 +1971,7 @@
             
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.disabled = true;
-            nextBtn.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            nextBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+            nextBtn.className = "w-full py-3 bg-slate-300 text-slate-500 font-bold rounded-xl cursor-not-allowed transition";
 
             const optionsContainer = document.getElementById('quiz-options');
             if (isSingle) {
@@ -1960,8 +2033,7 @@
 
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.disabled = false;
-            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+            nextBtn.className = "w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer";
         }
 
         function toggleComplexOption(index) {
@@ -1990,7 +2062,7 @@
             const q = quizComplexQuestions[currentQuestionIndex];
             const submitBtn = document.getElementById('quiz-submit-complex-btn');
             submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            submitBtn.className = "w-full py-3 bg-slate-300 text-slate-500 font-bold rounded-xl cursor-not-allowed transition opacity-60";
 
             const userAnsSorted = [...selectedComplexAnswers].sort((a, b) => a - b);
             const correctAnsSorted = [...q.answers].sort((a, b) => a - b);
@@ -2036,8 +2108,7 @@
 
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.disabled = false;
-            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+            nextBtn.className = "w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition cursor-pointer";
         }
 
         function nextQuestion() {
@@ -2053,8 +2124,13 @@
         }
 
         function showQuizResult() {
-            userActivityLog.quizCompleted = true;
-            userActivityLog.quizScore = score;
+            if (activeQuizCategory === 'single') {
+                userActivityLog.quizSingleCompleted = true;
+                userActivityLog.quizSingleScore = score;
+            } else {
+                userActivityLog.quizComplexCompleted = true;
+                userActivityLog.quizComplexScore = score;
+            }
             saveProgressToStorage();
             
             document.getElementById('quiz-body').classList.add('hidden');
@@ -2102,16 +2178,6 @@
         function selectAndStartGame(mode) {
             playSound('click');
             currentGameMode = mode;
-
-            userActivityLog.gamePlayed = true;
-            const gameNames = {
-                'mario': 'Mario Petualang',
-                'memory': 'Memori Flash',
-                'match': 'Jodohkan Sifat',
-                'quiz': 'Tantangan Kelompok'
-            };
-            userActivityLog.gameName = gameNames[mode] || mode;
-            saveProgressToStorage();
 
             document.getElementById('game-menu-grid').classList.add('hidden');
 
@@ -2246,7 +2312,6 @@
             invulnerableTimer: 0
         };
 
-        // Pertanyaan Sifat Allah TANPA Terjemahan
         const marioQuestions = [
             { q: "1. Sifat Wajib 'Qudrat' memilik lawan Sifat Mustahil yaitu...", opts: ["'Ajzun", "Jahlun", "Mautun"], ans: 0 },
             { q: "2. Sifat Mustahil 'Adam' merupakan kebalikan dari Sifat Wajib...", opts: ["Qidam", "Wujūd", "Baqā’"], ans: 1 },
@@ -2382,8 +2447,8 @@
                         document.getElementById('mario-lives').textContent = marioLives;
 
                         if (marioLives <= 0) {
-                            finishGameAndSaveScore(marioScore);
-                            document.getElementById('modal-game-icon').className = "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                            finishGameAndSaveScore('mario', marioScore);
+                            document.getElementById('modal-game-icon').className = "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
                             document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-skull"></i>';
                             document.getElementById('modal-game-title').textContent = "Game Over!";
                             document.getElementById('modal-game-desc').textContent = "Kamu kehabisan nyawa saat berpetualang!";
@@ -2411,8 +2476,8 @@
             if (player.x + player.w >= flagPole.x && !flagPole.reached) {
                 flagPole.reached = true;
                 marioScore += 500;
-                finishGameAndSaveScore(marioScore);
-                document.getElementById('modal-game-icon').className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                finishGameAndSaveScore('mario', marioScore);
+                document.getElementById('modal-game-icon').className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
                 document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
                 document.getElementById('modal-game-title').textContent = "Petualangan Selesai!";
                 document.getElementById('modal-game-desc').textContent = "Hebat! Kamu berhasil menaklukkan rintangan!";
@@ -2514,12 +2579,26 @@
             }
         }
 
-        /* Helper Simpan Skor Terbaik Game */
-        function finishGameAndSaveScore(finalScore) {
-            if (finalScore > (userActivityLog.bestGameScore || 0)) {
-                userActivityLog.bestGameScore = finalScore;
+        /* Helper Simpan Skor Terbaik Spesifik per Game */
+        function finishGameAndSaveScore(gameKey, finalScore) {
+            if (!userActivityLog.games) {
+                userActivityLog.games = {
+                    mario: { played: false, score: 0 },
+                    memory: { played: false, score: 0 },
+                    match: { played: false, score: 0 },
+                    quiz: { played: false, score: 0 }
+                };
             }
-            userActivityLog.gamePlayed = true;
+
+            if (!userActivityLog.games[gameKey]) {
+                userActivityLog.games[gameKey] = { played: true, score: finalScore };
+            } else {
+                userActivityLog.games[gameKey].played = true;
+                if (finalScore > userActivityLog.games[gameKey].score) {
+                    userActivityLog.games[gameKey].score = finalScore;
+                }
+            }
+
             saveProgressToStorage();
         }
 
@@ -2665,11 +2744,11 @@
             });
 
             const finalScore = correctCount * 10;
-            finishGameAndSaveScore(finalScore);
+            finishGameAndSaveScore('memory', finalScore);
 
             document.getElementById('modal-game-icon').className = finalScore >= 70 ?
-                "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" :
-                "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md" :
+                "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
 
             document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-brain"></i>';
             document.getElementById('modal-game-title').textContent = finalScore >= 70 ? "Daya Ingat Luar Biasa!" : "Latihan Memori Selesai";
@@ -2800,9 +2879,9 @@
 
                 if (matchedCount === gamePairs.length) {
                     clearInterval(gameTimer);
-                    finishGameAndSaveScore(gameScore);
+                    finishGameAndSaveScore('match', gameScore);
                     setTimeout(() => {
-                        document.getElementById('modal-game-icon').className = "w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto";
+                        document.getElementById('modal-game-icon').className = "w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
                         document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-trophy"></i>';
                         document.getElementById('modal-game-title').textContent = "Selamat! Pasangan Cocok!";
                         document.getElementById('modal-game-desc').textContent = "Kamu berhasil mencocokkan seluruh Sifat Wajib dan Sifat Mustahil!";
@@ -2876,11 +2955,11 @@
 
         function loadQuizGameQuestion() {
             if (quizGameIndex >= shuffledQuizItems.length || quizGameLives <= 0) {
-                finishGameAndSaveScore(quizGameScore);
+                finishGameAndSaveScore('quiz', quizGameScore);
 
                 document.getElementById('modal-game-icon').className = quizGameLives > 0 ? 
-                    "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" : 
-                    "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                    "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md" : 
+                    "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md";
                 
                 document.getElementById('modal-game-icon').innerHTML = quizGameLives > 0 ? '<i class="fa-solid fa-award"></i>' : '<i class="fa-solid fa-heart-crack"></i>';
                 document.getElementById('modal-game-title').textContent = quizGameLives > 0 ? "Tantangan Selesai!" : "Nyawa Habis!";
