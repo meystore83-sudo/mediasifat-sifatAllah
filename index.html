@@ -54,24 +54,28 @@
         #mario-canvas {
             image-rendering: pixelated;
         }
-        /* Mode Fullscreen khusus HP */
+        /* Mode Fullscreen Khusus HP & PC */
         #mario-wrapper:-webkit-full-screen {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f172a;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            border-radius: 0 !important;
+            border: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            background-color: #0f172a !important;
         }
         #mario-wrapper:fullscreen {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f172a;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            border-radius: 0 !important;
+            border: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            background-color: #0f172a !important;
         }
     </style>
 </head>
@@ -515,7 +519,7 @@
                     </div>
                 </div>
 
-                <!-- GAME MODE 0: MARIO BROS PLATFORMER (EXPANDED LEVEL & LANDSCAPE FULLSCREEN) -->
+                <!-- GAME MODE 0: MARIO BROS PLATFORMER (EXPANDED LEVEL & LANDSCAPE FULLSCREEN FIXED) -->
                 <div id="game-mode-mario-container" class="space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-sky-100 p-3 rounded-xl border border-sky-300 text-xs gap-2 font-mono">
                         <div class="flex flex-wrap items-center gap-4">
@@ -525,7 +529,7 @@
                             <span><strong class="text-sky-900">SOAL:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/15</span></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <!-- Tombol Fullscreen Landscape Khusus HP -->
+                            <!-- Tombol Fullscreen Landscape Khusus HP/PC -->
                             <button onclick="toggleMarioFullscreen()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
                                 <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span> (Landscape)
                             </button>
@@ -535,10 +539,10 @@
                         </div>
                     </div>
 
-                    <div id="mario-wrapper" class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border-4 border-slate-800 shadow-2xl bg-sky-400">
-                        <canvas id="mario-canvas" width="800" height="400" class="w-full h-auto block"></canvas>
+                    <div id="mario-wrapper" class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border-4 border-slate-800 shadow-2xl bg-sky-400 flex flex-col">
+                        <canvas id="mario-canvas" width="800" height="400" class="w-full h-auto block flex-grow"></canvas>
                         
-                        <div class="w-full p-3 bg-slate-900/90 text-white flex justify-between items-center gap-2">
+                        <div class="w-full p-3 bg-slate-900/90 text-white flex justify-between items-center gap-2 flex-shrink-0 z-10">
                             <div class="flex gap-2">
                                 <button ontouchstart="marioInput.left=true" ontouchend="marioInput.left=false" onmousedown="marioInput.left=true" onmouseup="marioInput.left=false" class="w-12 h-12 bg-slate-700 active:bg-amber-500 rounded-xl flex items-center justify-center font-bold text-lg select-none">
                                     <i class="fa-solid fa-arrow-left"></i>
@@ -556,6 +560,35 @@
                             <button ontouchstart="marioJump()" onmousedown="marioJump()" class="w-20 h-12 bg-emerald-600 active:bg-emerald-500 font-bold rounded-xl flex items-center justify-center text-sm shadow select-none">
                                 LOMPAT
                             </button>
+                        </div>
+
+                        <!-- Mario Question Pop-up Modal (DI DALAM MARIO WRAPPER AGAR MUNCUL SAAT FULLSCREEN) -->
+                        <div id="mario-question-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl border-4 border-amber-400">
+                                <div class="flex items-center gap-2 text-amber-600 font-bold text-xs sm:text-sm">
+                                    <i class="fa-solid fa-box-open text-lg sm:text-xl"></i> Kotak Bonus / Tantangan Sifat Allah!
+                                </div>
+                                <h4 id="mario-q-text" class="text-slate-800 font-bold text-xs sm:text-base leading-snug"></h4>
+                                <div id="mario-q-options" class="space-y-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Game Win / Over Modal (DI DALAM MARIO WRAPPER) -->
+                        <div id="game-win-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                            <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
+                                <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+                                <h3 id="modal-game-title" class="text-xl font-bold text-slate-800">Luar Biasa! Selamat!</h3>
+                                <p id="modal-game-desc" class="text-xs text-slate-600">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
+                                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
+                                    <p class="text-emerald-800">Skor Akhir: <span id="win-score" class="font-bold">100</span></p>
+                                    <p class="text-emerald-800">Hasil / Waktu: <span id="win-time" class="font-bold">00:45</span></p>
+                                </div>
+                                <button onclick="closeWinModal(); restartCurrentGameMode();" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
+                                    Main Lagi
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -590,7 +623,7 @@
                     </div>
                 </div>
 
-                <!-- GAME MODE 1: MATCHING PAIRS (TANPA TERJEMAHAN BAHASA INDONESIA) -->
+                <!-- GAME MODE 1: MATCHING PAIRS -->
                 <div id="game-mode-match-container" class="hidden space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs gap-2">
                         <div class="flex items-center gap-4">
@@ -652,35 +685,6 @@
                         <button onclick="submitQuizGameAnswer('Ma\'nawiyah')" class="p-4 bg-white border-2 border-purple-500 rounded-xl hover:bg-purple-50 font-bold text-purple-900 text-sm shadow-sm transition flex flex-col items-center">
                             <span>Sifat Ma'nawiyah</span>
                             <span class="text-[10px] text-slate-400 font-normal">Kelaziman Sifat Ma'ani</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Mario Question Pop-up Modal -->
-                <div id="mario-question-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                    <div class="bg-white rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl border-4 border-amber-400">
-                        <div class="flex items-center gap-2 text-amber-600 font-bold text-sm">
-                            <i class="fa-solid fa-box-open text-xl"></i> Kotak Bonus / Tantangan Sifat Allah!
-                        </div>
-                        <h4 id="mario-q-text" class="text-slate-800 font-bold text-sm sm:text-base"></h4>
-                        <div id="mario-q-options" class="space-y-2"></div>
-                    </div>
-                </div>
-
-                <!-- Game Win / Over Modal -->
-                <div id="game-win-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
-                        <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                        <h3 id="modal-game-title" class="text-xl font-bold text-slate-800">Luar Biasa! Selamat!</h3>
-                        <p id="modal-game-desc" class="text-xs text-slate-600">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
-                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
-                            <p class="text-emerald-800">Skor Akhir: <span id="win-score" class="font-bold">100</span></p>
-                            <p class="text-emerald-800">Hasil / Waktu: <span id="win-time" class="font-bold">00:45</span></p>
-                        </div>
-                        <button onclick="closeWinModal(); restartCurrentGameMode();" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
-                            Main Lagi
                         </button>
                     </div>
                 </div>
@@ -1582,47 +1586,54 @@
             updateMarioLoop();
         }
 
-        /* FITUR LANDSCAPE FULLSCREEN UNTUK HP */
+        /* FITUR LANDSCAPE FULLSCREEN PERBAIKAN HP & PC */
         function toggleMarioFullscreen() {
             const wrapper = document.getElementById('mario-wrapper');
-            const exitBtn = document.getElementById('mario-exit-fs-btn');
+            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
 
-            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            if (!isFS) {
                 if (wrapper.requestFullscreen) {
                     wrapper.requestFullscreen();
                 } else if (wrapper.webkitRequestFullscreen) {
                     wrapper.webkitRequestFullscreen();
+                } else if (wrapper.msRequestFullscreen) {
+                    wrapper.msRequestFullscreen();
                 }
                 
-                // Kunci layar ke Landscape jika didukung HP
                 if (screen.orientation && screen.orientation.lock) {
                     screen.orientation.lock('landscape').catch(() => {});
                 }
-                exitBtn.classList.remove('hidden');
             } else {
                 exitMarioFullscreen();
             }
         }
 
         function exitMarioFullscreen() {
-            const exitBtn = document.getElementById('mario-exit-fs-btn');
             if (document.exitFullscreen) {
                 document.exitFullscreen();
             } else if (document.webkitExitFullscreen) {
                 document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
             }
             if (screen.orientation && screen.orientation.unlock) {
                 screen.orientation.unlock();
             }
-            exitBtn.classList.add('hidden');
         }
 
-        document.addEventListener('fullscreenchange', () => {
+        function handleFullscreenChange() {
             const exitBtn = document.getElementById('mario-exit-fs-btn');
-            if (!document.fullscreenElement) {
+            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (isFS) {
+                exitBtn.classList.remove('hidden');
+            } else {
                 exitBtn.classList.add('hidden');
             }
-        });
+        }
+
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        document.addEventListener('msfullscreenchange', handleFullscreenChange);
 
         function handleMarioKeyDown(e) {
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') marioInput.left = true;
@@ -1985,7 +1996,7 @@
             showWinModal();
         }
 
-        /* ==================== GAME MODE MATCH PAIRS (HILANGKAN TERJEMAHAN) ==================== */
+        /* ==================== GAME MODE MATCH PAIRS ==================== */
         let gamePairs = [];
         let selectedWajib = null;
         let selectedMustahil = null;
@@ -1995,7 +2006,6 @@
         let gameScore = 0;
         let comboStreak = 1;
 
-        // DATA PASANGAN GAME JODOHKAN SIFAT (Hanya Istilah Arab tanpa terjemahan Indonesia)
         const allPairs = [
             { wajib: "Wujūd", mustahil: "Adam" },
             { wajib: "Qidam", mustahil: "Ḥudūts" },
