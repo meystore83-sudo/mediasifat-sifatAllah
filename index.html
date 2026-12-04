@@ -1,3 +1,4 @@
+<canvas id="akidah-akhlak-media-pembelajaran" title="Media Pembelajaran Akidah Akhlak - Sifat Allah Swt">
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -104,7 +105,15 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen relative pb-10">
+
+    <!-- WATERMARK PENGEMBANG (PERSISTEN FLOATING BADGE & HEADER/FOOTER) -->
+    <div class="fixed bottom-3 right-3 z-[9999] pointer-events-auto">
+        <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-amber-300 px-3.5 py-1.5 rounded-full shadow-2xl border border-amber-400/50 flex items-center gap-2 text-[11px] font-semibold tracking-wide backdrop-blur-md">
+            <i class="fa-solid fa-code text-amber-400 animate-pulse"></i>
+            <span>Dikembangkan oleh: <strong class="text-white font-bold">Nurhikmah Amrah</strong></span>
+        </div>
+    </div>
 
     <!-- MODAL SAMBUTAN (WELCOME OVERLAY) -->
     <div id="welcome-modal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[100000] flex items-center justify-center p-4">
@@ -138,6 +147,10 @@
                 <span>Lanjutkan ke Materi</span>
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
+
+            <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+                <i class="fa-solid fa-pen-nib text-emerald-600 mr-1"></i> Media Pembelajaran Interaktif dikembangkan oleh: <strong class="text-emerald-800 font-bold">Nurhikmah Amrah</strong>
+            </div>
         </div>
     </div>
 
@@ -194,6 +207,10 @@
                 </div>
             </div>
 
+            <div class="bg-slate-100 p-3 rounded-xl text-center text-xs text-slate-600 border border-slate-200">
+                <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Media Pembelajaran Disusun & Dikembangkan oleh: <strong>Nurhikmah Amrah</strong>
+            </div>
+
             <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t">
                 <div class="flex gap-2">
                     <button onclick="copyProgressLink()" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5" title="Salin tautan untuk melanjutkan di HP/Laptop lain">
@@ -221,7 +238,7 @@
                     </div>
                     <div>
                         <h1 class="font-bold text-base sm:text-lg leading-tight">Akidah Akhlak</h1>
-                        <p class="text-xs text-emerald-200">Sifat Wajib, Mustahil & Jaiz Allah Swt</p>
+                        <p class="text-xs text-emerald-200">Sifat Allah Swt | Karya: Nurhikmah Amrah</p>
                     </div>
                 </div>
 
@@ -299,6 +316,7 @@
                 <div class="relative z-10 max-w-3xl">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-semibold rounded-full text-xs uppercase tracking-wider">Akidah Akhlak</span>
+                        <span class="inline-block px-3 py-1 bg-emerald-950/80 text-white font-medium rounded-full text-xs border border-emerald-500">Karya: Nurhikmah Amrah</span>
                         <!-- Indicator timer membaca materi (target 20 menit) -->
                         <span id="reading-timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-950/80 text-amber-300 font-mono text-xs rounded-full border border-amber-400/40">
                             <i class="fa-regular fa-clock animate-pulse"></i> <span id="reading-timer-text">Waktu Membaca: 0m 0s / 20m</span>
@@ -939,6 +957,7 @@
         <div class="max-w-7xl mx-auto px-4 space-y-2">
             <p class="font-semibold text-slate-300">Media Pembelajaran Interaktif Akidah Akhlak</p>
             <p>Materi: Sifat Wajib, Sifat Mustahil, dan Sifat Jaiz bagi Allah Swt.</p>
+            <p class="text-amber-400 font-medium">Dikembangkan oleh: Nurhikmah Amrah</p>
             <p class="text-slate-500 pt-2 border-t border-slate-700 max-w-md mx-auto">© 2026 Akidah Akhlak Digital - Berbasis Kurikulum Madrasah</p>
         </div>
     </footer>
@@ -2828,3 +2847,4 @@
     </script>
 </body>
 </html>
+</canvas>
