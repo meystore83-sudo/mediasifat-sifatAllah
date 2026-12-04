@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Akidah Akhlak Kelas X - Sifat Allah Swt</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-400 text-emerald-900 flex items-center justify-center font-bold text-xl shadow">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight">Akidah Akhlak Kelas X</h1>
+                        <p class="text-xs text-emerald-200">Sifat Wajib, Mustahil & Jaiz Allah Swt</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn active flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-all bg-emerald-900 text-white shadow">
+                        <i class="fa-solid fa-book-open text-amber-400"></i>
+                        <span>Materi Pembelajaran</span>
+                    </button>
+                    <button onclick="switchTab('video')" id="nav-video" class="nav-btn flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-emerald-100 hover:bg-emerald-600 transition-all">
+                        <i class="fa-solid fa-circle-play text-amber-400"></i>
+                        <span>Video Pembelajaran</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" id="nav-kuis" class="nav-btn flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-emerald-100 hover:bg-emerald-600 transition-all">
+                        <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+                        <span>Latihan Soal</span>
+                    </button>
+                    <button onclick="switchTab('game')" id="nav-game" class="nav-btn flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-emerald-100 hover:bg-emerald-600 transition-all">
+                        <i class="fa-solid fa-gamepad text-amber-400"></i>
+                        <span>Game Interaktif</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-emerald-100 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-emerald-900 px-4 pt-2 pb-4 space-y-2 border-t border-emerald-700">
+            <button onclick="switchTab('materi'); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-white hover:bg-emerald-800">
+                <i class="fa-solid fa-book-open text-amber-400 w-5"></i>
+                <span>Materi Pembelajaran</span>
+            </button>
+            <button onclick="switchTab('video'); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-emerald-100 hover:bg-emerald-800">
+                <i class="fa-solid fa-circle-play text-amber-400 w-5"></i>
+                <span>Video Pembelajaran</span>
+            </button>
+            <button onclick="switchTab('kuis'); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-emerald-100 hover:bg-emerald-800">
+                <i class="fa-solid fa-pen-to-square text-amber-400 w-5"></i>
+                <span>Latihan Soal</span>
+            </button>
+            <button onclick="switchTab('game'); toggleMobileMenu()" class="w-full flex items-center space-x-3 px-3 py-2 rounded-md text-base font-medium text-emerald-100 hover:bg-emerald-800">
+                <i class="fa-solid fa-gamepad text-amber-400 w-5"></i>
+                <span>Game Interaktif</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- SECTION 1: MATERI PEMBELAJARAN -->
+        <section id="tab-materi" class="tab-content space-y-8">
+            
+            <!-- Banner Utama -->
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-800 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3 py-1 bg-amber-400 text-emerald-950 font-semibold rounded-full text-xs uppercase tracking-wider mb-2">Akidah Akhlak Kelas X</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold mb-3">Mengenal Sifat-Sifat Allah Swt</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+                        "Mengenal sifat-sifat Allah menumbuhkan rasa cinta, yakin, keimanan, dan ketundukan kepada-Nya."
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-4">
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 text-center">
+                            <span class="block text-2xl font-bold text-amber-300">20</span>
+                            <span class="text-xs text-emerald-100">Sifat Wajib</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 text-center">
+                            <span class="block text-2xl font-bold text-amber-300">20</span>
+                            <span class="text-xs text-emerald-100">Sifat Mustahil</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 text-center">
+                            <span class="block text-2xl font-bold text-amber-300">1</span>
+                            <span class="text-xs text-emerald-100">Sifat Jaiz</span>
+                        </div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-kaaba absolute -right-6 -bottom-6 text-white/10 text-9xl"></i>
+            </div>
+
+            <!-- Sub-Navigasi Materi -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                <button onclick="showSubMateri('pengertian')" id="btn-sub-pengertian" class="sub-materi-btn active-sub px-4 py-2 rounded-lg font-medium text-sm transition-all bg-emerald-600 text-white shadow">Pengertian & Sifat Jaiz</button>
+                <button onclick="showSubMateri('wajib')" id="btn-sub-wajib" class="sub-materi-btn px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-slate-600 hover:bg-slate-100 border">20 Sifat Wajib</button>
+                <button onclick="showSubMateri('kelompok')" id="btn-sub-kelompok" class="sub-materi-btn px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-slate-600 hover:bg-slate-100 border">Pengelompokan Sifat Wajib</button>
+                <button onclick="showSubMateri('mustahil')" id="btn-sub-mustahil" class="sub-materi-btn px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-slate-600 hover:bg-slate-100 border">20 Sifat Mustahil</button>
+            </div>
+
+            <!-- Content Sub-Materi 1: Pengertian & Jaiz -->
+            <div id="sub-pengertian" class="sub-materi-content grid md:grid-cols-2 gap-6">
+                <!-- Sifat Wajib -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-800 mb-2">Pengertian Sifat Wajib</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Sifat-sifat yang khusus dimiliki oleh Allah Swt dan pasti ada pada-Nya. Tidak ada satu pun makhluk yang memiliki sifat yang setara atau serupa dengan sifat tersebut secara mutlak.
+                    </p>
+                </div>
+
+                <!-- Sifat Mustahil -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-red-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-700 mb-2">Pengertian Sifat Mustahil</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Sifat-sifat yang tidak mungkin secara akal ada atau dimiliki oleh Allah Swt, karena Allah Maha Sempurna dan Maha Suci dari segala kekurangan dan sifat cela.
+                    </p>
+                </div>
+
+                <!-- Sifat Jaiz (Full Width) -->
+                <div class="md:col-span-2 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">Hanya ada 1 Sifat</span>
+                            <h3 class="text-xl font-bold text-amber-900 mb-1">Sifat Jaiz Bagi Allah Swt</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed mb-3">
+                                Sifat Jaiz adalah sifat yang mungkin (boleh) dilakukan atau tidak dilakukan oleh Allah Swt sesuai kehendak-Nya yang mutlak.
+                            </p>
+                            <div class="bg-white p-4 rounded-xl border border-amber-200 text-emerald-900 font-semibold text-sm">
+                                <i class="fa-solid fa-quote-left text-amber-400 mr-2"></i>
+                                "Fi'lu kulli mumkinin au tarkuhu" — Berbuat sesuatu yang mungkin terjadi atau meninggalkannya.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Sub-Materi 2: 20 Sifat Wajib -->
+            <div id="sub-wajib" class="sub-materi-content hidden space-y-4">
+                <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex justify-between items-center">
+                    <h3 class="font-bold text-emerald-900">Daftar 20 Sifat Wajib Allah Swt</h3>
+                    <span class="text-xs bg-emerald-700 text-white px-3 py-1 rounded-full">Lengkap 1-20</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="grid-sifat-wajib">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Content Sub-Materi 3: Pengelompokan Sifat Wajib -->
+            <div id="sub-kelompok" class="sub-materi-content hidden space-y-6">
+                <div class="text-center max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">4 Pengelompokan Sifat Wajib</h3>
+                    <p class="text-slate-600 text-sm">Secara garis besar, 20 sifat wajib Allah dikelompokkan menjadi 4 bagian utama:</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- 1. Nafsiyah -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-emerald-600 shadow-sm hover:shadow-md transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">1</span>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">1 Sifat</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-1">Sifat Nafsiyah</h4>
+                        <p class="text-xs text-slate-500 mb-4">Sifat yang berhubungan erat dengan Dzat Allah semata.</p>
+                        <div class="bg-slate-50 p-3 rounded-lg border text-sm text-slate-700 font-medium">
+                            1. Wujūd (Ada)
+                        </div>
+                    </div>
+
+                    <!-- 2. Salbiyah -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-amber-500 shadow-sm hover:shadow-md transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-sm">2</span>
+                            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">5 Sifat</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-1">Sifat Salbiyah</h4>
+                        <p class="text-xs text-slate-500 mb-4">Sifat yang menafikan (menolak) segala sifat kekurangan bagi Allah.</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <div class="bg-slate-50 p-2 rounded border">1. Qidam</div>
+                            <div class="bg-slate-50 p-2 rounded border">2. Baqā’</div>
+                            <div class="bg-slate-50 p-2 rounded border">3. Mukhālafatuhu l-hawāditsi</div>
+                            <div class="bg-slate-50 p-2 rounded border">4. Qiyāmuhu binafsihi</div>
+                            <div class="bg-slate-50 p-2 rounded border col-span-2">5. Waḥdānīyah</div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Ma'ani -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-blue-600 shadow-sm hover:shadow-md transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">3</span>
+                            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">7 Sifat</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-1">Sifat Ma'ani</h4>
+                        <p class="text-xs text-slate-500 mb-4">Sifat abstrak yang ada pada Dzat Allah yang menambah kesempurnaan.</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <div class="bg-slate-50 p-2 rounded border">1. Qudrat</div>
+                            <div class="bg-slate-50 p-2 rounded border">2. Irādat</div>
+                            <div class="bg-slate-50 p-2 rounded border">3. ‘Ilmu</div>
+                            <div class="bg-slate-50 p-2 rounded border">4. Ḥayāt</div>
+                            <div class="bg-slate-50 p-2 rounded border">5. Samā’</div>
+                            <div class="bg-slate-50 p-2 rounded border">6. Baṣar</div>
+                            <div class="bg-slate-50 p-2 rounded border col-span-2">7. Kalām</div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Ma'nawiyah -->
+                    <div class="bg-white rounded-2xl p-6 border-t-4 border-purple-600 shadow-sm hover:shadow-md transition">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center text-sm">4</span>
+                            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full">7 Sifat</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-1">Sifat Ma'nawiyah</h4>
+                        <p class="text-xs text-slate-500 mb-4">Kelaziman atau konsekuensi dari Sifat Ma'ani yang selalu menyertainya.</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+                            <div class="bg-slate-50 p-2 rounded border">1. Kaunuhu qādiran</div>
+                            <div class="bg-slate-50 p-2 rounded border">2. Kaunuhu murīdan</div>
+                            <div class="bg-slate-50 p-2 rounded border">3. Kaunuhu ‘alīman</div>
+                            <div class="bg-slate-50 p-2 rounded border">4. Kaunuhu ḥayyan</div>
+                            <div class="bg-slate-50 p-2 rounded border">5. Kaunuhu samī‘an</div>
+                            <div class="bg-slate-50 p-2 rounded border">6. Kaunuhu baṣīran</div>
+                            <div class="bg-slate-50 p-2 rounded border col-span-2">7. Kaunuhu mutakalliman</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Sub-Materi 4: 20 Sifat Mustahil -->
+            <div id="sub-mustahil" class="sub-materi-content hidden space-y-4">
+                <div class="bg-red-50 border border-red-200 p-4 rounded-xl flex justify-between items-center">
+                    <h3 class="font-bold text-red-900">Daftar 20 Sifat Mustahil Bagi Allah Swt</h3>
+                    <span class="text-xs bg-red-600 text-white px-3 py-1 rounded-full">Sifat yang tidak mungkin pada Allah</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-sifat-mustahil">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Renungan Hikmah Card -->
+            <div class="bg-emerald-900 text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h4 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-heart"></i> Untuk Kita Renungkan
+                    </h4>
+                    <ul class="text-xs sm:text-sm text-emerald-100 space-y-1 list-disc list-inside">
+                        <li>Mengenal sifat-sifat Allah meningkatkan keimanan dan ketakwaan kita.</li>
+                        <li>Sifat Allah tidak dapat dibandingkan dengan sifat makhluk ciptaan-Nya.</li>
+                        <li>Semakin mengenal Allah, semakin besar rasa cinta dan ketundukan kita kepada-Nya.</li>
+                    </ul>
+                </div>
+                <div class="text-right border-l-0 md:border-l border-emerald-700 pl-0 md:pl-6">
+                    <p class="arabic-text text-2xl text-amber-300">مَنْ عَرَفَ اللهَ أَحَبَّهُ</p>
+                    <p class="text-xs text-emerald-200 italic mt-1 font-sans">"Barangsiapa mengenal Allah, niscaya ia mencintai-Nya."</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 2: VIDEO PEMBELAJARAN -->
+        <section id="tab-video" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-video text-emerald-600"></i> Video Pembelajaran Interaktif
+                </h2>
+                <p class="text-slate-600 text-sm mb-6">Tonton video lagu dan penjelasan materi Sifat Wajib & Mustahil Allah Swt berikut untuk memudahkan hafalan dan pemahaman.</p>
+                
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Video Embed Player (Left/Top) -->
+                    <div class="lg:col-span-2 space-y-3">
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-md border">
+                            <iframe id="youtube-player" class="w-full h-full" 
+                                src="https://www.youtube.com/embed/UmE0CGUsI_c" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <h3 id="current-video-title" class="font-bold text-lg text-slate-800">Lagu 20 Sifat Wajib Bagi Allah Swt</h3>
+                        <p id="current-video-desc" class="text-xs text-slate-500">Lagu edukatif bernada indah untuk memudahkan mengingat dan mengendalikan pemahaman 20 Sifat Wajib bagi Allah Swt.</p>
+                    </div>
+
+                    <!-- Playlist Selection (Right/Bottom) -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-sm text-slate-700 uppercase tracking-wider">Pilih Video Pembelajaran:</h4>
+                        <div class="space-y-3" id="video-playlist">
+                            <!-- Video Item 1 -->
+                            <div onclick="changeVideo('UmE0CGUsI_c', 'Lagu 20 Sifat Wajib Bagi Allah Swt', 'Lagu edukatif bernada indah untuk memudahkan mengingat dan mengendalikan pemahaman 20 Sifat Wajib bagi Allah Swt.')" 
+                                 class="video-card cursor-pointer p-3 rounded-xl border bg-emerald-50 border-emerald-500 flex gap-3 hover:shadow-sm transition">
+                                <div class="w-24 h-16 bg-slate-200 rounded-lg flex-shrink-0 relative overflow-hidden flex items-center justify-center bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/UmE0CGUsI_c/hqdefault.jpg')">
+                                    <i class="fa-solid fa-play text-white text-lg drop-shadow"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h5 class="text-xs font-bold text-slate-800 line-clamp-2">Lagu Sifat Wajib Bagi Allah</h5>
+                                    <span class="text-[10px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded mt-1 inline-block">Hafalan Sifat Wajib</span>
+                                </div>
+                            </div>
+
+                            <!-- Video Item 2 -->
+                            <div onclick="changeVideo('U14iv5jm5yQ', 'Lagu 20 Sifat Mustahil Bagi Allah Swt', 'Lagu bernada ceria untuk membantu menghafal dan memahami 20 Sifat Mustahil yang tidak mungkin ada pada Allah Swt.')" 
+                                 class="video-card cursor-pointer p-3 rounded-xl border bg-white border-slate-200 flex gap-3 hover:bg-slate-50 transition">
+                                <div class="w-24 h-16 bg-slate-200 rounded-lg flex-shrink-0 relative overflow-hidden flex items-center justify-center bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/U14iv5jm5yQ/hqdefault.jpg')">
+                                    <i class="fa-solid fa-play text-white text-lg drop-shadow"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h5 class="text-xs font-bold text-slate-800 line-clamp-2">Lagu Sifat Mustahil Bagi Allah</h5>
+                                    <span class="text-[10px] text-red-700 bg-red-100 px-2 py-0.5 rounded mt-1 inline-block">Hafalan Sifat Mustahil</span>
+                                </div>
+                            </div>
+
+                            <!-- Video Item 3 -->
+                            <div onclick="changeVideo('g_IqSGYb0TI', 'Siapa yang Menjaga Semesta?', 'Video pembelajaran singkat yang menjelaskan bukti-bukti kekuasaan Allah Swt dalam menjaga alam semesta.')" 
+                                 class="video-card cursor-pointer p-3 rounded-xl border bg-white border-slate-200 flex gap-3 hover:bg-slate-50 transition">
+                                <div class="w-24 h-16 bg-slate-200 rounded-lg flex-shrink-0 relative overflow-hidden flex items-center justify-center bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/g_IqSGYb0TI/hqdefault.jpg')">
+                                    <i class="fa-solid fa-play text-white text-lg drop-shadow"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h5 class="text-xs font-bold text-slate-800 line-clamp-2">Siapa yang Menjaga Semesta?</h5>
+                                    <span class="text-[10px] text-amber-700 bg-amber-100 px-2 py-0.5 rounded mt-1 inline-block">Short Video Pembelajaran</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LATIHAN SOAL (KUIS) -->
+        <section id="tab-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-3xl mx-auto">
+                
+                <!-- Start View -->
+                <div id="quiz-start" class="text-center space-y-5 py-4">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Latihan Soal Akidah Akhlak</h2>
+                        <p class="text-slate-600 text-sm mt-1">Uji pemahamanmu tentang Sifat Wajib, Sifat Mustahil, dan Pengelompokannya.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border text-left text-xs sm:text-sm text-slate-600 space-y-2">
+                        <p class="font-semibold text-slate-800">Ketentuan Kuis:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Terdiri dari 10 soal pilihan ganda.</li>
+                            <li>Setiap soal memiliki 4 opsi jawaban.</li>
+                            <li>Skor akhir dan umpan balik pembahasan akan langsung ditampilkan di akhir kuis.</li>
+                        </ul>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95">
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Kuis Sekarang
+                    </button>
+                </div>
+
+                <!-- Active Quiz View -->
+                <div id="quiz-body" class="hidden space-y-6">
+                    <!-- Progress Bar -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold text-slate-600">
+                            <span id="quiz-progress-text">Soal 1 dari 10</span>
+                            <span id="quiz-score-live">Skor: 0</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5">
+                            <div id="quiz-progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+        <!-- SECTION 4: GAME INTERAKTIF -->
+        <section id="tab-game" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-4xl mx-auto space-y-6">
+                
+                <!-- Game Header & Mode Toggle -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b pb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-emerald-900 flex items-center gap-2">
+                            <i class="fa-solid fa-gamepad text-amber-500"></i> Akidah Game Zone
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Uji ketangkasan pemahaman Sifat Wajib & Mustahil Allah Swt!</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-100 p-1.5 rounded-xl">
+                        <button onclick="switchGameMode('match')" id="btn-mode-match" class="px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow">
+                            <i class="fa-solid fa-puzzle-piece mr-1"></i> Jodohkan Sifat
+                        </button>
+                        <button onclick="switchGameMode('quiz')" id="btn-mode-quiz" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
+                            <i class="fa-solid fa-bolt mr-1"></i> Tantangan Kategori
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME MODE 1: MATCHING PAIRS -->
+                <div id="game-mode-match-container" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs gap-2">
+                        <div class="flex items-center gap-4">
+                            <span><strong class="text-emerald-800">Skor:</strong> <span id="game-score" class="font-bold text-emerald-900 text-sm">0</span></span>
+                            <span><strong class="text-emerald-800">Combo:</strong> <span id="game-combo" class="font-bold text-amber-600 text-sm">x1</span></span>
+                            <span><strong class="text-emerald-800">Waktu:</strong> <span id="game-timer" class="font-bold text-emerald-900 text-sm">00:00</span></span>
+                        </div>
+                        <button onclick="initGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
+                            <i class="fa-solid fa-arrows-rotate mr-1"></i> Acak Kartu Ulang
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Left: Sifat Wajib -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs sm:text-sm font-bold text-emerald-800 uppercase tracking-wider text-center bg-emerald-100 py-1.5 rounded-lg">Sifat Wajib</h3>
+                            <div id="wajib-column" class="space-y-2.5">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Sifat Mustahil -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs sm:text-sm font-bold text-red-800 uppercase tracking-wider text-center bg-red-100 py-1.5 rounded-lg">Sifat Mustahil (Lawan)</h3>
+                            <div id="mustahil-column" class="space-y-2.5">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME MODE 2: TANTANGAN KATEGORI / TEBAK KELOMPOK -->
+                <div id="game-mode-quiz-container" class="hidden space-y-6">
+                    <div class="flex justify-between items-center bg-slate-50 p-4 rounded-xl border">
+                        <div class="flex items-center gap-2" id="quiz-game-lives">
+                            <i class="fa-solid fa-heart text-red-500 text-lg"></i>
+                            <i class="fa-solid fa-heart text-red-500 text-lg"></i>
+                            <i class="fa-solid fa-heart text-red-500 text-lg"></i>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] uppercase text-slate-500">Skor Tantangan</span>
+                            <span id="quiz-game-score" class="text-xl font-extrabold text-emerald-700">0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white rounded-2xl p-6 text-center space-y-3 shadow-md">
+                        <span class="text-xs bg-amber-400 text-emerald-950 font-bold px-3 py-1 rounded-full uppercase">Tentukan Kelompok Sifat</span>
+                        <h3 id="quiz-game-prompt" class="text-2xl sm:text-3xl font-extrabold tracking-wide text-amber-300">Wujūd</h3>
+                        <p class="text-xs text-emerald-100">Termasuk dalam kelompok Sifat Wajib yang mana sifat di atas?</p>
+                    </div>
+
+                    <div id="quiz-game-buttons" class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <button onclick="submitQuizGameAnswer('Nafsiyah')" class="p-4 bg-white border-2 border-emerald-500 rounded-xl hover:bg-emerald-50 font-bold text-emerald-900 text-sm shadow-sm transition flex flex-col items-center">
+                            <span>Sifat Nafsiyah</span>
+                            <span class="text-[10px] text-slate-400 font-normal">Sifat Dzat Allah</span>
+                        </button>
+                        <button onclick="submitQuizGameAnswer('Salbiyah')" class="p-4 bg-white border-2 border-amber-500 rounded-xl hover:bg-amber-50 font-bold text-amber-900 text-sm shadow-sm transition flex flex-col items-center">
+                            <span>Sifat Salbiyah</span>
+                            <span class="text-[10px] text-slate-400 font-normal">Menafikan Kekurangan</span>
+                        </button>
+                        <button onclick="submitQuizGameAnswer('Ma\'ani')" class="p-4 bg-white border-2 border-blue-500 rounded-xl hover:bg-blue-50 font-bold text-blue-900 text-sm shadow-sm transition flex flex-col items-center">
+                            <span>Sifat Ma'ani</span>
+                            <span class="text-[10px] text-slate-400 font-normal">Sifat Wujudiyah / Abstrak</span>
+                        </button>
+                        <button onclick="submitQuizGameAnswer('Ma\'nawiyah')" class="p-4 bg-white border-2 border-purple-500 rounded-xl hover:bg-purple-50 font-bold text-purple-900 text-sm shadow-sm transition flex flex-col items-center">
+                            <span>Sifat Ma'nawiyah</span>
+                            <span class="text-[10px] text-slate-400 font-normal">Kelaziman Sifat Ma'ani</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Win / Over Modal -->
+                <div id="game-win-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
+                        <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 id="modal-game-title" class="text-xl font-bold text-slate-800">Luar Biasa! Selamat!</h3>
+                        <p id="modal-game-desc" class="text-xs text-slate-600">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
+                        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
+                            <p class="text-emerald-800">Skor Akhir: <span id="win-score" class="font-bold">100</span></p>
+                            <p class="text-emerald-800">Waktu / Hasil: <span id="win-time" class="font-bold">00:45</span></p>
+                        </div>
+                        <button onclick="closeWinModal(); restartCurrentGameMode();" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
+                            Main Lagi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-xs mt-auto">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="font-semibold text-slate-300">Media Pembelajaran Interaktif Akidah Akhlak Kelas X</p>
+            <p>Materi: Sifat Wajib, Sifat Mustahil, dan Sifat Jaiz bagi Allah Swt.</p>
+            <p class="text-slate-500 pt-2 border-t border-slate-700 max-w-md mx-auto">© 2026 Akidah Akhlak Digital - Berbasis Kurikulum Madrasah</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ==================== DATA MATERI ==================== */
+        const sifatWajibData = [
+            { id: 1, name: "Wujūd", meaning: "Ada", desc: "Allah pasti ada, keberadaan-Nya tidak diciptakan oleh siapapun." },
+            { id: 2, name: "Qidam", meaning: "Terdahulu / Awal", desc: "Allah sudah ada sebelum segala sesuatu ada, tanpa awal." },
+            { id: 3, name: "Baqā’", meaning: "Kekal", desc: "Allah selamanya ada dan tidak akan pernah musnah." },
+            { id: 4, name: "Mukhālafatuhu li al-ḥawāditsi", meaning: "Berbeda dengan makhluk", desc: "Dzat dan sifat Allah tidak ada yang menyamai makhluk-Nya." },
+            { id: 5, name: "Qiyāmuhu Binafsihi", meaning: "Berdiri sendiri", desc: "Allah tidak memerlukan bantuan siapapun atau apapun." },
+            { id: 6, name: "Waḥdānīyah", meaning: "Tunggal / Esa", desc: "Allah itu Esa pada Dzat, Sifat, dan Perbuatan-Nya." },
+            { id: 7, name: "Qudrat", meaning: "Berkuasa", desc: "Allah Maha Kuasa atas segala sesuatu tanpa batas." },
+            { id: 8, name: "Irādat", meaning: "Berkehendak", desc: "Segala sesuatu terjadi atas kehendak dan kemauan Allah." },
+            { id: 9, name: "‘Ilmu", meaning: "Mengetahui", desc: "Allah mengetahui segala sesuatu, baik tampak maupun tersembunyi." },
+            { id: 10, name: "Ḥayāt", meaning: "Hidup", desc: "Allah Maha Hidup secara mutlak dan selamanya." },
+            { id: 11, name: "Samā’", meaning: "Mendengar", desc: "Allah mendengar segala suara tanpa memerlukan organ telinga." },
+            { id: 12, name: "Baṣar", meaning: "Melihat", desc: "Allah melihat segala sesuatu sekecil apapun tanpa batasan." },
+            { id: 13, name: "Kalām", meaning: "Berfirman", desc: "Allah berkata-kata melalui firman-Nya tanpa suara dan huruf." },
+            { id: 14, name: "Qādirun", meaning: "Maha Berkuasa", desc: "Keadaan Allah yang senantiasa Berkuasa." },
+            { id: 15, name: "Murīdun", meaning: "Maha Berkehendak", desc: "Keadaan Allah yang senantiasa Berkehendak." },
+            { id: 16, name: "‘Alīmun", meaning: "Maha Mengetahui", desc: "Keadaan Allah yang senantiasa Mengetahui." },
+            { id: 17, name: "Ḥayyan", meaning: "Maha Hidup", desc: "Keadaan Allah yang senantiasa Hidup." },
+            { id: 18, name: "Samī‘un", meaning: "Maha Mendengar", desc: "Keadaan Allah yang senantiasa Mendengar." },
+            { id: 19, name: "Baṣīran", meaning: "Maha Melihat", desc: "Keadaan Allah yang senantiasa Melihat." },
+            { id: 20, name: "Mutakalliman", meaning: "Maha Berfirman", desc: "Keadaan Allah yang senantiasa Berkata-kata." }
+        ];
+
+        const sifatMustahilData = [
+            { id: 1, name: "Adam", meaning: "Tiada", lawan: "Wujūd", dalil: "QS. Al-A'raf: 54" },
+            { id: 2, name: "Ḥudūts", meaning: "Baru / Ada yang mendahului", lawan: "Qidam", dalil: "QS. Al-Hadid: 3" },
+            { id: 3, name: "Fanā’", meaning: "Musnah / Binasa", lawan: "Baqā’", dalil: "QS. Ar-Rahman: 26-27" },
+            { id: 4, name: "Mumātsalatu lil ḥawāditsi", meaning: "Ada yang menyamai", lawan: "Mukhālafatuhu li al-ḥawāditsi", dalil: "QS. Asy-Syura: 11" },
+            { id: 5, name: "Iḥtiyāju lighairihi", meaning: "Memerlukan bantuan lain", lawan: "Qiyāmuhu Binafsihi", dalil: "QS. Al-Isra: 111" },
+            { id: 6, name: "Ta‘addud", meaning: "Berbilang / Lebih dari satu", lawan: "Waḥdānīyah", dalil: "QS. Al-Ikhlas: 1-4" },
+            { id: 7, name: "‘Ajzun", meaning: "Lemah", lawan: "Qudrat", dalil: "QS. Al-Baqarah: 20" },
+            { id: 8, name: "Karāhah", meaning: "Terpaksa", lawan: "Irādat", dalil: "QS. Hud: 107" },
+            { id: 9, name: "Jahlun", meaning: "Bodoh", lawan: "‘Ilmu", dalil: "QS. Al-Baqarah: 255" },
+            { id: 10, name: "Mautun", meaning: "Mati", lawan: "Ḥayāt", dalil: "QS. Al-Baqarah: 255" },
+            { id: 11, name: "Ṣamamun", meaning: "Tuli", lawan: "Samā’", dalil: "QS. Al-Ankabut: 52" },
+            { id: 12, name: "‘Amā", meaning: "Buta", lawan: "Baṣar", dalil: "QS. Al-Hujurat: 18" },
+            { id: 13, name: "Bakamun", meaning: "Bisu", lawan: "Kalām", dalil: "QS. An-Nisa': 164" },
+            { id: 14, name: "‘Ājizan", meaning: "Zat yang lemah", lawan: "Qādirun", dalil: "QS. Al-Baqarah: 109" },
+            { id: 15, name: "Karīhan", meaning: "Zat yang terpaksa", lawan: "Murīdun", dalil: "QS. Hud: 107" },
+            { id: 16, name: "Jāhilan", meaning: "Zat yang sangat bodoh", lawan: "‘Alīmun", dalil: "QS. Al-Baqarah: 255" },
+            { id: 17, name: "Mayyitan", meaning: "Zat yang mati", lawan: "Ḥayyan", dalil: "QS. Al-Furqan: 58" },
+            { id: 18, name: "Aṣamma", meaning: "Zat yang tuli", lawan: "Samī‘un", dalil: "QS. Al-Ankabut: 52" },
+            { id: 19, name: "A‘mā", meaning: "Zat yang buta", lawan: "Baṣīran", dalil: "QS. Al-Hujurat: 18" },
+            { id: 20, name: "Abkama", meaning: "Zat yang bisu", lawan: "Mutakalliman", dalil: "QS. An-Nisa': 164" }
+        ];
+
+        /* ==================== DATA KUIS ==================== */
+        const quizQuestions = [
+            {
+                question: "Sifat-sifat yang khusus dimiliki oleh Allah Swt dan pasti ada pada Dzat-Nya disebut...",
+                options: ["Sifat Jaiz", "Sifat Wajib", "Sifat Mustahil", "Sifat Sunnah"],
+                answer: 1,
+                explanation: "Sifat Wajib adalah sifat-sifat yang khusus dimiliki oleh Allah dan pasti ada pada-Nya."
+            },
+            {
+                question: "Sifat Wajib Allah 'Mukhālafatuhu li al-ḥawāditsi' memiliki arti...",
+                options: ["Berdiri sendiri tanpa bantuan", "Ada dengan sendirinya", "Berbeda dengan makhluk ciptaan-Nya", "Maha Mengetahui segala hal"],
+                answer: 2,
+                explanation: "Mukhālafatuhu li al-ḥawāditsi artinya Berbeda dengan makhluk ciptaan-Nya."
+            },
+            {
+                question: "Lawan atau sifat mustahil dari sifat 'Qudrat' (Berkuasa) adalah...",
+                options: ["'Ajzun (Lemah)", "Jahlun (Bodoh)", "Mautun (Mati)", "Karahah (Terpaksa)"],
+                answer: 0,
+                explanation: "Lawan dari Qudrat (Berkuasa) adalah 'Ajzun yang artinya Lemah."
+            },
+            {
+                question: "Sifat Wajib yang hanya berhubungan dengan Dzat Allah semata (seperti Wujud) dikelompokkan dalam sifat...",
+                options: ["Salbiyah", "Ma'ani", "Nafsiyah", "Ma'nawiyah"],
+                answer: 2,
+                explanation: "Sifat Nafsiyah adalah sifat yang hanya berhubungan dengan Dzat Allah semata, yaitu Wujud."
+            },
+            {
+                question: "Berapa jumlah Sifat Jaiz bagi Allah Swt?",
+                options: ["20 Sifat", "5 Sifat", "7 Sifat", "1 Sifat"],
+                answer: 3,
+                explanation: "Sifat Jaiz bagi Allah Swt hanya ada 1, yaitu kebebasan berbuat sesuatu yang mungkin atau meninggalkannya."
+            },
+            {
+                question: "Sifat 'Qidam', 'Baqa\'', dan 'Wahdaniyah' tergolong ke dalam kelompok sifat...",
+                options: ["Salbiyah", "Nafsiyah", "Ma'ani", "Ma'nawiyah"],
+                answer: 0,
+                explanation: "Sifat Salbiyah menafikan sifat yang tidak layak bagi Allah, terdiri dari Qidam, Baqa', Mukhalafatu lil hawaditsi, Qiyamuhu binafsihi, dan Wahdaniyah."
+            },
+            {
+                question: "Apa arti dari sifat mustahil 'Ta'addud'?",
+                options: ["Musnah / Binasa", "Berbilang / Lebih dari satu", "Memerlukan bantuan lain", "Ada yang mendahului"],
+                answer: 1,
+                explanation: "Ta'addud artinya Berbilang (lebih dari satu), yang merupakan lawan dari sifat Wahdaniyah (Esa)."
+            },
+            {
+                question: "Sifat 'Kaunuhu Qadiran' merupakan konsekuensi/kelaziman dari sifat Ma'ani 'Qudrat'. Sifat ini termasuk kelompok...",
+                options: ["Nafsiyah", "Salbiyah", "Ma'ani", "Ma'nawiyah"],
+                answer: 3,
+                explanation: "Sifat Ma'nawiyah adalah kelaziman dari sifat Ma'ani yang selalu menyertainya."
+            },
+            {
+                question: "QS. Al-Ikhlas ayat 1-4 merupakan dalil naqli yang menegaskan bahwa Allah mustahil bersifat...",
+                options: ["'Ajzun", "Ta'addud", "Fana", "Jahlun"],
+                answer: 1,
+                explanation: "QS. Al-Ikhlas menegaskan keesaan Allah dan menolak sifat Ta'addud (berbilang)."
+            },
+            {
+                question: "Allah tidak memerlukan bantuan dari makhluk-Nya karena Allah memiliki sifat Wajib...",
+                options: ["Qiyāmuhu Binafsihi", "Mukhālafatuhu li al-ḥawāditsi", "Qidam", "Wujud"],
+                answer: 0,
+                explanation: "Qiyāmuhu Binafsihi artinya Allah Berdiri Sendiri tanpa memerlukan bantuan siapapun."
+            }
+        ];
+
+        /* ==================== WEB AUDIO API (SOUND EFFECTS) ==================== */
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.setValueAtTime(130, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        /* ==================== APP & TAB NAVIGATION ==================== */
+        function switchTab(tabId) {
+            playSound('click');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-900', 'text-white', 'shadow');
+                btn.classList.add('text-emerald-100', 'hover:bg-emerald-600');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-emerald-900', 'text-white', 'shadow');
+                activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-600');
+            }
+
+            if (tabId === 'game' && gamePairs.length === 0) {
+                initGame();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showSubMateri(subId) {
+            playSound('click');
+            document.querySelectorAll('.sub-materi-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`sub-${subId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+                btn.classList.add('bg-white', 'text-slate-600', 'hover:bg-slate-100');
+            });
+
+            const activeBtn = document.getElementById(`btn-sub-${subId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
+                activeBtn.classList.remove('bg-white', 'text-slate-600', 'hover:bg-slate-100');
+            }
+        }
+
+        /* ==================== RENDER MATERI ==================== */
+        function renderMateri() {
+            // Render 20 Sifat Wajib
+            const wajibContainer = document.getElementById('grid-sifat-wajib');
+            wajibContainer.innerHTML = sifatWajibData.map(item => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-emerald-500 hover:shadow-md transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">${item.id}</span>
+                        <span class="text-xs font-semibold text-emerald-600">${item.meaning}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base mb-1">${item.name}</h4>
+                    <p class="text-xs text-slate-500">${item.desc}</p>
+                </div>
+            `).join('');
+
+            // Render 20 Sifat Mustahil
+            const mustahilContainer = document.getElementById('grid-sifat-mustahil');
+            mustahilContainer.innerHTML = sifatMustahilData.map(item => `
+                <div class="bg-white p-4 rounded-xl border border-red-100 shadow-sm hover:border-red-400 hover:shadow-md transition">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="w-7 h-7 rounded-full bg-red-100 text-red-700 text-xs font-bold flex items-center justify-center">${item.id}</span>
+                        <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded font-medium border border-red-200">Lawan: ${item.lawan}</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base mb-1">${item.name} <span class="text-xs font-normal text-slate-500">(${item.meaning})</span></h4>
+                    <div class="mt-2 text-[11px] text-emerald-700 font-medium bg-emerald-50 p-1.5 rounded flex items-center gap-1">
+                        <i class="fa-solid fa-book-quran"></i> Dalil: ${item.dalil}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== VIDEO PLAYER LOGIC ==================== */
+        function changeVideo(youtubeId, title, desc) {
+            playSound('click');
+            const iframe = document.getElementById('youtube-player');
+            iframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1`;
+            document.getElementById('current-video-title').textContent = title;
+            document.getElementById('current-video-desc').textContent = desc;
+
+            // Highlight Active Video Card
+            document.querySelectorAll('.video-card').forEach(card => {
+                card.classList.remove('bg-emerald-50', 'border-emerald-500');
+                card.classList.add('bg-white', 'border-slate-200');
+            });
+
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.remove('bg-white', 'border-slate-200');
+                event.currentTarget.classList.add('bg-emerald-50', 'border-emerald-500');
+            }
+        }
+
+        /* ==================== GAME EXTENDED LOGIC ==================== */
+        let currentGameMode = 'match'; // 'match' or 'quiz'
+        let comboStreak = 1;
+
+        // Challenge Quiz Game State
+        const quizGameItems = [
+            { name: "Wujūd", category: "Nafsiyah" },
+            { name: "Qidam", category: "Salbiyah" },
+            { name: "Baqā’", category: "Salbiyah" },
+            { name: "Mukhālafatuhu li al-ḥawāditsi", category: "Salbiyah" },
+            { name: "Qiyāmuhu Binafsihi", category: "Salbiyah" },
+            { name: "Waḥdānīyah", category: "Salbiyah" },
+            { name: "Qudrat", category: "Ma'ani" },
+            { name: "Irādat", category: "Ma'ani" },
+            { name: "‘Ilmu", category: "Ma'ani" },
+            { name: "Ḥayāt", category: "Ma'ani" },
+            { name: "Samā’", category: "Ma'ani" },
+            { name: "Baṣar", category: "Ma'ani" },
+            { name: "Kalām", category: "Ma'ani" },
+            { name: "Kaunuhu qādiran", category: "Ma'nawiyah" },
+            { name: "Kaunuhu murīdan", category: "Ma'nawiyah" },
+            { name: "Kaunuhu ‘alīman", category: "Ma'nawiyah" },
+            { name: "Kaunuhu ḥayyan", category: "Ma'nawiyah" },
+            { name: "Kaunuhu samī‘an", category: "Ma'nawiyah" },
+            { name: "Kaunuhu baṣīran", category: "Ma'nawiyah" },
+            { name: "Kaunuhu mutakalliman", category: "Ma'nawiyah" }
+        ];
+
+        let quizGameIndex = 0;
+        let quizGameLives = 3;
+        let quizGameScore = 0;
+        let shuffledQuizItems = [];
+
+        function switchGameMode(mode) {
+            playSound('click');
+            currentGameMode = mode;
+            
+            const matchBtn = document.getElementById('btn-mode-match');
+            const quizBtn = document.getElementById('btn-mode-quiz');
+            const matchContainer = document.getElementById('game-mode-match-container');
+            const quizContainer = document.getElementById('game-mode-quiz-container');
+
+            if (mode === 'match') {
+                matchBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
+                quizBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
+                matchContainer.classList.remove('hidden');
+                quizContainer.classList.add('hidden');
+                initGame();
+            } else {
+                quizBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
+                matchBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
+                quizContainer.classList.remove('hidden');
+                matchContainer.classList.add('hidden');
+                initQuizGame();
+            }
+        }
+
+        function restartCurrentGameMode() {
+            if (currentGameMode === 'match') {
+                initGame();
+            } else {
+                initQuizGame();
+            }
+        }
+
+        /* --- GAME MODE 1: MATCH PAIRS (MODIFIED WITH COMBO) --- */
+        function checkGameMatch() {
+            if (selectedWajib.pairId === selectedMustahil.pairId) {
+                // Correct Match
+                playSound('correct');
+                [selectedWajib.el, selectedMustahil.el].forEach(card => {
+                    card.classList.add('matched', 'opacity-50', 'pointer-events-none');
+                    card.classList.remove('ring-2', 'bg-emerald-200', 'bg-red-200');
+                    card.classList.add('bg-slate-200', 'border-slate-300');
+                    card.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600';
+                });
+
+                matchedCount++;
+                const addedScore = 20 * comboStreak;
+                gameScore += addedScore;
+                comboStreak++;
+
+                document.getElementById('game-score').textContent = gameScore;
+                document.getElementById('game-combo').textContent = `x${comboStreak}`;
+
+                selectedWajib = null;
+                selectedMustahil = null;
+
+                if (matchedCount === gamePairs.length) {
+                    clearInterval(gameTimer);
+                    setTimeout(() => {
+                        document.getElementById('modal-game-icon').className = "w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto";
+                        document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                        document.getElementById('modal-game-title').textContent = "Selamat! Pasangan Cocok!";
+                        document.getElementById('modal-game-desc').textContent = "Kamu berhasil mencocokkan seluruh Sifat Wajib dan Sifat Mustahil!";
+                        document.getElementById('win-score').textContent = gameScore;
+                        document.getElementById('win-time').textContent = document.getElementById('game-timer').textContent;
+                        showWinModal();
+                    }, 500);
+                }
+            } else {
+                // Wrong Match
+                playSound('wrong');
+                comboStreak = 1;
+                document.getElementById('game-combo').textContent = 'x1';
+
+                const wEl = selectedWajib.el;
+                const mEl = selectedMustahil.el;
+
+                [wEl, mEl].forEach(card => {
+                    card.classList.add('animate-pulse', 'bg-red-300');
+                });
+
+                setTimeout(() => {
+                    [wEl, mEl].forEach(card => {
+                        card.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-600', 'bg-emerald-200', 'bg-red-200', 'animate-pulse', 'bg-red-300');
+                    });
+                    selectedWajib = null;
+                    selectedMustahil = null;
+                }, 400);
+            }
+        }
+
+        /* --- GAME MODE 2: TANTANGAN KATEGORI (NEW) --- */
+        function initQuizGame() {
+            quizGameLives = 3;
+            quizGameScore = 0;
+            quizGameIndex = 0;
+            shuffledQuizItems = shuffleArray([...quizGameItems]);
+
+            updateQuizGameLivesDisplay();
+            document.getElementById('quiz-game-score').textContent = '0';
+            loadQuizGameQuestion();
+        }
+
+        function updateQuizGameLivesDisplay() {
+            const livesContainer = document.getElementById('quiz-game-lives');
+            livesContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < quizGameLives) {
+                    livesContainer.innerHTML += '<i class="fa-solid fa-heart text-red-500 text-lg"></i>';
+                } else {
+                    livesContainer.innerHTML += '<i class="fa-regular fa-heart text-slate-300 text-lg"></i>';
+                }
+            }
+        }
+
+        function loadQuizGameQuestion() {
+            if (quizGameIndex >= shuffledQuizItems.length || quizGameLives <= 0) {
+                // End Game
+                document.getElementById('modal-game-icon').className = quizGameLives > 0 ? 
+                    "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" : 
+                    "w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                
+                document.getElementById('modal-game-icon').innerHTML = quizGameLives > 0 ? '<i class="fa-solid fa-award"></i>' : '<i class="fa-solid fa-heart-crack"></i>';
+                document.getElementById('modal-game-title').textContent = quizGameLives > 0 ? "Tantangan Selesai!" : "Nyawa Habis!";
+                document.getElementById('modal-game-desc').textContent = quizGameLives > 0 ? "Hebat! Kamu berhasil menjawab tantangan kelompok sifat Allah!" : "Jangan menyerah, coba lagi untuk mengasah hafalanmu!";
+                document.getElementById('win-score').textContent = quizGameScore;
+                document.getElementById('win-time').textContent = `${quizGameIndex} Sifat Terjawab`;
+                showWinModal();
+                return;
+            }
+
+            const current = shuffledQuizItems[quizGameIndex];
+            document.getElementById('quiz-game-prompt').textContent = current.name;
+        }
+
+        function submitQuizGameAnswer(selectedCategory) {
+            const current = shuffledQuizItems[quizGameIndex];
+
+            if (selectedCategory === current.category) {
+                playSound('correct');
+                quizGameScore += 15;
+                document.getElementById('quiz-game-score').textContent = quizGameScore;
+            } else {
+                playSound('wrong');
+                quizGameLives--;
+                updateQuizGameLivesDisplay();
+            }
+
+            quizGameIndex++;
+            loadQuizGameQuestion();
+        }
+
+        /* ==================== KUIS INTERAKTIF LOGIC ==================== */
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function startQuiz() {
+            playSound('click');
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedOption = null;
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            const q = quizQuestions[currentQuestionIndex];
+
+            // Update Progress
+            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-score-live').textContent = `Skor: ${score}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
+
+            // Set Question Text
+            document.getElementById('quiz-question').textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+
+            // Reset Feedback & Next Button
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+            
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            nextBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+
+            // Render Options
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectOption(${idx})" id="opt-btn-${idx}" 
+                        class="w-full text-left p-3 sm:p-4 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition text-xs sm:text-sm text-slate-700 font-medium flex items-center justify-between">
+                    <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                    <i class="fa-regular fa-circle text-slate-300 text-base" id="opt-icon-${idx}"></i>
+                </button>
+            `).join('');
+        }
+
+        function selectOption(index) {
+            if (selectedOption !== null) return; // Prevent double click
+            selectedOption = index;
+
+            const q = quizQuestions[currentQuestionIndex];
+            const isCorrect = index === q.answer;
+
+            if (isCorrect) {
+                score += 10;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Highlight Options
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                const icon = document.getElementById(`opt-icon-${idx}`);
+                btn.disabled = true;
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                    icon.className = 'fa-solid fa-circle-check text-emerald-600 text-base';
+                } else if (idx === index && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                    icon.className = 'fa-solid fa-circle-xmark text-red-600 text-base';
+                }
+            });
+
+            // Show Feedback
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-check-circle mr-1 text-emerald-600"></i> <strong>Benar!</strong> ${q.explanation}`;
+            } else {
+                feedbackEl.className = 'p-4 rounded-xl text-xs sm:text-sm bg-red-100 text-red-800 border border-red-300';
+                feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Salah!</strong> ${q.explanation}`;
+            }
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.classList.remove('hidden');
+
+            const scoreDisplay = document.getElementById('result-score-number');
+            const messageDisplay = document.getElementById('result-message');
+            const iconContainer = document.getElementById('result-icon-container');
+
+            scoreDisplay.textContent = `${score} / 100`;
+
+            if (score >= 80) {
+                playSound('win');
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-emerald-100 text-emerald-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-award"></i>';
+                messageDisplay.textContent = "Sangat Luar Biasa! Pemahamanmu tentang Sifat-Sifat Allah Swt sangat tajam dan sempurna.";
+            } else if (score >= 60) {
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-amber-100 text-amber-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-thumbs-up"></i>';
+                messageDisplay.textContent = "Cukup Bagus! Kamu sudah memahami sebagian besar sifat Allah, tingkatkan lagi latihannya!";
+            } else {
+                iconContainer.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner bg-red-100 text-red-600";
+                iconContainer.innerHTML = '<i class="fa-solid fa-book-open-reader"></i>';
+                messageDisplay.textContent = "Jangan patah semangat! Pelajari kembali tab Materi Pembelajaran dan tonton videonya.";
+            }
+        }
+
+        /* ==================== GAME INTERAKTIF LOGIC ==================== */
+        let gamePairs = [];
+        let selectedWajib = null;
+        let selectedMustahil = null;
+        let matchedCount = 0;
+        let gameTimer = null;
+        let secondsElapsed = 0;
+        let gameScore = 0;
+
+        const allPairs = [
+            { wajib: "Wujūd (Ada)", mustahil: "Adam (Tiada)" },
+            { wajib: "Qidam (Awal)", mustahil: "Ḥudūts (Baru)" },
+            { wajib: "Baqā’ (Kekal)", mustahil: "Fanā’ (Musnah)" },
+            { wajib: "Mukhālafatuhu li al-ḥawāditsi", mustahil: "Mumātsalatu lil ḥawāditsi" },
+            { wajib: "Qiyāmuhu Binafsihi", mustahil: "Iḥtiyāju lighairihi" },
+            { wajib: "Waḥdānīyah (Esa)", mustahil: "Ta‘addud (Berbilang)" },
+            { wajib: "Qudrat (Kuasa)", mustahil: "‘Ajzun (Lemah)" },
+            { wajib: "Irādat (Kehendak)", mustahil: "Karāhah (Terpaksa)" },
+            { wajib: "‘Ilmu (Mengetahui)", mustahil: "Jahlun (Bodoh)" },
+            { wajib: "Ḥayāt (Hidup)", mustahil: "Mautun (Mati)" }
+        ];
+
+        function shuffleArray(array) {
+            return array.sort(() => Math.random() - 0.5);
+        }
+
+        function initGame() {
+            playSound('click');
+            clearInterval(gameTimer);
+            secondsElapsed = 0;
+            matchedCount = 0;
+            gameScore = 0;
+            selectedWajib = null;
+            selectedMustahil = null;
+
+            document.getElementById('game-score').textContent = '0';
+            document.getElementById('game-timer').textContent = '00:00';
+
+            // Pick 5 random pairs for this round
+            gamePairs = shuffleArray([...allPairs]).slice(0, 5);
+
+            const wajibList = shuffleArray(gamePairs.map((p, idx) => ({ text: p.wajib, pairId: idx })));
+            const mustahilList = shuffleArray(gamePairs.map((p, idx) => ({ text: p.mustahil, pairId: idx })));
+
+            renderGameColumns(wajibList, mustahilList);
+            startGameTimer();
+        }
+
+        function startGameTimer() {
+            gameTimer = setInterval(() => {
+                secondsElapsed++;
+                const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+                const secs = String(secondsElapsed % 60).padStart(2, '0');
+                document.getElementById('game-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function renderGameColumns(wajibList, mustahilList) {
+            const wajibCol = document.getElementById('wajib-column');
+            const mustahilCol = document.getElementById('mustahil-column');
+
+            wajibCol.innerHTML = wajibList.map(item => `
+                <div onclick="selectGameCard('wajib', ${item.pairId}, this)" 
+                     class="game-card-wajib cursor-pointer p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
+                    <span>${item.text}</span>
+                    <i class="fa-regular fa-circle text-emerald-400"></i>
+                </div>
+            `).join('');
+
+            mustahilCol.innerHTML = mustahilList.map(item => `
+                <div onclick="selectGameCard('mustahil', ${item.pairId}, this)" 
+                     class="game-card-mustahil cursor-pointer p-3 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-900 font-semibold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
+                    <span>${item.text}</span>
+                    <i class="fa-regular fa-circle text-red-400"></i>
+                </div>
+            `).join('');
+        }
+
+        function selectGameCard(type, pairId, el) {
+            if (el.classList.contains('matched')) return;
+
+            playSound('click');
+
+            if (type === 'wajib') {
+                document.querySelectorAll('.game-card-wajib').forEach(c => {
+                    if (!c.classList.contains('matched')) {
+                        c.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-200');
+                    }
+                });
+                el.classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-200');
+                selectedWajib = { pairId, el };
+            } else {
+                document.querySelectorAll('.game-card-mustahil').forEach(c => {
+                    if (!c.classList.contains('matched')) {
+                        c.classList.remove('ring-2', 'ring-red-600', 'bg-red-200');
+                    }
+                });
+                el.classList.add('ring-2', 'ring-red-600', 'bg-red-200');
+                selectedMustahil = { pairId, el };
+            }
+
+            if (selectedWajib && selectedMustahil) {
+                checkGameMatch();
+            }
+        }
+
+        function checkGameMatch() {
+            if (selectedWajib.pairId === selectedMustahil.pairId) {
+                // Correct Match
+                playSound('correct');
+                [selectedWajib.el, selectedMustahil.el].forEach(card => {
+                    card.classList.add('matched', 'opacity-50', 'pointer-events-none');
+                    card.classList.remove('ring-2', 'bg-emerald-200', 'bg-red-200');
+                    card.classList.add('bg-slate-200', 'border-slate-300');
+                    card.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600';
+                });
+
+                matchedCount++;
+                gameScore += 20;
+                document.getElementById('game-score').textContent = gameScore;
+
+                selectedWajib = null;
+                selectedMustahil = null;
+
+                if (matchedCount === gamePairs.length) {
+                    clearInterval(gameTimer);
+                    setTimeout(showWinModal, 500);
+                }
+            } else {
+                // Wrong Match
+                playSound('wrong');
+                const wEl = selectedWajib.el;
+                const mEl = selectedMustahil.el;
+
+                [wEl, mEl].forEach(card => {
+                    card.classList.add('animate-pulse', 'bg-red-300');
+                });
+
+                setTimeout(() => {
+                    [wEl, mEl].forEach(card => {
+                        card.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-600', 'bg-emerald-200', 'bg-red-200', 'animate-pulse', 'bg-red-300');
+                    });
+                    selectedWajib = null;
+                    selectedMustahil = null;
+                }, 400);
+            }
+        }
+
+        function showWinModal() {
+            playSound('win');
+            document.getElementById('win-score').textContent = gameScore;
+            document.getElementById('win-time').textContent = document.getElementById('game-timer').textContent;
+            document.getElementById('game-win-modal').classList.remove('hidden');
+        }
+
+        function closeWinModal() {
+            document.getElementById('game-win-modal').classList.add('hidden');
+        }
+
+        /* Initialize Page Content on Load */
+        window.onload = function () {
+            renderMateri();
+        };
+    </script>
+</body>
+</html>
