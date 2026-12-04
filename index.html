@@ -55,7 +55,8 @@
             image-rendering: pixelated;
         }
         /* Mode Fullscreen Khusus HP & PC */
-        #mario-wrapper:-webkit-full-screen {
+        #mario-wrapper:-webkit-full-screen,
+        #game-mode-memory-container:-webkit-full-screen {
             width: 100vw !important;
             height: 100vh !important;
             max-width: none !important;
@@ -65,8 +66,11 @@
             flex-direction: column !important;
             justify-content: space-between !important;
             background-color: #0f172a !important;
+            padding: 1rem !important;
+            overflow-y: auto !important;
         }
-        #mario-wrapper:fullscreen {
+        #mario-wrapper:fullscreen,
+        #game-mode-memory-container:fullscreen {
             width: 100vw !important;
             height: 100vh !important;
             max-width: none !important;
@@ -76,6 +80,8 @@
             flex-direction: column !important;
             justify-content: space-between !important;
             background-color: #0f172a !important;
+            padding: 1rem !important;
+            overflow-y: auto !important;
         }
     </style>
 </head>
@@ -503,24 +509,77 @@
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500">Pilih permainan interaktif untuk mengasah hafalan & pemahaman Sifat Allah Swt!</p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl">
-                        <button onclick="switchGameMode('mario')" id="btn-mode-mario" class="px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow">
-                            <i class="fa-solid fa-person-running mr-1"></i> Mario Petualang
-                        </button>
-                        <button onclick="switchGameMode('memory')" id="btn-mode-memory" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
-                            <i class="fa-solid fa-brain mr-1"></i> Memori Flash (Mix 10 Kartu)
-                        </button>
-                        <button onclick="switchGameMode('match')" id="btn-mode-match" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
-                            <i class="fa-solid fa-puzzle-piece mr-1"></i> Jodohkan Sifat
-                        </button>
-                        <button onclick="switchGameMode('quiz')" id="btn-mode-quiz" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
-                            <i class="fa-solid fa-bolt mr-1"></i> Tantangan Kelompok
-                        </button>
+                </div>
+
+                <!-- GAME MENU SELECTION GRID (TAMPILAN AWAL SEBELUM GAME DILIH) -->
+                <div id="game-menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 py-4">
+                    <div onclick="selectAndStartGame('mario')" class="group cursor-pointer bg-gradient-to-br from-sky-400 to-indigo-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between h-56 border-2 border-sky-300">
+                        <div class="space-y-2 z-10">
+                            <span class="px-3 py-1 bg-amber-400 text-slate-900 font-extrabold rounded-full text-[10px] uppercase tracking-wider">Platformer HD</span>
+                            <h3 class="text-2xl font-extrabold group-hover:text-amber-300 transition">Mario Petualang</h3>
+                            <p class="text-xs text-sky-100 leading-relaxed">Jelajahi level, kumpulkan koin, lewati musuh, dan jawab 15 tantangan kotak sifat Allah!</p>
+                        </div>
+                        <div class="flex justify-between items-center z-10 pt-4 border-t border-white/20">
+                            <span class="text-xs font-semibold flex items-center gap-1 text-amber-300">
+                                <i class="fa-solid fa-expand"></i> Otomatis Fullscreen Landscape
+                            </span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 group-hover:bg-amber-400 group-hover:text-slate-900 flex items-center justify-center text-sm transition">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-person-running absolute -right-4 -bottom-4 text-white/10 text-9xl group-hover:scale-110 transition"></i>
+                    </div>
+
+                    <div onclick="selectAndStartGame('memory')" class="group cursor-pointer bg-gradient-to-br from-amber-500 to-orange-700 rounded-2xl p-6 text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between h-56 border-2 border-amber-300">
+                        <div class="space-y-2 z-10">
+                            <span class="px-3 py-1 bg-white text-orange-900 font-extrabold rounded-full text-[10px] uppercase tracking-wider">Uji Memori</span>
+                            <h3 class="text-2xl font-extrabold group-hover:text-amber-200 transition">Memori Flash (10 Kartu)</h3>
+                            <p class="text-xs text-amber-100 leading-relaxed">Ingat urutan 10 Kartu Sifat Allah dalam 15 detik, lalu susun kembali secara urut!</p>
+                        </div>
+                        <div class="flex justify-between items-center z-10 pt-4 border-t border-white/20">
+                            <span class="text-xs font-semibold flex items-center gap-1 text-amber-200">
+                                <i class="fa-solid fa-expand"></i> Otomatis Fullscreen Landscape
+                            </span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 group-hover:bg-white group-hover:text-orange-900 flex items-center justify-center text-sm transition">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-brain absolute -right-4 -bottom-4 text-white/10 text-9xl group-hover:scale-110 transition"></i>
+                    </div>
+
+                    <div onclick="selectAndStartGame('match')" class="group cursor-pointer bg-gradient-to-br from-emerald-600 to-teal-800 rounded-2xl p-6 text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between h-56 border-2 border-emerald-300">
+                        <div class="space-y-2 z-10">
+                            <span class="px-3 py-1 bg-amber-400 text-emerald-950 font-extrabold rounded-full text-[10px] uppercase tracking-wider">Pencocokan</span>
+                            <h3 class="text-2xl font-extrabold group-hover:text-amber-300 transition">Jodohkan Sifat</h3>
+                            <p class="text-xs text-emerald-100 leading-relaxed">Pasangkan Sifat Wajib Allah dengan Sifat Mustahil (lawan)-nya secara tepat!</p>
+                        </div>
+                        <div class="flex justify-between items-center z-10 pt-4 border-t border-white/20">
+                            <span class="text-xs font-semibold text-emerald-200">Mode Klasik</span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 group-hover:bg-amber-400 group-hover:text-emerald-950 flex items-center justify-center text-sm transition">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-puzzle-piece absolute -right-4 -bottom-4 text-white/10 text-9xl group-hover:scale-110 transition"></i>
+                    </div>
+
+                    <div onclick="selectAndStartGame('quiz')" class="group cursor-pointer bg-gradient-to-br from-purple-600 to-indigo-800 rounded-2xl p-6 text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between h-56 border-2 border-purple-300">
+                        <div class="space-y-2 z-10">
+                            <span class="px-3 py-1 bg-amber-400 text-purple-950 font-extrabold rounded-full text-[10px] uppercase tracking-wider">Cepat Tepat</span>
+                            <h3 class="text-2xl font-extrabold group-hover:text-amber-300 transition">Tantangan Kelompok</h3>
+                            <p class="text-xs text-purple-100 leading-relaxed">Tebak pengelompokan sifat (Nafsiyah, Salbiyah, Ma'ani, Ma'nawiyah) sebelum nyawa habis!</p>
+                        </div>
+                        <div class="flex justify-between items-center z-10 pt-4 border-t border-white/20">
+                            <span class="text-xs font-semibold text-purple-200">Arcade Kuis</span>
+                            <span class="w-8 h-8 rounded-full bg-white/20 group-hover:bg-amber-400 group-hover:text-purple-950 flex items-center justify-center text-sm transition">
+                                <i class="fa-solid fa-play"></i>
+                            </span>
+                        </div>
+                        <i class="fa-solid fa-bolt absolute -right-4 -bottom-4 text-white/10 text-9xl group-hover:scale-110 transition"></i>
                     </div>
                 </div>
 
-                <!-- GAME MODE 0: MARIO BROS PLATFORMER (EXPANDED LEVEL & LANDSCAPE FULLSCREEN FIXED) -->
-                <div id="game-mode-mario-container" class="space-y-4">
+                <!-- GAME MODE 0: MARIO BROS PLATFORMER -->
+                <div id="game-mode-mario-container" class="hidden space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-sky-100 p-3 rounded-xl border border-sky-300 text-xs gap-2 font-mono">
                         <div class="flex flex-wrap items-center gap-4">
                             <span><strong class="text-sky-900">SKOR:</strong> <span id="mario-score" class="font-bold text-emerald-700 text-sm">0</span></span>
@@ -529,12 +588,11 @@
                             <span><strong class="text-sky-900">SOAL:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/15</span></span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <!-- Tombol Fullscreen Landscape Khusus HP/PC -->
-                            <button onclick="toggleMarioFullscreen()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
-                                <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span> (Landscape)
-                            </button>
                             <button onclick="initMarioGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
                                 <i class="fa-solid fa-rotate-right mr-1"></i> Restart
+                            </button>
+                            <button onclick="exitGameToMenu()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
+                                <i class="fa-solid fa-door-open"></i> Keluar Game
                             </button>
                         </div>
                     </div>
@@ -553,8 +611,8 @@
                             </div>
                             <div class="flex items-center gap-3">
                                 <span class="text-[10px] text-slate-300 hidden sm:inline">Gunakan Panah/A/D & Spasi</span>
-                                <button onclick="exitMarioFullscreen()" id="mario-exit-fs-btn" class="hidden px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow">
-                                    <i class="fa-solid fa-compress mr-1"></i> Keluar Fullscreen
+                                <button onclick="exitGameToMenu()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-door-open"></i> Keluar Game
                                 </button>
                             </div>
                             <button ontouchstart="marioJump()" onmousedown="marioJump()" class="w-20 h-12 bg-emerald-600 active:bg-emerald-500 font-bold rounded-xl flex items-center justify-center text-sm shadow select-none">
@@ -562,7 +620,7 @@
                             </button>
                         </div>
 
-                        <!-- Mario Question Pop-up Modal (DI DALAM MARIO WRAPPER AGAR MUNCUL SAAT FULLSCREEN) -->
+                        <!-- Mario Question Pop-up Modal -->
                         <div id="mario-question-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
                             <div class="bg-white rounded-2xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl border-4 border-amber-400">
                                 <div class="flex items-center gap-2 text-amber-600 font-bold text-xs sm:text-sm">
@@ -573,7 +631,7 @@
                             </div>
                         </div>
 
-                        <!-- Game Win / Over Modal (DI DALAM MARIO WRAPPER) -->
+                        <!-- Game Win / Over Modal -->
                         <div id="game-win-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
                             <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
                                 <div id="modal-game-icon" class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
@@ -585,9 +643,14 @@
                                     <p class="text-emerald-800">Skor Akhir: <span id="win-score" class="font-bold">100</span></p>
                                     <p class="text-emerald-800">Hasil / Waktu: <span id="win-time" class="font-bold">00:45</span></p>
                                 </div>
-                                <button onclick="closeWinModal(); restartCurrentGameMode();" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
-                                    Main Lagi
-                                </button>
+                                <div class="flex gap-2 pt-2">
+                                    <button onclick="closeWinModal(); restartCurrentGameMode();" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                        Main Lagi
+                                    </button>
+                                    <button onclick="closeWinModal(); exitGameToMenu();" class="flex-1 py-2.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl shadow transition text-xs">
+                                        Pilih Game Lain
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -603,11 +666,14 @@
                             </div>
                             <p class="text-xs text-slate-600">Ingatlah posisi 10 Kartu Sifat berikut dalam urutan nomor 1 sampai 10.</p>
                         </div>
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2">
                             <button onclick="refreshMemoryPool()" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition shadow flex items-center gap-1">
-                                <i class="fa-solid fa-arrows-rotate"></i> Acak & Ganti Kartu Baru
+                                <i class="fa-solid fa-arrows-rotate"></i> Acak Kartu Baru
                             </button>
-                            <div class="text-right">
+                            <button onclick="exitGameToMenu()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
+                                <i class="fa-solid fa-door-open"></i> Keluar Game
+                            </button>
+                            <div class="text-right ml-2">
                                 <span class="block text-[10px] uppercase text-slate-500 font-bold">WAKTU</span>
                                 <span id="memory-timer" class="text-2xl font-extrabold text-amber-600 font-mono">15s</span>
                             </div>
@@ -631,9 +697,14 @@
                             <span><strong class="text-emerald-800">Combo:</strong> <span id="game-combo" class="font-bold text-amber-600 text-sm">x1</span></span>
                             <span><strong class="text-emerald-800">Waktu:</strong> <span id="game-timer" class="font-bold text-emerald-900 text-sm">00:00</span></span>
                         </div>
-                        <button onclick="initGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
-                            <i class="fa-solid fa-arrows-rotate mr-1"></i> Acak Kartu Ulang
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="initGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
+                                <i class="fa-solid fa-arrows-rotate mr-1"></i> Acak Ulang
+                            </button>
+                            <button onclick="exitGameToMenu()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1">
+                                <i class="fa-solid fa-door-open"></i> Keluar Game
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 sm:gap-6">
@@ -657,9 +728,14 @@
                             <i class="fa-solid fa-heart text-red-500 text-lg"></i>
                             <i class="fa-solid fa-heart text-red-500 text-lg"></i>
                         </div>
-                        <div class="text-right">
-                            <span class="block text-[10px] uppercase text-slate-500">Skor Tantangan</span>
-                            <span id="quiz-game-score" class="text-xl font-extrabold text-emerald-700">0</span>
+                        <div class="flex items-center gap-4">
+                            <div class="text-right">
+                                <span class="block text-[10px] uppercase text-slate-500">Skor Tantangan</span>
+                                <span id="quiz-game-score" class="text-xl font-extrabold text-emerald-700">0</span>
+                            </div>
+                            <button onclick="exitGameToMenu()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
+                                <i class="fa-solid fa-door-open"></i> Keluar Game
+                            </button>
                         </div>
                     </div>
 
@@ -1132,7 +1208,7 @@
             }
 
             if (tabId === 'game') {
-                if (currentGameMode === 'mario') initMarioGame();
+                exitGameToMenu();
             }
         }
 
@@ -1477,36 +1553,104 @@
             }
         }
 
-        /* ==================== GAME ZONE SWITCHER ==================== */
-        let currentGameMode = 'mario';
+        /* ==================== GAME ZONE CONTROLLER ==================== */
+        let currentGameMode = null;
 
-        function switchGameMode(mode) {
+        function selectAndStartGame(mode) {
             playSound('click');
             currentGameMode = mode;
 
+            document.getElementById('game-menu-grid').classList.add('hidden');
+
             ['mario', 'memory', 'match', 'quiz'].forEach(m => {
-                const btn = document.getElementById(`btn-mode-${m}`);
                 const container = document.getElementById(`game-mode-${m}-container`);
                 if (m === mode) {
-                    btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
                     container.classList.remove('hidden');
                 } else {
-                    btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
                     container.classList.add('hidden');
                 }
             });
 
-            if (mode === 'mario') initMarioGame();
-            else if (mode === 'memory') initMemoryGame();
-            else if (mode === 'match') initGame();
-            else if (mode === 'quiz') initQuizGame();
+            if (mode === 'mario') {
+                initMarioGame();
+                requestElementFullscreen(document.getElementById('mario-wrapper'));
+            } else if (mode === 'memory') {
+                initMemoryGame();
+                requestElementFullscreen(document.getElementById('game-mode-memory-container'));
+            } else if (mode === 'match') {
+                initGame();
+            } else if (mode === 'quiz') {
+                initQuizGame();
+            }
+        }
+
+        function exitGameToMenu() {
+            playSound('click');
+            if (marioGameLoop) {
+                cancelAnimationFrame(marioGameLoop);
+                marioGameLoop = null;
+            }
+            if (memoryTimer) {
+                clearInterval(memoryTimer);
+                memoryTimer = null;
+            }
+            if (gameTimer) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+            }
+
+            exitFullscreenIfActive();
+
+            ['mario', 'memory', 'match', 'quiz'].forEach(m => {
+                document.getElementById(`game-mode-${m}-container`).classList.add('hidden');
+            });
+
+            document.getElementById('game-menu-grid').classList.remove('hidden');
+            currentGameMode = null;
         }
 
         function restartCurrentGameMode() {
-            if (currentGameMode === 'mario') initMarioGame();
-            else if (currentGameMode === 'memory') initMemoryGame();
-            else if (currentGameMode === 'match') initGame();
-            else if (currentGameMode === 'quiz') initQuizGame();
+            if (currentGameMode === 'mario') {
+                initMarioGame();
+            } else if (currentGameMode === 'memory') {
+                initMemoryGame();
+            } else if (currentGameMode === 'match') {
+                initGame();
+            } else if (currentGameMode === 'quiz') {
+                initQuizGame();
+            }
+        }
+
+        function requestElementFullscreen(el) {
+            try {
+                if (el.requestFullscreen) {
+                    el.requestFullscreen();
+                } else if (el.webkitRequestFullscreen) {
+                    el.webkitRequestFullscreen();
+                } else if (el.msRequestFullscreen) {
+                    el.msRequestFullscreen();
+                }
+
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function exitFullscreenIfActive() {
+            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+            if (isFS) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+            if (screen.orientation && screen.orientation.unlock) {
+                screen.orientation.unlock();
+            }
         }
 
         /* ==================== GAME 1: MARIO BROS PLATFORMER ==================== */
@@ -1585,55 +1729,6 @@
             if (marioGameLoop) cancelAnimationFrame(marioGameLoop);
             updateMarioLoop();
         }
-
-        /* FITUR LANDSCAPE FULLSCREEN PERBAIKAN HP & PC */
-        function toggleMarioFullscreen() {
-            const wrapper = document.getElementById('mario-wrapper');
-            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
-
-            if (!isFS) {
-                if (wrapper.requestFullscreen) {
-                    wrapper.requestFullscreen();
-                } else if (wrapper.webkitRequestFullscreen) {
-                    wrapper.webkitRequestFullscreen();
-                } else if (wrapper.msRequestFullscreen) {
-                    wrapper.msRequestFullscreen();
-                }
-                
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('landscape').catch(() => {});
-                }
-            } else {
-                exitMarioFullscreen();
-            }
-        }
-
-        function exitMarioFullscreen() {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            } else if (document.msExitFullscreen) {
-                document.msExitFullscreen();
-            }
-            if (screen.orientation && screen.orientation.unlock) {
-                screen.orientation.unlock();
-            }
-        }
-
-        function handleFullscreenChange() {
-            const exitBtn = document.getElementById('mario-exit-fs-btn');
-            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
-            if (isFS) {
-                exitBtn.classList.remove('hidden');
-            } else {
-                exitBtn.classList.add('hidden');
-            }
-        }
-
-        document.addEventListener('fullscreenchange', handleFullscreenChange);
-        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-        document.addEventListener('msfullscreenchange', handleFullscreenChange);
 
         function handleMarioKeyDown(e) {
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') marioInput.left = true;
