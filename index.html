@@ -7,7 +7,7 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
@@ -31,6 +31,7 @@
                     fontFamily: {
                         sans: ['Poppins', 'sans-serif'],
                         arabic: ['Amiri', 'serif'],
+                        pixel: ['"Press Start 2P"', 'cursive'],
                     }
                 }
             }
@@ -49,6 +50,9 @@
         }
         .arabic-text {
             font-family: 'Amiri', serif;
+        }
+        #mario-canvas {
+            image-rendering: pixelated;
         }
     </style>
 </head>
@@ -506,7 +510,7 @@
 
         <!-- SECTION 4: GAME INTERAKTIF -->
         <section id="tab-game" class="tab-content hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border max-w-5xl mx-auto space-y-6">
                 
                 <!-- Game Header & Mode Toggle -->
                 <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b pb-4">
@@ -514,20 +518,86 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-emerald-900 flex items-center gap-2">
                             <i class="fa-solid fa-gamepad text-amber-500"></i> Akidah Game Zone
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Uji ketangkasan pemahaman Sifat Wajib & Mustahil Allah Swt!</p>
+                        <p class="text-xs sm:text-sm text-slate-500">Pilih permainan interaktif untuk mengasah hafalan & pemahaman Sifat Allah Swt!</p>
                     </div>
-                    <div class="flex items-center gap-3 bg-slate-100 p-1.5 rounded-xl">
-                        <button onclick="switchGameMode('match')" id="btn-mode-match" class="px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow">
+                    <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl">
+                        <button onclick="switchGameMode('mario')" id="btn-mode-mario" class="px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow">
+                            <i class="fa-solid fa-person-running mr-1"></i> Mario Petualang
+                        </button>
+                        <button onclick="switchGameMode('memory')" id="btn-mode-memory" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
+                            <i class="fa-solid fa-brain mr-1"></i> Memori Flash (10 Kartu)
+                        </button>
+                        <button onclick="switchGameMode('match')" id="btn-mode-match" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
                             <i class="fa-solid fa-puzzle-piece mr-1"></i> Jodohkan Sifat
                         </button>
                         <button onclick="switchGameMode('quiz')" id="btn-mode-quiz" class="px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white">
-                            <i class="fa-solid fa-bolt mr-1"></i> Tantangan Kategori
+                            <i class="fa-solid fa-bolt mr-1"></i> Tantangan Kelompok
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME MODE 0: MARIO BROS PLATFORMER (NEW) -->
+                <div id="game-mode-mario-container" class="space-y-4">
+                    <div class="flex flex-wrap justify-between items-center bg-sky-100 p-3 rounded-xl border border-sky-300 text-xs gap-2 font-mono">
+                        <div class="flex items-center gap-4">
+                            <span><strong class="text-sky-900">SKOR:</strong> <span id="mario-score" class="font-bold text-emerald-700 text-sm">0</span></span>
+                            <span><strong class="text-sky-900">KOIN:</strong> <span id="mario-coins" class="font-bold text-amber-600 text-sm">0</span></span>
+                            <span><strong class="text-sky-900">NYAWA:</strong> <span id="mario-lives" class="font-bold text-red-600 text-sm">3</span></span>
+                        </div>
+                        <button onclick="initMarioGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Restart Game Mario
+                        </button>
+                    </div>
+
+                    <!-- Mario Canvas Container -->
+                    <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border-4 border-slate-800 shadow-2xl bg-sky-400">
+                        <canvas id="mario-canvas" width="800" height="400" class="w-full h-auto block"></canvas>
+                        
+                        <!-- Mobile Controls Overlay -->
+                        <div class="p-3 bg-slate-900/90 text-white flex justify-between items-center gap-2">
+                            <div class="flex gap-2">
+                                <button ontouchstart="marioInput.left=true" ontouchend="marioInput.left=false" onmousedown="marioInput.left=true" onmouseup="marioInput.left=false" class="w-12 h-12 bg-slate-700 active:bg-amber-500 rounded-xl flex items-center justify-center font-bold text-lg select-none">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <button ontouchstart="marioInput.right=true" ontouchend="marioInput.right=false" onmousedown="marioInput.right=true" onmouseup="marioInput.right=false" class="w-12 h-12 bg-slate-700 active:bg-amber-500 rounded-xl flex items-center justify-center font-bold text-lg select-none">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <span class="text-[10px] text-slate-300 hidden sm:inline">Gunakan Tombol Panah & Spasi di Keyboard</span>
+                            <button ontouchstart="marioJump()" onmousedown="marioJump()" class="w-20 h-12 bg-emerald-600 active:bg-emerald-500 font-bold rounded-xl flex items-center justify-center text-sm shadow select-none">
+                                LOMPAT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME MODE MEMORY: FLASHCARD SEQUENCING (NEW) -->
+                <div id="game-mode-memory-container" class="hidden space-y-5">
+                    <div class="flex justify-between items-center bg-amber-50 p-4 rounded-xl border border-amber-200">
+                        <div class="space-y-1">
+                            <span id="memory-phase-tag" class="px-2.5 py-1 bg-amber-500 text-white font-bold rounded-full text-xs">Fase 1: Hafalkan Urutan Sifat!</span>
+                            <p class="text-xs text-slate-600">Ingatlah posisi 10 Sifat Wajib Allah berikut dalam urutan nomor 1 sampai 10.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] uppercase text-slate-500 font-bold">WAKTU</span>
+                            <span id="memory-timer" class="text-2xl font-extrabold text-amber-600 font-mono">15s</span>
+                        </div>
+                    </div>
+
+                    <!-- 10 Memory Cards Grid -->
+                    <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div id="memory-action-box" class="hidden text-center pt-2">
+                        <button onclick="submitMemoryOrder()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition">
+                            <i class="fa-solid fa-check-double mr-2"></i> Periksa Hasil Urutan Kartu
                         </button>
                     </div>
                 </div>
 
                 <!-- GAME MODE 1: MATCHING PAIRS -->
-                <div id="game-mode-match-container" class="space-y-4">
+                <div id="game-mode-match-container" class="hidden space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs gap-2">
                         <div class="flex items-center gap-4">
                             <span><strong class="text-emerald-800">Skor:</strong> <span id="game-score" class="font-bold text-emerald-900 text-sm">0</span></span>
@@ -598,6 +668,21 @@
                     </div>
                 </div>
 
+                <!-- Mario Question Pop-up Modal -->
+                <div id="mario-question-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                    <div class="bg-white rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl border-4 border-amber-400">
+                        <div class="flex items-center gap-2 text-amber-600 font-bold text-sm">
+                            <i class="fa-solid fa-box-open text-xl"></i> Kotak Bonus Sifat Allah!
+                        </div>
+                        <h4 id="mario-q-text" class="text-slate-800 font-bold text-sm sm:text-base">
+                            <!-- Injected -->
+                        </h4>
+                        <div id="mario-q-options" class="space-y-2">
+                            <!-- Options -->
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Game Win / Over Modal -->
                 <div id="game-win-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
                     <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
@@ -608,7 +693,7 @@
                         <p id="modal-game-desc" class="text-xs text-slate-600">Kamu berhasil menyelesaikan permainan ini dengan sangat baik!</p>
                         <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs space-y-1">
                             <p class="text-emerald-800">Skor Akhir: <span id="win-score" class="font-bold">100</span></p>
-                            <p class="text-emerald-800">Waktu / Hasil: <span id="win-time" class="font-bold">00:45</span></p>
+                            <p class="text-emerald-800">Hasil / Waktu: <span id="win-time" class="font-bold">00:45</span></p>
                         </div>
                         <button onclick="closeWinModal(); restartCurrentGameMode();" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition">
                             Main Lagi
@@ -678,7 +763,7 @@
             { id: 20, name: "Abkama", meaning: "Zat yang bisu", lawan: "Mutakalliman", dalil: "QS. An-Nisa': 164" }
         ];
 
-        /* ==================== DATA KUIS PEMBAHARUAN (PG SINGLE & PG KOMPLEKS) ==================== */
+        /* ==================== DATA KUIS (PG SINGLE & PG KOMPLEKS) ==================== */
         const quizSingleQuestions = [
             {
                 question: "Sifat wajib Allah adalah sifat kesempurnaan yang pasti dimiliki Allah Swt. dan tidak mungkin terpisah dari-Nya. Sementara itu, sifat mustahil merupakan kebalikan dari sifat wajib Allah. Berdasarkan pengertian tersebut, hubungan yang tepat antara sifat wajib dan sifat mustahil Allah adalah ....",
@@ -812,8 +897,8 @@
                     "Pernyataan 4 (Qudrat - Iradat)",
                     "Pernyataan 5 (Wahdaniyah - Ta'addud)"
                 ],
-                answers: [0, 1, 2, 4], // A, B, C, E
-                explanation: "Pernyataan 1, 2, 3, dan 5 merupakan pasangan sifat wajib dan lawannya (sifat mustahil). Sedangkan Pernyataan 4 (Qudrat - Iradat) keduanya merupakan Sifat Wajib Allah."
+                answers: [0, 1, 2, 4],
+                explanation: "Pernyataan 1, 2, 3, dan 5 merupakan pasangan sifat wajib dan lawannya (sifat mustahil)."
             },
             {
                 question: "Ketika terjadi bencana alam, sebagian murid bertanya mengapa Allah mengetahui segala sesuatu, tetapi manusia tetap diberikan kesempatan untuk berusaha dan berdoa. Guru kemudian menjelaskan bahwa Allah memiliki kehendak mutlak dan kekuasaan atas segala sesuatu, sedangkan manusia wajib berikhtiar dan berdoa.\nPernyataan yang tepat untuk menganalisis penjelasan tersebut adalah ....",
@@ -824,8 +909,8 @@
                     "Sifat Ajzun menunjukkan bahwa Allah memiliki keterbatasan kekuasaan.",
                     "Sifat Jaiz menunjukkan bahwa Allah boleh melakukan atau tidak melakukan sesuatu yang mungkin sesuai kehendak-Nya."
                 ],
-                answers: [0, 1, 4], // A, B, E
-                explanation: "Pernyataan A, B, dan E tepat menjelaskan kekuasaan mutlak (Qudrat), kehendak (Iradat), dan sifat bebas berbuat (Jaiz). Karahah dan Ajzun adalah sifat mustahil Allah."
+                answers: [0, 1, 4],
+                explanation: "Pernyataan A, B, dan E tepat menjelaskan kekuasaan mutlak (Qudrat), kehendak (Iradat), dan sifat bebas berbuat (Jaiz)."
             },
             {
                 question: "Sifat wajib Allah dikelompokkan menjadi empat bagian, yaitu nafsiyah, salbiyah, ma'ani, dan ma'nawiyah. Berdasarkan pengelompokan tersebut, pernyataan yang tepat adalah ....",
@@ -836,8 +921,8 @@
                     "Kaunuhu Qadiran, Kaunuhu Muridan, dan Kaunuhu 'Aliman termasuk sifat ma'nawiyah.",
                     "Sifat ma'nawiyah merupakan sifat yang berdiri sendiri tanpa berkaitan dengan sifat ma'ani."
                 ],
-                answers: [0, 1, 2, 3], // A, B, C, D
-                explanation: "Pernyataan A, B, C, dan D semuanya benar sesuai klasifikasi Sifat Wajib Allah. Pernyataan E salah karena sifat ma'nawiyah selalu merupakan kelaziman dari sifat ma'ani."
+                answers: [0, 1, 2, 3],
+                explanation: "Pernyataan A, B, C, dan D semuanya benar sesuai klasifikasi Sifat Wajib Allah."
             },
             {
                 question: "Seorang murid mengatakan bahwa Allah tidak mengetahui kesalahan yang dilakukannya selama tidak ada orang lain yang melihat. Ia menganggap bahwa perbuatan yang tersembunyi tidak akan diketahui oleh Allah.\nBerdasarkan pemahaman terhadap sifat wajib Allah, pernyataan yang tepat untuk membantah pendapat tersebut adalah ....",
@@ -848,11 +933,11 @@
                     "Allah memiliki sifat Sama', yaitu Maha Mendengar segala sesuatu.",
                     "Allah hanya melihat perbuatan manusia ketika manusia sedang melaksanakan ibadah."
                 ],
-                answers: [0, 1, 3], // A, B, D
-                explanation: "Pernyataan A, B, dan D tepat membantah kebodohan tersebut berdasarkan sifat Ilmu, Basar, dan Sama' Allah yang tidak dibatasi penglihatan fisik atau laporan malaikat."
+                answers: [0, 1, 3],
+                explanation: "Pernyataan A, B, dan D tepat membantah kebodohan tersebut berdasarkan sifat Ilmu, Basar, dan Sama' Allah."
             },
             {
-                question: "Dalam suatu pembelajaran, guru meminta murid menjelaskan mengapa Allah tidak mungkin memiliki sifat yang sama dengan makhluk-Nya. Beberapa murid memberikan pendapat sebagai berikut:\nA. Allah memiliki sifat Mukhalafatuhu lil Hawaditsi, yang berarti berbeda dengan seluruh makhluk ciptaan-Nya.\nB. Allah memiliki sifat Qiyamuhu Binafsihi, yang menunjukkan bahwa Allah berdiri sendiri dan tidak membutuhkan siapa pun.\nC. Allah memiliki sifat Mumatsalatuhu lil Hawaditsi, yang berarti menyerupai makhluk-Nya.\nD. Allah memiliki sifat Ihtiyaju lighairihi, yang berarti membutuhkan bantuan makhluk lain.\nE. Sifat-sifat Allah merupakan sifat kesempurnaan yang tidak dapat disamakan dengan keterbatasan makhluk.\nPendapat yang benar adalah ....",
+                question: "Dalam suatu pembelajaran, guru meminta murid menjelaskan mengapa Allah tidak mungkin memiliki sifat yang sama dengan makhluk-Nya. Beberapa murid memberikan pendapat sebagai berikut:\nA. Allah memiliki sifat Mukhalafatuhu lil Hawaditsi\nB. Allah memiliki sifat Qiyamuhu Binafsihi\nC. Allah memiliki sifat Mumatsalatuhu lil Hawaditsi\nD. Allah memiliki sifat Ihtiyaju lighairihi\nE. Sifat-sifat Allah merupakan sifat kesempurnaan yang tidak dapat disamakan dengan keterbatasan makhluk.\nPendapat yang benar adalah ....",
                 options: [
                     "Pendapat A",
                     "Pendapat B",
@@ -860,8 +945,8 @@
                     "Pendapat D",
                     "Pendapat E"
                 ],
-                answers: [0, 1, 4], // A, B, E
-                explanation: "Pendapat A, B, dan E benar. C (Mumatsalatuhu lil hawaditsi) dan D (Ihtiyaju lighairihi) adalah Sifat Mustahil bagi Allah Swt."
+                answers: [0, 1, 4],
+                explanation: "Pendapat A, B, dan E benar. C dan D adalah Sifat Mustahil bagi Allah Swt."
             },
             {
                 question: "Seorang murid berpendapat bahwa sifat jaiz Allah berarti Allah bebas melakukan segala sesuatu tanpa batas, termasuk melakukan hal-hal yang bertentangan dengan kesempurnaan-Nya.\nEvaluasi yang paling tepat terhadap pendapat tersebut adalah ....",
@@ -872,11 +957,11 @@
                     "Sifat jaiz berarti Allah wajib melakukan seluruh perkara yang mungkin.",
                     "Sifat jaiz Allah menunjukkan bahwa tidak ada kewajiban bagi Allah untuk melakukan atau meninggalkan perkara yang mungkin, sesuai kehendak-Nya."
                 ],
-                answers: [1, 2, 4], // B, C, E
-                explanation: "Pernyataan B, C, dan E merupakan evaluasi dan kaidah yang paling tepat tentang batasan definisi Sifat Jaiz Allah Swt."
+                answers: [1, 2, 4],
+                explanation: "Pernyataan B, C, dan E merupakan evaluasi dan kaidah yang paling tepat tentang Sifat Jaiz Allah Swt."
             },
             {
-                question: "Mengenal sifat-sifat Allah bukan hanya bertujuan untuk memperoleh pengetahuan, tetapi juga untuk meningkatkan kualitas keimanan dan perilaku manusia. Perhatikan beberapa pernyataan berikut! Pernyataan yang menunjukkan keutamaan mengenal sifat-sifat Allah adalah ....",
+                question: "Mengenal sifat-sifat Allah bukan hanya bertujuan untuk memperoleh pengetahuan, tetapi juga untuk meningkatkan kualitas keimanan dan perilaku manusia. Pernyataan yang menunjukkan keutamaan mengenal sifat-sifat Allah adalah ....",
                 options: [
                     "Mengenal Allah dapat meningkatkan kecintaan dan ketakwaan kepada-Nya.",
                     "Mengenal sifat Allah mendorong manusia untuk semakin ikhlas dalam beribadah.",
@@ -884,11 +969,11 @@
                     "Mengenal sifat Allah dapat menumbuhkan kesadaran bahwa setiap perbuatan manusia berada dalam pengetahuan Allah.",
                     "Mengenal Allah menjadikan manusia bebas dari kewajiban menjalankan perintah agama."
                 ],
-                answers: [0, 1, 3], // A, B, D
-                explanation: "Pernyataan A, B, dan D dengan jelas menggambarkan keutamaan dan hikmah positif dari mengenal Sifat Allah dalam kehidupan sehari-hari."
+                answers: [0, 1, 3],
+                explanation: "Pernyataan A, B, dan D menggambarkan keutamaan positif mengenal Sifat Allah."
             },
             {
-                question: "Kelompok belajar Akidah Akhlak akan membuat media pembelajaran berupa kartu pasangan (matching cards) tentang 20 sifat wajib dan 20 sifat mustahil Allah. Media tersebut harus membantu murid mengidentifikasi pasangan sifat yang saling berlawanan. Pasangan yang tepat untuk dimasukkan ke dalam media tersebut adalah ....",
+                question: "Pasangan yang tepat antara 20 Sifat Wajib dan 20 Sifat Mustahil Allah yang saling berlawanan untuk media kartu adalah ....",
                 options: [
                     "Wujud – Adam.",
                     "Qidam – Huduts.",
@@ -896,32 +981,32 @@
                     "Qudrat – Ajzun.",
                     "Iradat – Ilmu."
                 ],
-                answers: [0, 1, 2, 3], // A, B, C, D
-                explanation: "Pasangan A, B, C, dan D benar pasangan berlawanan (Wajib - Mustahil). Pasangan E (Iradat - Ilmu) tidak tepat karena keduanya Sifat Wajib."
+                answers: [0, 1, 2, 3],
+                explanation: "Pasangan A, B, C, dan D benar berlawanan. E (Iradat - Ilmu) keduanya Sifat Wajib."
             },
             {
-                question: "Murid diminta menyusun rancangan kegiatan pembiasaan yang mengintegrasikan pemahaman sifat-sifat Allah dalam kehidupan sehari-hari. Kegiatan tersebut harus menumbuhkan sikap disiplin, jujur, dan bertanggung jawab. Rancangan kegiatan yang tepat untuk diterapkan adalah ....",
+                question: "Rancangan kegiatan pembiasaan karakter yang tepat berdasarkan pemahaman sifat-sifat Allah adalah ....",
                 options: [
-                    "Membuat jurnal refleksi harian untuk mengevaluasi perilaku dengan mengingat bahwa Allah Maha Mengetahui (Al-'Alim).",
-                    "Membiasakan berkata jujur karena Allah Maha Mendengar (As-Sami') setiap ucapan manusia.",
+                    "Membuat jurnal refleksi harian mengingat Allah Maha Mengetahui (Al-'Alim).",
+                    "Membiasakan berkata jujur karena Allah Maha Mendengar (As-Sami').",
                     "Membiasakan menjaga perilaku karena Allah Maha Melihat (Al-Bashir).",
-                    "Membiasakan berbuat baik hanya ketika mendapatkan pengawasan langsung dari guru.",
-                    "Membuat kesepakatan kelas untuk membangun kejujuran dan tanggung jawab meskipun tidak ada orang yang mengawasi."
+                    "Membiasakan berbuat baik hanya ketika ada pengawasan guru.",
+                    "Membuat kesepakatan kelas untuk membangun kejujuran meskipun tanpa pengawasan manusia."
                 ],
-                answers: [0, 1, 2, 4], // A, B, C, E
-                explanation: "Rancangan A, B, C, dan E menanamkan kesadaran murni keimanan. Pilihan D salah karena berbuat baik hanya bila diawasi guru bertentangan dengan keikhlasan."
+                answers: [0, 1, 2, 4],
+                explanation: "Rancangan A, B, C, dan E menanamkan keikhlasan karena Allah."
             },
             {
-                question: "Madrasah akan menyelenggarakan proyek pembelajaran bertema \"Mengenal Allah, Menguatkan Iman\". Proyek tersebut harus menghasilkan karya yang mengintegrasikan pengetahuan tentang sifat wajib, sifat mustahil, dan sifat jaiz Allah serta penerapannya dalam kehidupan. Rancangan proyek yang tepat untuk dilaksanakan adalah ....",
+                question: "Rancangan proyek pembelajaran 'Mengenal Allah, Menguatkan Iman' yang tepat untuk dikembangkan adalah ....",
                 options: [
-                    "Membuat infografis tentang pengertian, pengelompokan, dan contoh sifat wajib serta sifat mustahil Allah.",
-                    "Membuat video edukasi yang menjelaskan makna sifat jaiz Allah beserta contoh pemahamannya.",
-                    "Membuat peta konsep hubungan sifat wajib dan sifat mustahil Allah serta mempresentasikan maknanya.",
-                    "Membuat daftar hafalan sifat Allah tanpa penjelasan dan refleksi penerapannya.",
-                    "Menyusun kampanye karakter yang menghubungkan pemahaman sifat-sifat Allah dengan perilaku jujur, disiplin, dan bertanggung jawab."
+                    "Membuat infografis tentang pengertian & pengelompokan sifat Allah.",
+                    "Membuat video edukasi yang menjelaskan makna sifat jaiz Allah.",
+                    "Membuat peta konsep hubungan sifat wajib dan sifat mustahil Allah.",
+                    "Membuat daftar hafalan sifat Allah tanpa penjelasan dan refleksi.",
+                    "Menyusun kampanye karakter kejujuran, disiplin, dan tanggung jawab."
                 ],
-                answers: [0, 1, 2, 4], // A, B, C, E
-                explanation: "Rancangan A, B, C, dan E adalah media dan aksi proyek inovatif bernilai tinggi. Sedangkan rancangan D tidak reflektif dan terkesan pasif."
+                answers: [0, 1, 2, 4],
+                explanation: "Rancangan A, B, C, dan E merupakan karya pembelajaran inovatif dan berbasis aksi nyata."
             }
         ];
 
@@ -956,8 +1041,8 @@
                     osc.stop(now + 0.05);
                 } else if (type === 'correct') {
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(523.25, now); // C5
-                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
                     gain.gain.setValueAtTime(0.15, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
                     osc.start(now);
@@ -1002,8 +1087,8 @@
                 activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-600');
             }
 
-            if (tabId === 'game' && gamePairs.length === 0) {
-                initGame();
+            if (tabId === 'game') {
+                if (currentGameMode === 'mario') initMarioGame();
             }
         }
 
@@ -1031,7 +1116,6 @@
 
         /* ==================== RENDER MATERI ==================== */
         function renderMateri() {
-            // Render 20 Sifat Wajib
             const wajibContainer = document.getElementById('grid-sifat-wajib');
             wajibContainer.innerHTML = sifatWajibData.map(item => `
                 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-emerald-500 hover:shadow-md transition">
@@ -1044,7 +1128,6 @@
                 </div>
             `).join('');
 
-            // Render 20 Sifat Mustahil
             const mustahilContainer = document.getElementById('grid-sifat-mustahil');
             mustahilContainer.innerHTML = sifatMustahilData.map(item => `
                 <div class="bg-white p-4 rounded-xl border border-red-100 shadow-sm hover:border-red-400 hover:shadow-md transition">
@@ -1068,7 +1151,6 @@
             document.getElementById('current-video-title').textContent = title;
             document.getElementById('current-video-desc').textContent = desc;
 
-            // Highlight Active Video Card
             document.querySelectorAll('.video-card').forEach(card => {
                 card.classList.remove('bg-emerald-50', 'border-emerald-500');
                 card.classList.add('bg-white', 'border-slate-200');
@@ -1081,7 +1163,7 @@
         }
 
         /* ==================== KUIS LOGIC (PG SINGLE & PG KOMPLEKS) ==================== */
-        let activeQuizCategory = 'single'; // 'single' or 'complex'
+        let activeQuizCategory = 'single';
         let currentQuestionIndex = 0;
         let score = 0;
         let selectedOption = null;
@@ -1146,15 +1228,12 @@
             const questions = isSingle ? quizSingleQuestions : quizComplexQuestions;
             const q = questions[currentQuestionIndex];
 
-            // Update Progress
             document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
             document.getElementById('quiz-score-live').textContent = `Skor: ${score}`;
             document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
 
-            // Set Question Text
             document.getElementById('quiz-question').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
 
-            // Handle Hint & Submit Button for Complex
             const complexHint = document.getElementById('quiz-complex-hint');
             const submitComplexBtn = document.getElementById('quiz-submit-complex-btn');
 
@@ -1167,7 +1246,6 @@
                 submitComplexBtn.disabled = false;
             }
 
-            // Reset Feedback & Next Button
             const feedbackEl = document.getElementById('quiz-feedback');
             feedbackEl.classList.add('hidden');
             
@@ -1176,7 +1254,6 @@
             nextBtn.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
             nextBtn.classList.remove('bg-emerald-600', 'text-white', 'hover:bg-emerald-700');
 
-            // Render Options
             const optionsContainer = document.getElementById('quiz-options');
             if (isSingle) {
                 optionsContainer.innerHTML = q.options.map((opt, idx) => `
@@ -1211,7 +1288,6 @@
                 playSound('wrong');
             }
 
-            // Highlight Options
             q.options.forEach((_, idx) => {
                 const btn = document.getElementById(`opt-btn-${idx}`);
                 const icon = document.getElementById(`opt-icon-${idx}`);
@@ -1226,7 +1302,6 @@
                 }
             });
 
-            // Show Feedback
             const feedbackEl = document.getElementById('quiz-feedback');
             feedbackEl.classList.remove('hidden');
             if (isCorrect) {
@@ -1237,7 +1312,6 @@
                 feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Jawaban Kurang Tepat! (Kunci: ${String.fromCharCode(65 + q.answer)})</strong><br>${q.explanation}`;
             }
 
-            // Enable Next Button
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.disabled = false;
             nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
@@ -1272,7 +1346,6 @@
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
-            // Sort arrays for matching
             const userAnsSorted = [...selectedComplexAnswers].sort((a, b) => a - b);
             const correctAnsSorted = [...q.answers].sort((a, b) => a - b);
 
@@ -1286,7 +1359,6 @@
                 playSound('wrong');
             }
 
-            // Render option highlights
             q.options.forEach((_, idx) => {
                 const btn = document.getElementById(`opt-btn-${idx}`);
                 const icon = document.getElementById(`opt-icon-${idx}`);
@@ -1304,7 +1376,6 @@
                 }
             });
 
-            // Feedback
             const feedbackEl = document.getElementById('quiz-feedback');
             feedbackEl.classList.remove('hidden');
             const correctLetters = q.answers.map(a => String.fromCharCode(65 + a)).join(', ');
@@ -1317,7 +1388,6 @@
                 feedbackEl.innerHTML = `<i class="fa-solid fa-times-circle mr-1 text-red-600"></i> <strong>Jawaban Belum Sempurna. (Kunci Benar: ${correctLetters})</strong><br>${q.explanation}`;
             }
 
-            // Enable Next Button
             const nextBtn = document.getElementById('quiz-next-btn');
             nextBtn.disabled = false;
             nextBtn.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
@@ -1363,71 +1433,417 @@
             }
         }
 
-        /* ==================== GAME EXTENDED LOGIC ==================== */
-        let currentGameMode = 'match';
-        let comboStreak = 1;
-
-        const quizGameItems = [
-            { name: "Wujūd", category: "Nafsiyah" },
-            { name: "Qidam", category: "Salbiyah" },
-            { name: "Baqā’", category: "Salbiyah" },
-            { name: "Mukhālafatuhu li al-ḥawāditsi", category: "Salbiyah" },
-            { name: "Qiyāmuhu Binafsihi", category: "Salbiyah" },
-            { name: "Waḥdānīyah", category: "Salbiyah" },
-            { name: "Qudrat", category: "Ma'ani" },
-            { name: "Irādat", category: "Ma'ani" },
-            { name: "‘Ilmu", category: "Ma'ani" },
-            { name: "Ḥayāt", category: "Ma'ani" },
-            { name: "Samā’", category: "Ma'ani" },
-            { name: "Baṣar", category: "Ma'ani" },
-            { name: "Kalām", category: "Ma'ani" },
-            { name: "Kaunuhu qādiran", category: "Ma'nawiyah" },
-            { name: "Kaunuhu murīdan", category: "Ma'nawiyah" },
-            { name: "Kaunuhu ‘alīman", category: "Ma'nawiyah" },
-            { name: "Kaunuhu ḥayyan", category: "Ma'nawiyah" },
-            { name: "Kaunuhu samī‘an", category: "Ma'nawiyah" },
-            { name: "Kaunuhu baṣīran", category: "Ma'nawiyah" },
-            { name: "Kaunuhu mutakalliman", category: "Ma'nawiyah" }
-        ];
-
-        let quizGameIndex = 0;
-        let quizGameLives = 3;
-        let quizGameScore = 0;
-        let shuffledQuizItems = [];
+        /* ==================== GAME ZONE SWITCHER ==================== */
+        let currentGameMode = 'mario'; // 'mario', 'memory', 'match', 'quiz'
 
         function switchGameMode(mode) {
             playSound('click');
             currentGameMode = mode;
-            
-            const matchBtn = document.getElementById('btn-mode-match');
-            const quizBtn = document.getElementById('btn-mode-quiz');
-            const matchContainer = document.getElementById('game-mode-match-container');
-            const quizContainer = document.getElementById('game-mode-quiz-container');
 
-            if (mode === 'match') {
-                matchBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
-                quizBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
-                matchContainer.classList.remove('hidden');
-                quizContainer.classList.add('hidden');
-                initGame();
-            } else {
-                quizBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
-                matchBtn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
-                quizContainer.classList.remove('hidden');
-                matchContainer.classList.add('hidden');
-                initQuizGame();
-            }
+            ['mario', 'memory', 'match', 'quiz'].forEach(m => {
+                const btn = document.getElementById(`btn-mode-${m}`);
+                const container = document.getElementById(`game-mode-${m}-container`);
+                if (m === mode) {
+                    btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition bg-emerald-600 text-white shadow";
+                    container.classList.remove('hidden');
+                } else {
+                    btn.className = "px-3 py-1.5 text-xs font-bold rounded-lg transition text-slate-600 hover:bg-white";
+                    container.classList.add('hidden');
+                }
+            });
+
+            if (mode === 'mario') initMarioGame();
+            else if (mode === 'memory') initMemoryGame();
+            else if (mode === 'match') initGame();
+            else if (mode === 'quiz') initQuizGame();
         }
 
         function restartCurrentGameMode() {
-            if (currentGameMode === 'match') {
-                initGame();
-            } else {
-                initQuizGame();
+            if (currentGameMode === 'mario') initMarioGame();
+            else if (currentGameMode === 'memory') initMemoryGame();
+            else if (currentGameMode === 'match') initGame();
+            else if (currentGameMode === 'quiz') initQuizGame();
+        }
+
+        /* ==================== GAME 1: MARIO BROS PLATFORMER ==================== */
+        let marioCanvas, marioCtx;
+        let marioGameLoop = null;
+        let marioScore = 0, marioCoins = 0, marioLives = 3;
+        let marioInput = { left: false, right: false, jump: false };
+
+        let player = {
+            x: 50, y: 280, w: 24, h: 32,
+            vx: 0, vy: 0,
+            speed: 4, jumpPower: -11,
+            grounded: false
+        };
+
+        let platforms = [
+            { x: 0, y: 350, w: 1200, h: 50, type: 'ground' },
+            { x: 200, y: 260, w: 100, h: 20, type: 'block' },
+            { x: 380, y: 210, w: 80, h: 20, type: 'question', hit: false, questionId: 0 },
+            { x: 550, y: 250, w: 120, h: 20, type: 'block' },
+            { x: 750, y: 190, w: 80, h: 20, type: 'question', hit: false, questionId: 1 }
+        ];
+
+        let coinsList = [
+            { x: 220, y: 230, collected: false },
+            { x: 260, y: 230, collected: false },
+            { x: 570, y: 220, collected: false },
+            { x: 610, y: 220, collected: false }
+        ];
+
+        let flagPole = { x: 1050, y: 150, w: 10, h: 200, reached: false };
+
+        const marioQuestions = [
+            {
+                q: "Sifat Wajib 'Qudrat' artinya Allah Maha Berkuasa. Lawan sifat mustahilnya adalah...",
+                opts: ["'Ajzun (Lemah)", "Jahlun (Bodoh)", "Mautun (Mati)"],
+                ans: 0
+            },
+            {
+                q: "Sifat Allah yang menunjukkan bahwa Allah Maha Mendengar tanpa organ telinga adalah...",
+                opts: ["Baṣar", "Samā’", "Kalām"],
+                ans: 1
+            }
+        ];
+
+        function initMarioGame() {
+            marioCanvas = document.getElementById('mario-canvas');
+            marioCtx = marioCanvas.getContext('2d');
+
+            marioScore = 0; marioCoins = 0; marioLives = 3;
+            document.getElementById('mario-score').textContent = '0';
+            document.getElementById('mario-coins').textContent = '0';
+            document.getElementById('mario-lives').textContent = '3';
+
+            player.x = 50; player.y = 280; player.vx = 0; player.vy = 0;
+            platforms.forEach(p => { if (p.type === 'question') p.hit = false; });
+            coinsList.forEach(c => c.collected = false);
+            flagPole.reached = false;
+
+            window.removeEventListener('keydown', handleMarioKeyDown);
+            window.removeEventListener('keyup', handleMarioKeyUp);
+            window.addEventListener('keydown', handleMarioKeyDown);
+            window.addEventListener('keyup', handleMarioKeyUp);
+
+            if (marioGameLoop) cancelAnimationFrame(marioGameLoop);
+            updateMarioLoop();
+        }
+
+        function handleMarioKeyDown(e) {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') marioInput.left = true;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') marioInput.right = true;
+            if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') marioJump();
+        }
+
+        function handleMarioKeyUp(e) {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') marioInput.left = false;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') marioInput.right = false;
+        }
+
+        function marioJump() {
+            if (player.grounded) {
+                player.vy = player.jumpPower;
+                player.grounded = false;
+                playSound('click');
             }
         }
 
-        /* --- GAME MODE 1: MATCH PAIRS --- */
+        function updateMarioLoop() {
+            // Physics
+            if (marioInput.left) player.vx = -player.speed;
+            else if (marioInput.right) player.vx = player.speed;
+            else player.vx = 0;
+
+            player.vy += 0.5; // Gravity
+            player.x += player.vx;
+            player.y += player.vy;
+
+            // Boundaries & Collisions
+            if (player.x < 0) player.x = 0;
+
+            player.grounded = false;
+            platforms.forEach(p => {
+                if (player.x < p.x + p.w && player.x + player.w > p.x &&
+                    player.y < p.y + p.h && player.y + player.h > p.y) {
+                    
+                    // Top collision (Landing)
+                    if (player.vy > 0 && player.y + player.h - player.vy <= p.y + 10) {
+                        player.y = p.y - player.h;
+                        player.vy = 0;
+                        player.grounded = true;
+                    }
+                    // Bottom collision (Hitting head)
+                    else if (player.vy < 0 && player.y - player.vy >= p.y + p.h - 10) {
+                        player.y = p.y + p.h;
+                        player.vy = 0;
+                        if (p.type === 'question' && !p.hit) {
+                            p.hit = true;
+                            triggerMarioQuestion(p.questionId);
+                        }
+                    }
+                }
+            });
+
+            // Coin collection
+            coinsList.forEach(c => {
+                if (!c.collected && player.x < c.x + 16 && player.x + player.w > c.x &&
+                    player.y < c.y + 16 && player.y + player.h > c.y) {
+                    c.collected = true;
+                    marioCoins++;
+                    marioScore += 50;
+                    playSound('correct');
+                    document.getElementById('mario-coins').textContent = marioCoins;
+                    document.getElementById('mario-score').textContent = marioScore;
+                }
+            });
+
+            // Flagpole Win Condition
+            if (player.x + player.w >= flagPole.x && !flagPole.reached) {
+                flagPole.reached = true;
+                marioScore += 200;
+                playSound('win');
+                document.getElementById('modal-game-icon').className = "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+                document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-flag-checkered"></i>';
+                document.getElementById('modal-game-title').textContent = "Hebat! Finish Terbuka!";
+                document.getElementById('modal-game-desc').textContent = "Kamu berhasil melewati rintangan petualangan sifat Allah!";
+                document.getElementById('win-score').textContent = marioScore;
+                document.getElementById('win-time').textContent = `${marioCoins} Koin Ditemukan`;
+                showWinModal();
+                return;
+            }
+
+            // Draw Stage
+            marioCtx.clearRect(0, 0, marioCanvas.width, marioCanvas.height);
+
+            // Camera follow
+            marioCtx.save();
+            let cameraX = Math.max(0, player.x - 200);
+            marioCtx.translate(-cameraX, 0);
+
+            // Draw Background Clouds
+            marioCtx.fillStyle = '#ffffff';
+            marioCtx.beginPath();
+            marioCtx.arc(150, 80, 20, 0, Math.PI * 2);
+            marioCtx.arc(180, 80, 30, 0, Math.PI * 2);
+            marioCtx.arc(210, 80, 20, 0, Math.PI * 2);
+            marioCtx.fill();
+
+            // Draw Platforms
+            platforms.forEach(p => {
+                if (p.type === 'ground') {
+                    marioCtx.fillStyle = '#15803d';
+                    marioCtx.fillRect(p.x, p.y, p.w, 15);
+                    marioCtx.fillStyle = '#78350f';
+                    marioCtx.fillRect(p.x, p.y + 15, p.w, p.h - 15);
+                } else if (p.type === 'block') {
+                    marioCtx.fillStyle = '#b45309';
+                    marioCtx.fillRect(p.x, p.y, p.w, p.h);
+                } else if (p.type === 'question') {
+                    marioCtx.fillStyle = p.hit ? '#64748b' : '#f59e0b';
+                    marioCtx.fillRect(p.x, p.y, p.w, p.h);
+                    marioCtx.fillStyle = '#ffffff';
+                    marioCtx.font = 'bold 12px sans-serif';
+                    marioCtx.fillText(p.hit ? '✓' : '?', p.x + p.w / 2 - 4, p.y + 14);
+                }
+            });
+
+            // Draw Coins
+            coinsList.forEach(c => {
+                if (!c.collected) {
+                    marioCtx.fillStyle = '#fbbf24';
+                    marioCtx.beginPath();
+                    marioCtx.arc(c.x + 8, c.y + 8, 7, 0, Math.PI * 2);
+                    marioCtx.fill();
+                }
+            });
+
+            // Draw Flagpole
+            marioCtx.fillStyle = '#ffffff';
+            marioCtx.fillRect(flagPole.x, flagPole.y, flagPole.w, flagPole.h);
+            marioCtx.fillStyle = '#ef4444';
+            marioCtx.beginPath();
+            marioCtx.moveTo(flagPole.x + 10, flagPole.y);
+            marioCtx.lineTo(flagPole.x + 40, flagPole.y + 15);
+            marioCtx.lineTo(flagPole.x + 10, flagPole.y + 30);
+            marioCtx.fill();
+
+            // Draw Mario Player Character
+            marioCtx.fillStyle = '#dc2626'; // Red Cap/Shirt
+            marioCtx.fillRect(player.x, player.y, player.w, 14);
+            marioCtx.fillStyle = '#1d4ed8'; // Blue Overalls
+            marioCtx.fillRect(player.x, player.y + 14, player.w, 18);
+
+            marioCtx.restore();
+
+            marioGameLoop = requestAnimationFrame(updateMarioLoop);
+        }
+
+        function triggerMarioQuestion(qId) {
+            const modal = document.getElementById('mario-question-modal');
+            const qObj = marioQuestions[qId] || marioQuestions[0];
+            document.getElementById('mario-q-text').textContent = qObj.q;
+
+            const optsBox = document.getElementById('mario-q-options');
+            optsBox.innerHTML = qObj.opts.map((opt, idx) => `
+                <button onclick="answerMarioQuestion(${idx}, ${qObj.ans})" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-500 font-semibold text-xs sm:text-sm transition">
+                    ${opt}
+                </button>
+            `).join('');
+
+            modal.classList.remove('hidden');
+        }
+
+        function answerMarioQuestion(selected, correct) {
+            document.getElementById('mario-question-modal').classList.add('hidden');
+            if (selected === correct) {
+                playSound('correct');
+                marioScore += 100;
+                document.getElementById('mario-score').textContent = marioScore;
+            } else {
+                playSound('wrong');
+            }
+        }
+
+        /* ==================== GAME 2: MEMORI FLASH (10 KARTU URUTAN) ==================== */
+        let memoryTimer = null;
+        let memoryTimeLeft = 15;
+        let memoryPhase = 'preview'; // 'preview' or 'reorder'
+        let memoryTargetSequence = [];
+        let memoryUserSequence = [];
+
+        function initMemoryGame() {
+            clearInterval(memoryTimer);
+            memoryPhase = 'preview';
+            memoryTimeLeft = 15;
+            memoryUserSequence = [];
+
+            // Select 10 Sifat Wajib
+            memoryTargetSequence = sifatWajibData.slice(0, 10);
+
+            document.getElementById('memory-phase-tag').textContent = "Fase 1: Hafalkan Urutan Sifat!";
+            document.getElementById('memory-phase-tag').className = "px-2.5 py-1 bg-amber-500 text-white font-bold rounded-full text-xs";
+            document.getElementById('memory-timer').textContent = "15s";
+            document.getElementById('memory-action-box').classList.add('hidden');
+
+            renderMemoryGrid();
+            startMemoryTimer();
+        }
+
+        function startMemoryTimer() {
+            memoryTimer = setInterval(() => {
+                memoryTimeLeft--;
+                document.getElementById('memory-timer').textContent = `${memoryTimeLeft}s`;
+
+                if (memoryTimeLeft <= 0) {
+                    if (memoryPhase === 'preview') {
+                        // Switch to Reorder Phase
+                        playSound('click');
+                        memoryPhase = 'reorder';
+                        memoryTimeLeft = 60;
+                        document.getElementById('memory-phase-tag').textContent = "Fase 2: Urutkan Kembali 10 Sifat (60s)";
+                        document.getElementById('memory-phase-tag').className = "px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-full text-xs";
+                        document.getElementById('memory-action-box').classList.remove('hidden');
+                        renderMemoryGrid();
+                    } else {
+                        // Game Over Time's Up
+                        clearInterval(memoryTimer);
+                        submitMemoryOrder();
+                    }
+                }
+            }, 1000);
+        }
+
+        function renderMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            if (memoryPhase === 'preview') {
+                grid.innerHTML = memoryTargetSequence.map((item, idx) => `
+                    <div class="bg-gradient-to-b from-emerald-500 to-teal-700 text-white p-3 rounded-xl shadow text-center space-y-1">
+                        <span class="w-6 h-6 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs inline-flex items-center justify-center">${idx + 1}</span>
+                        <h5 class="font-bold text-xs sm:text-sm block line-clamp-1">${item.name}</h5>
+                        <span class="text-[10px] text-emerald-100 block">(${item.meaning})</span>
+                    </div>
+                `).join('');
+            } else {
+                // Shuffled Cards Pool for selection
+                const pool = shuffleArray([...memoryTargetSequence]);
+                grid.innerHTML = pool.map((item) => `
+                    <div onclick="selectMemoryCard(${item.id}, this)" class="memory-card cursor-pointer bg-white border-2 border-slate-200 hover:border-emerald-500 p-3 rounded-xl shadow-sm text-center space-y-1 transition">
+                        <span class="card-seq-badge hidden w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs items-center justify-center mx-auto"></span>
+                        <h5 class="font-bold text-xs sm:text-sm text-slate-800 block line-clamp-1">${item.name}</h5>
+                        <span class="text-[10px] text-slate-500 block">(${item.meaning})</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function selectMemoryCard(sifatId, cardEl) {
+            playSound('click');
+            const pos = memoryUserSequence.indexOf(sifatId);
+            const badge = cardEl.querySelector('.card-seq-badge');
+
+            if (pos === -1) {
+                if (memoryUserSequence.length >= 10) return;
+                memoryUserSequence.push(sifatId);
+                cardEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                badge.textContent = memoryUserSequence.length;
+            } else {
+                memoryUserSequence.splice(pos, 1);
+                cardEl.classList.remove('border-emerald-500', 'bg-emerald-50');
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+                // Re-index remaining selected badges
+                updateMemoryBadges();
+            }
+        }
+
+        function updateMemoryBadges() {
+            document.querySelectorAll('.memory-card').forEach(card => {
+                const name = card.querySelector('h5').textContent;
+                const matchObj = memoryTargetSequence.find(s => s.name === name);
+                if (matchObj) {
+                    const idx = memoryUserSequence.indexOf(matchObj.id);
+                    const badge = card.querySelector('.card-seq-badge');
+                    if (idx !== -1) {
+                        badge.classList.remove('hidden');
+                        badge.classList.add('flex');
+                        badge.textContent = idx + 1;
+                    } else {
+                        badge.classList.add('hidden');
+                        badge.classList.remove('flex');
+                    }
+                }
+            });
+        }
+
+        function submitMemoryOrder() {
+            clearInterval(memoryTimer);
+            let correctCount = 0;
+            memoryTargetSequence.forEach((target, idx) => {
+                if (memoryUserSequence[idx] === target.id) {
+                    correctCount++;
+                }
+            });
+
+            const finalScore = correctCount * 10;
+            playSound(finalScore >= 70 ? 'win' : 'wrong');
+
+            document.getElementById('modal-game-icon').className = finalScore >= 70 ?
+                "w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-3xl mx-auto" :
+                "w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto";
+
+            document.getElementById('modal-game-icon').innerHTML = '<i class="fa-solid fa-brain"></i>';
+            document.getElementById('modal-game-title').textContent = finalScore >= 70 ? "Daya Ingat Luar Biasa!" : "Latihan Memori Selesai";
+            document.getElementById('modal-game-desc').textContent = `Kamu berhasil mengurutkan ${correctCount} dari 10 sifat secara tepat!`;
+            document.getElementById('win-score').textContent = `${finalScore} / 100`;
+            document.getElementById('win-time').textContent = `${60 - memoryTimeLeft}s Waktu Digunakan`;
+            showWinModal();
+        }
+
+        /* --- GAME MODE MATCH PAIRS & TANTANGAN KATEGORI --- */
         let gamePairs = [];
         let selectedWajib = null;
         let selectedMustahil = null;
@@ -1435,6 +1851,7 @@
         let gameTimer = null;
         let secondsElapsed = 0;
         let gameScore = 0;
+        let comboStreak = 1;
 
         const allPairs = [
             { wajib: "Wujūd (Ada)", mustahil: "Adam (Tiada)" },
@@ -1456,12 +1873,8 @@
         function initGame() {
             playSound('click');
             clearInterval(gameTimer);
-            secondsElapsed = 0;
-            matchedCount = 0;
-            gameScore = 0;
-            comboStreak = 1;
-            selectedWajib = null;
-            selectedMustahil = null;
+            secondsElapsed = 0; matchedCount = 0; gameScore = 0; comboStreak = 1;
+            selectedWajib = null; selectedMustahil = null;
 
             document.getElementById('game-score').textContent = '0';
             document.getElementById('game-combo').textContent = 'x1';
@@ -1508,30 +1921,23 @@
 
         function selectGameCard(type, pairId, el) {
             if (el.classList.contains('matched')) return;
-
             playSound('click');
 
             if (type === 'wajib') {
                 document.querySelectorAll('.game-card-wajib').forEach(c => {
-                    if (!c.classList.contains('matched')) {
-                        c.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-200');
-                    }
+                    if (!c.classList.contains('matched')) c.classList.remove('ring-2', 'ring-emerald-600', 'bg-emerald-200');
                 });
                 el.classList.add('ring-2', 'ring-emerald-600', 'bg-emerald-200');
                 selectedWajib = { pairId, el };
             } else {
                 document.querySelectorAll('.game-card-mustahil').forEach(c => {
-                    if (!c.classList.contains('matched')) {
-                        c.classList.remove('ring-2', 'ring-red-600', 'bg-red-200');
-                    }
+                    if (!c.classList.contains('matched')) c.classList.remove('ring-2', 'ring-red-600', 'bg-red-200');
                 });
                 el.classList.add('ring-2', 'ring-red-600', 'bg-red-200');
                 selectedMustahil = { pairId, el };
             }
 
-            if (selectedWajib && selectedMustahil) {
-                checkGameMatch();
-            }
+            if (selectedWajib && selectedMustahil) checkGameMatch();
         }
 
         function checkGameMatch() {
@@ -1545,15 +1951,13 @@
                 });
 
                 matchedCount++;
-                const addedScore = 20 * comboStreak;
-                gameScore += addedScore;
+                gameScore += 20 * comboStreak;
                 comboStreak++;
 
                 document.getElementById('game-score').textContent = gameScore;
                 document.getElementById('game-combo').textContent = `x${comboStreak}`;
 
-                selectedWajib = null;
-                selectedMustahil = null;
+                selectedWajib = null; selectedMustahil = null;
 
                 if (matchedCount === gamePairs.length) {
                     clearInterval(gameTimer);
@@ -1574,28 +1978,47 @@
 
                 const wEl = selectedWajib.el;
                 const mEl = selectedMustahil.el;
-
-                [wEl, mEl].forEach(card => {
-                    card.classList.add('animate-pulse', 'bg-red-300');
-                });
+                [wEl, mEl].forEach(card => card.classList.add('animate-pulse', 'bg-red-300'));
 
                 setTimeout(() => {
-                    [wEl, mEl].forEach(card => {
-                        card.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-600', 'bg-emerald-200', 'bg-red-200', 'animate-pulse', 'bg-red-300');
-                    });
-                    selectedWajib = null;
-                    selectedMustahil = null;
+                    [wEl, mEl].forEach(card => card.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-600', 'bg-emerald-200', 'bg-red-200', 'animate-pulse', 'bg-red-300'));
+                    selectedWajib = null; selectedMustahil = null;
                 }, 400);
             }
         }
 
-        /* --- GAME MODE 2: TANTANGAN KATEGORI --- */
-        function initQuizGame() {
-            quizGameLives = 3;
-            quizGameScore = 0;
-            quizGameIndex = 0;
-            shuffledQuizItems = shuffleArray([...quizGameItems]);
+        /* --- GAME MODE TANTANGAN KATEGORI --- */
+        const quizGameItems = [
+            { name: "Wujūd", category: "Nafsiyah" },
+            { name: "Qidam", category: "Salbiyah" },
+            { name: "Baqā’", category: "Salbiyah" },
+            { name: "Mukhālafatuhu li al-ḥawāditsi", category: "Salbiyah" },
+            { name: "Qiyāmuhu Binafsihi", category: "Salbiyah" },
+            { name: "Waḥdānīyah", category: "Salbiyah" },
+            { name: "Qudrat", category: "Ma'ani" },
+            { name: "Irādat", category: "Ma'ani" },
+            { name: "‘Ilmu", category: "Ma'ani" },
+            { name: "Ḥayāt", category: "Ma'ani" },
+            { name: "Samā’", category: "Ma'ani" },
+            { name: "Baṣar", category: "Ma'ani" },
+            { name: "Kalām", category: "Ma'ani" },
+            { name: "Kaunuhu qādiran", category: "Ma'nawiyah" },
+            { name: "Kaunuhu murīdan", category: "Ma'nawiyah" },
+            { name: "Kaunuhu ‘alīman", category: "Ma'nawiyah" },
+            { name: "Kaunuhu ḥayyan", category: "Ma'nawiyah" },
+            { name: "Kaunuhu samī‘an", category: "Ma'nawiyah" },
+            { name: "Kaunuhu baṣīran", category: "Ma'nawiyah" },
+            { name: "Kaunuhu mutakalliman", category: "Ma'nawiyah" }
+        ];
 
+        let quizGameIndex = 0;
+        let quizGameLives = 3;
+        let quizGameScore = 0;
+        let shuffledQuizItems = [];
+
+        function initQuizGame() {
+            quizGameLives = 3; quizGameScore = 0; quizGameIndex = 0;
+            shuffledQuizItems = shuffleArray([...quizGameItems]);
             updateQuizGameLivesDisplay();
             document.getElementById('quiz-game-score').textContent = '0';
             loadQuizGameQuestion();
@@ -1605,11 +2028,9 @@
             const livesContainer = document.getElementById('quiz-game-lives');
             livesContainer.innerHTML = '';
             for (let i = 0; i < 3; i++) {
-                if (i < quizGameLives) {
-                    livesContainer.innerHTML += '<i class="fa-solid fa-heart text-red-500 text-lg"></i>';
-                } else {
-                    livesContainer.innerHTML += '<i class="fa-regular fa-heart text-slate-300 text-lg"></i>';
-                }
+                livesContainer.innerHTML += i < quizGameLives ? 
+                    '<i class="fa-solid fa-heart text-red-500 text-lg"></i>' : 
+                    '<i class="fa-regular fa-heart text-slate-300 text-lg"></i>';
             }
         }
 
@@ -1634,7 +2055,6 @@
 
         function submitQuizGameAnswer(selectedCategory) {
             const current = shuffledQuizItems[quizGameIndex];
-
             if (selectedCategory === current.category) {
                 playSound('correct');
                 quizGameScore += 15;
@@ -1644,7 +2064,6 @@
                 quizGameLives--;
                 updateQuizGameLivesDisplay();
             }
-
             quizGameIndex++;
             loadQuizGameQuestion();
         }
