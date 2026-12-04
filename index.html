@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Media Pembelajaran Akidah Akhlak Kelas X - Sifat Allah Swt</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -54,7 +54,8 @@
         #mario-canvas {
             image-rendering: pixelated;
         }
-        /* Mode Fullscreen Khusus HP & PC */
+        
+        /* Mode Fullscreen Khusus HP (Android & PC Standard) */
         #mario-wrapper:-webkit-full-screen,
         #game-mode-memory-container:-webkit-full-screen {
             width: 100vw !important;
@@ -83,6 +84,24 @@
             padding: 1rem !important;
             overflow-y: auto !important;
         }
+
+        /* Mode Fullscreen Fallback Khusus Safari iOS (iPhone / iPad) */
+        .ios-fullscreen-fallback {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 99999 !important;
+            background-color: #0f172a !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 1rem !important;
+            box-sizing: border-box !important;
+            overflow-y: auto !important;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
@@ -104,7 +123,6 @@
 
                 <!-- Desktop Navigation Menu & Audio Toggle -->
                 <div class="flex items-center space-x-3">
-                    <!-- Global BGM Audio Toggle Button -->
                     <button id="bgm-toggle-btn" onclick="toggleBGM()" class="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-950 text-amber-400 font-bold text-xs rounded-lg border border-amber-400/40 flex items-center gap-2 transition">
                         <i class="fa-solid fa-volume-xmark" id="bgm-icon"></i>
                         <span id="bgm-text" class="hidden sm:inline">Musik: OFF</span>
@@ -511,7 +529,7 @@
                     </div>
                 </div>
 
-                <!-- GAME MENU SELECTION GRID (TAMPILAN AWAL SEBELUM GAME DILIH) -->
+                <!-- GAME MENU SELECTION GRID -->
                 <div id="game-menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 py-4">
                     <div onclick="selectAndStartGame('mario')" class="group cursor-pointer bg-gradient-to-br from-sky-400 to-indigo-600 rounded-2xl p-6 text-white shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 relative overflow-hidden flex flex-col justify-between h-56 border-2 border-sky-300">
                         <div class="space-y-2 z-10">
@@ -701,7 +719,7 @@
                             <button onclick="initGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
                                 <i class="fa-solid fa-arrows-rotate mr-1"></i> Acak Ulang
                             </button>
-                            <button onclick="exitGameToMenu()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1">
+                            <button onclick="exitGameToMenu()" class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
                                 <i class="fa-solid fa-door-open"></i> Keluar Game
                             </button>
                         </div>
@@ -1074,7 +1092,7 @@
             }
         ];
 
-        /* ==================== WEB AUDIO API (SOUND & BGM SYNTHESIZER) ==================== */
+        /* ==================== WEB AUDIO API ==================== */
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         let audioCtx = null;
         let bgmIsPlaying = false;
@@ -1190,7 +1208,7 @@
             } catch (e) {}
         }
 
-        /* ==================== APP & TAB NAVIGATION ==================== */
+        /* ==================== NAVIGASI UTAMA ==================== */
         function switchTab(tabId) {
             playSound('click');
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -1282,7 +1300,7 @@
             }
         }
 
-        /* ==================== KUIS LOGIC (PG SINGLE & PG KOMPLEKS) ==================== */
+        /* ==================== KUIS LOGIC ==================== */
         let activeQuizCategory = 'single';
         let currentQuestionIndex = 0;
         let score = 0;
@@ -1555,6 +1573,19 @@
 
         /* ==================== GAME ZONE CONTROLLER ==================== */
         let currentGameMode = null;
+        let activeIOSFullscreenEl = null;
+
+        function isIOSDevice() {
+            return [
+                'iPad Simulator',
+                'iPhone Simulator',
+                'iPod Simulator',
+                'iPad',
+                'iPhone',
+                'iPod'
+            ].includes(navigator.platform)
+            || (navigator.userAgent.includes("Mac") && "ontouchend" in document);
+        }
 
         function selectAndStartGame(mode) {
             playSound('click');
@@ -1623,34 +1654,65 @@
 
         function requestElementFullscreen(el) {
             try {
+                // 1. Standar Web Fullscreen API (Android / PC Chrome, Edge, Firefox, Safari Mac)
                 if (el.requestFullscreen) {
-                    el.requestFullscreen();
+                    el.requestFullscreen().catch(() => {});
                 } else if (el.webkitRequestFullscreen) {
                     el.webkitRequestFullscreen();
                 } else if (el.msRequestFullscreen) {
                     el.msRequestFullscreen();
+                } else if (isIOSDevice()) {
+                    // 2. iOS Fallback: Webkit Enter Fullscreen atau CSS Fullscreen Fallback
+                    if (el.webkitEnterFullscreen) {
+                        el.webkitEnterFullscreen();
+                    } else {
+                        el.classList.add('ios-fullscreen-fallback');
+                        activeIOSFullscreenEl = el;
+                    }
                 }
 
+                // 3. Landscape Screen Orientation Lock (Support iOS & Android Modern Browsers)
                 if (screen.orientation && screen.orientation.lock) {
                     screen.orientation.lock('landscape').catch(() => {});
+                } else if (window.screen && window.screen.lockOrientation) {
+                    window.screen.lockOrientation('landscape');
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (isIOSDevice() && el) {
+                    el.classList.add('ios-fullscreen-fallback');
+                    activeIOSFullscreenEl = el;
+                }
+            }
         }
 
         function exitFullscreenIfActive() {
-            const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
-            if (isFS) {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                } else if (document.msExitFullscreen) {
-                    document.msExitFullscreen();
+            try {
+                const isFS = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+                if (isFS) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
                 }
+            } catch (e) {}
+
+            // Bersihkan Fallback Fullscreen iOS
+            if (activeIOSFullscreenEl) {
+                activeIOSFullscreenEl.classList.remove('ios-fullscreen-fallback');
+                activeIOSFullscreenEl = null;
             }
-            if (screen.orientation && screen.orientation.unlock) {
-                screen.orientation.unlock();
-            }
+
+            // Lock Unlock Orientation
+            try {
+                if (screen.orientation && screen.orientation.unlock) {
+                    screen.orientation.unlock();
+                } else if (window.screen && window.screen.unlockOrientation) {
+                    window.screen.unlockOrientation();
+                }
+            } catch (e) {}
         }
 
         /* ==================== GAME 1: MARIO BROS PLATFORMER ==================== */
