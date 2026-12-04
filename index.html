@@ -54,6 +54,25 @@
         #mario-canvas {
             image-rendering: pixelated;
         }
+        /* Mode Fullscreen khusus HP */
+        #mario-wrapper:-webkit-full-screen {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f172a;
+        }
+        #mario-wrapper:fullscreen {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f172a;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
@@ -496,24 +515,30 @@
                     </div>
                 </div>
 
-                <!-- GAME MODE 0: MARIO BROS PLATFORMER (EXPANDED LEVEL) -->
+                <!-- GAME MODE 0: MARIO BROS PLATFORMER (EXPANDED LEVEL & LANDSCAPE FULLSCREEN) -->
                 <div id="game-mode-mario-container" class="space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-sky-100 p-3 rounded-xl border border-sky-300 text-xs gap-2 font-mono">
-                        <div class="flex items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-4">
                             <span><strong class="text-sky-900">SKOR:</strong> <span id="mario-score" class="font-bold text-emerald-700 text-sm">0</span></span>
                             <span><strong class="text-sky-900">KOIN:</strong> <span id="mario-coins" class="font-bold text-amber-600 text-sm">0</span></span>
                             <span><strong class="text-sky-900">NYAWA:</strong> <span id="mario-lives" class="font-bold text-red-600 text-sm">3</span></span>
-                            <span><strong class="text-sky-900">SOAL TERJAWAB:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/15</span></span>
+                            <span><strong class="text-sky-900">SOAL:</strong> <span id="mario-q-count" class="font-bold text-purple-700 text-sm">0/15</span></span>
                         </div>
-                        <button onclick="initMarioGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
-                            <i class="fa-solid fa-rotate-right mr-1"></i> Restart Game Mario
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <!-- Tombol Fullscreen Landscape Khusus HP -->
+                            <button onclick="toggleMarioFullscreen()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center gap-1 shadow">
+                                <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">Full Screen</span> (Landscape)
+                            </button>
+                            <button onclick="initMarioGame()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-lg text-xs transition">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Restart
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border-4 border-slate-800 shadow-2xl bg-sky-400">
+                    <div id="mario-wrapper" class="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl border-4 border-slate-800 shadow-2xl bg-sky-400">
                         <canvas id="mario-canvas" width="800" height="400" class="w-full h-auto block"></canvas>
                         
-                        <div class="p-3 bg-slate-900/90 text-white flex justify-between items-center gap-2">
+                        <div class="w-full p-3 bg-slate-900/90 text-white flex justify-between items-center gap-2">
                             <div class="flex gap-2">
                                 <button ontouchstart="marioInput.left=true" ontouchend="marioInput.left=false" onmousedown="marioInput.left=true" onmouseup="marioInput.left=false" class="w-12 h-12 bg-slate-700 active:bg-amber-500 rounded-xl flex items-center justify-center font-bold text-lg select-none">
                                     <i class="fa-solid fa-arrow-left"></i>
@@ -522,7 +547,12 @@
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
-                            <span class="text-[10px] text-slate-300 hidden sm:inline">Gunakan Tombol Panah & Spasi di Keyboard</span>
+                            <div class="flex items-center gap-3">
+                                <span class="text-[10px] text-slate-300 hidden sm:inline">Gunakan Panah/A/D & Spasi</span>
+                                <button onclick="exitMarioFullscreen()" id="mario-exit-fs-btn" class="hidden px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg shadow">
+                                    <i class="fa-solid fa-compress mr-1"></i> Keluar Fullscreen
+                                </button>
+                            </div>
                             <button ontouchstart="marioJump()" onmousedown="marioJump()" class="w-20 h-12 bg-emerald-600 active:bg-emerald-500 font-bold rounded-xl flex items-center justify-center text-sm shadow select-none">
                                 LOMPAT
                             </button>
@@ -530,7 +560,7 @@
                     </div>
                 </div>
 
-                <!-- GAME MODE MEMORY: FLASHCARD SEQUENCING (UPDATED VARIATION) -->
+                <!-- GAME MODE MEMORY: FLASHCARD SEQUENCING -->
                 <div id="game-mode-memory-container" class="hidden space-y-5">
                     <div class="flex flex-wrap justify-between items-center bg-amber-50 p-4 rounded-xl border border-amber-200 gap-3">
                         <div class="space-y-1">
@@ -560,7 +590,7 @@
                     </div>
                 </div>
 
-                <!-- GAME MODE 1: MATCHING PAIRS -->
+                <!-- GAME MODE 1: MATCHING PAIRS (TANPA TERJEMAHAN BAHASA INDONESIA) -->
                 <div id="game-mode-match-container" class="hidden space-y-4">
                     <div class="flex flex-wrap justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-xs gap-2">
                         <div class="flex items-center gap-4">
@@ -976,7 +1006,6 @@
             }
         }
 
-        // Retro Melodic Background Music Synthesizer (Pentatonic Chords)
         function toggleBGM() {
             initAudio();
             if (audioCtx.state === 'suspended') {
@@ -1000,7 +1029,7 @@
 
         function startBGMSynthesizer() {
             if (bgmInterval) clearInterval(bgmInterval);
-            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // C D E G A C
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
             let noteIdx = 0;
 
             bgmInterval = setInterval(() => {
@@ -1476,7 +1505,7 @@
             else if (currentGameMode === 'quiz') initQuizGame();
         }
 
-        /* ==================== GAME 1: MARIO BROS PLATFORMER (15 QUESTIONS + ENEMIES & EXPANDED WORLD) ==================== */
+        /* ==================== GAME 1: MARIO BROS PLATFORMER ==================== */
         let marioCanvas, marioCtx;
         let marioGameLoop = null;
         let marioScore = 0, marioCoins = 0, marioLives = 3, marioQuestionsAnswered = 0;
@@ -1490,7 +1519,6 @@
             invulnerableTimer: 0
         };
 
-        // 15 Soal Lengkap Sifat Wajib & Mustahil Allah
         const marioQuestions = [
             { q: "1. Sifat Wajib 'Qudrat' artinya Allah Maha Berkuasa. Lawan sifat mustahilnya adalah...", opts: ["'Ajzun (Lemah)", "Jahlun (Bodoh)", "Mautun (Mati)"], ans: 0 },
             { q: "2. Sifat 'Adam' (Tiada) merupakan sifat mustahil bagi Allah. Sifat Wajib kebalikannya adalah...", opts: ["Qidam", "Wujūd", "Baqā’"], ans: 1 },
@@ -1527,7 +1555,6 @@
             player.x = 50; player.y = 280; player.vx = 0; player.vy = 0; player.invulnerableTimer = 0;
             flagPole.reached = false;
 
-            // Generate Expanded 15 Question Map Level
             platforms = [{ x: 0, y: 350, w: 4000, h: 50, type: 'ground' }];
             coinsList = [];
             enemiesList = [];
@@ -1535,17 +1562,12 @@
             for (let i = 0; i < 15; i++) {
                 let baseX = 220 + (i * 230);
                 
-                // Question Box Block
                 platforms.push({ x: baseX + 80, y: 210 - (i % 3 * 20), w: 32, h: 32, type: 'question', hit: false, questionId: i });
-                
-                // Platforms
                 platforms.push({ x: baseX, y: 260 - (i % 2 * 30), w: 90, h: 18, type: 'block' });
                 
-                // Coins
                 coinsList.push({ x: baseX + 20, y: 220 - (i % 2 * 30), collected: false });
                 coinsList.push({ x: baseX + 50, y: 220 - (i % 2 * 30), collected: false });
 
-                // Enemies / Monster Patrols
                 if (i % 2 === 1) {
                     enemiesList.push({ x: baseX + 120, y: 326, w: 24, h: 24, vx: -1.5, startX: baseX + 50, endX: baseX + 200 });
                 }
@@ -1559,6 +1581,48 @@
             if (marioGameLoop) cancelAnimationFrame(marioGameLoop);
             updateMarioLoop();
         }
+
+        /* FITUR LANDSCAPE FULLSCREEN UNTUK HP */
+        function toggleMarioFullscreen() {
+            const wrapper = document.getElementById('mario-wrapper');
+            const exitBtn = document.getElementById('mario-exit-fs-btn');
+
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (wrapper.requestFullscreen) {
+                    wrapper.requestFullscreen();
+                } else if (wrapper.webkitRequestFullscreen) {
+                    wrapper.webkitRequestFullscreen();
+                }
+                
+                // Kunci layar ke Landscape jika didukung HP
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+                exitBtn.classList.remove('hidden');
+            } else {
+                exitMarioFullscreen();
+            }
+        }
+
+        function exitMarioFullscreen() {
+            const exitBtn = document.getElementById('mario-exit-fs-btn');
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+            if (screen.orientation && screen.orientation.unlock) {
+                screen.orientation.unlock();
+            }
+            exitBtn.classList.add('hidden');
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const exitBtn = document.getElementById('mario-exit-fs-btn');
+            if (!document.fullscreenElement) {
+                exitBtn.classList.add('hidden');
+            }
+        });
 
         function handleMarioKeyDown(e) {
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') marioInput.left = true;
@@ -1582,7 +1646,6 @@
         function updateMarioLoop() {
             if (player.invulnerableTimer > 0) player.invulnerableTimer--;
 
-            // Physics Movement
             if (marioInput.left) player.vx = -player.speed;
             else if (marioInput.right) player.vx = player.speed;
             else player.vx = 0;
@@ -1613,24 +1676,20 @@
                 }
             });
 
-            // Update Monsters & Collision
             enemiesList.forEach(e => {
                 e.x += e.vx;
                 if (e.x <= e.startX || e.x >= e.endX) e.vx *= -1;
 
-                // Player vs Enemy Collision
                 if (player.x < e.x + e.w && player.x + player.w > e.x &&
                     player.y < e.y + e.h && player.y + player.h > e.y) {
                     
-                    // Stomp Monster
                     if (player.vy > 0 && player.y + player.h - player.vy <= e.y + 10) {
-                        e.x = -999; // Stomped
+                        e.x = -999;
                         player.vy = -7;
                         marioScore += 100;
                         playSound('correct');
                         document.getElementById('mario-score').textContent = marioScore;
                     } else if (player.invulnerableTimer <= 0) {
-                        // Hurt by Monster
                         marioLives--;
                         player.invulnerableTimer = 60;
                         playSound('hit');
@@ -1650,7 +1709,6 @@
                 }
             });
 
-            // Coin collection
             coinsList.forEach(c => {
                 if (!c.collected && player.x < c.x + 16 && player.x + player.w > c.x &&
                     player.y < c.y + 16 && player.y + player.h > c.y) {
@@ -1663,7 +1721,6 @@
                 }
             });
 
-            // Flagpole Win Condition
             if (player.x + player.w >= flagPole.x && !flagPole.reached) {
                 flagPole.reached = true;
                 marioScore += 500;
@@ -1678,14 +1735,12 @@
                 return;
             }
 
-            // Draw Canvas Stage
             marioCtx.clearRect(0, 0, marioCanvas.width, marioCanvas.height);
 
             marioCtx.save();
             let cameraX = Math.max(0, player.x - 200);
             marioCtx.translate(-cameraX, 0);
 
-            // Draw Platforms
             platforms.forEach(p => {
                 if (p.type === 'ground') {
                     marioCtx.fillStyle = '#15803d';
@@ -1704,10 +1759,9 @@
                 }
             });
 
-            // Draw Monsters
             enemiesList.forEach(e => {
                 if (e.x > 0) {
-                    marioCtx.fillStyle = '#b91c1c'; // Monster Red
+                    marioCtx.fillStyle = '#b91c1c';
                     marioCtx.fillRect(e.x, e.y, e.w, e.h);
                     marioCtx.fillStyle = '#ffffff';
                     marioCtx.fillRect(e.x + 4, e.y + 4, 4, 4);
@@ -1715,7 +1769,6 @@
                 }
             });
 
-            // Draw Coins
             coinsList.forEach(c => {
                 if (!c.collected) {
                     marioCtx.fillStyle = '#fbbf24';
@@ -1725,7 +1778,6 @@
                 }
             });
 
-            // Draw Flagpole
             marioCtx.fillStyle = '#ffffff';
             marioCtx.fillRect(flagPole.x, flagPole.y, flagPole.w, flagPole.h);
             marioCtx.fillStyle = '#ef4444';
@@ -1735,7 +1787,6 @@
             marioCtx.lineTo(flagPole.x + 12, flagPole.y + 30);
             marioCtx.fill();
 
-            // Draw Mario Player (Blinking if hurt)
             if (player.invulnerableTimer % 4 < 2) {
                 marioCtx.fillStyle = '#dc2626';
                 marioCtx.fillRect(player.x, player.y, player.w, 14);
@@ -1776,13 +1827,13 @@
             }
         }
 
-        /* ==================== GAME 2: MEMORI FLASH (VARIASE SIFAT WAJIB & MUSTAHIL + REFRESH) ==================== */
+        /* ==================== GAME 2: MEMORI FLASH ==================== */
         let memoryTimer = null;
         let memoryTimeLeft = 15;
         let memoryPhase = 'preview';
         let memoryTargetSequence = [];
         let memoryUserSequence = [];
-        let memoryPoolType = 'wajib'; // 'wajib', 'mustahil', 'mix'
+        let memoryPoolType = 'wajib';
 
         function initMemoryGame() {
             clearInterval(memoryTimer);
@@ -1790,7 +1841,6 @@
             memoryTimeLeft = 15;
             memoryUserSequence = [];
 
-            // Randomize Pool Type (Wajib, Mustahil, or Mix)
             const types = ['wajib', 'mustahil', 'mix'];
             memoryPoolType = types[Math.floor(Math.random() * types.length)];
 
@@ -1935,7 +1985,7 @@
             showWinModal();
         }
 
-        /* --- GAME MODE MATCH PAIRS & TANTANGAN KATEGORI --- */
+        /* ==================== GAME MODE MATCH PAIRS (HILANGKAN TERJEMAHAN) ==================== */
         let gamePairs = [];
         let selectedWajib = null;
         let selectedMustahil = null;
@@ -1945,17 +1995,21 @@
         let gameScore = 0;
         let comboStreak = 1;
 
+        // DATA PASANGAN GAME JODOHKAN SIFAT (Hanya Istilah Arab tanpa terjemahan Indonesia)
         const allPairs = [
-            { wajib: "Wujūd (Ada)", mustahil: "Adam (Tiada)" },
-            { wajib: "Qidam (Awal)", mustahil: "Ḥudūts (Baru)" },
-            { wajib: "Baqā’ (Kekal)", mustahil: "Fanā’ (Musnah)" },
+            { wajib: "Wujūd", mustahil: "Adam" },
+            { wajib: "Qidam", mustahil: "Ḥudūts" },
+            { wajib: "Baqā’", mustahil: "Fanā’" },
             { wajib: "Mukhālafatuhu li al-ḥawāditsi", mustahil: "Mumātsalatu lil ḥawāditsi" },
             { wajib: "Qiyāmuhu Binafsihi", mustahil: "Iḥtiyāju lighairihi" },
-            { wajib: "Waḥdānīyah (Esa)", mustahil: "Ta‘addud (Berbilang)" },
-            { wajib: "Qudrat (Kuasa)", mustahil: "‘Ajzun (Lemah)" },
-            { wajib: "Irādat (Kehendak)", mustahil: "Karāhah (Terpaksa)" },
-            { wajib: "‘Ilmu (Mengetahui)", mustahil: "Jahlun (Bodoh)" },
-            { wajib: "Ḥayāt (Hidup)", mustahil: "Mautun (Mati)" }
+            { wajib: "Waḥdānīyah", mustahil: "Ta‘addud" },
+            { wajib: "Qudrat", mustahil: "‘Ajzun" },
+            { wajib: "Irādat", mustahil: "Karāhah" },
+            { wajib: "‘Ilmu", mustahil: "Jahlun" },
+            { wajib: "Ḥayāt", mustahil: "Mautun" },
+            { wajib: "Samā’", mustahil: "Ṣamamun" },
+            { wajib: "Baṣar", mustahil: "‘Amā" },
+            { wajib: "Kalām", mustahil: "Bakamun" }
         ];
 
         function shuffleArray(array) {
@@ -1996,7 +2050,7 @@
 
             wajibCol.innerHTML = wajibList.map(item => `
                 <div onclick="selectGameCard('wajib', ${item.pairId}, this)" 
-                     class="game-card-wajib cursor-pointer p-3 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
+                     class="game-card-wajib cursor-pointer p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100 text-emerald-900 font-bold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
                     <span>${item.text}</span>
                     <i class="fa-regular fa-circle text-emerald-400"></i>
                 </div>
@@ -2004,7 +2058,7 @@
 
             mustahilCol.innerHTML = mustahilList.map(item => `
                 <div onclick="selectGameCard('mustahil', ${item.pairId}, this)" 
-                     class="game-card-mustahil cursor-pointer p-3 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-900 font-semibold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
+                     class="game-card-mustahil cursor-pointer p-3.5 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100 text-red-900 font-bold text-xs sm:text-sm transition flex items-center justify-between shadow-sm">
                     <span>${item.text}</span>
                     <i class="fa-regular fa-circle text-red-400"></i>
                 </div>
